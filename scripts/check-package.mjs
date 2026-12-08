@@ -6,6 +6,7 @@ import { mkdtempSync, mkdirSync, rmSync, readFileSync, writeFileSync, existsSync
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { gunzipSync } from "node:zlib";
 
 const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const pkg = JSON.parse(readFileSync(path.join(repo, "package.json"), "utf8"));
@@ -47,10 +48,38 @@ if (!pkg.repository?.url) {
 } else check("repository.url present", true);
 
 /* 2) tarball contents (dry run, scripts disabled) */
-const dryRun = npm(["pack", "--dry-run", "--json", "--ignore-scripts"], { cwd: repo });
-if (dryRun.status !== 0) throw new Error(`npm pack --dry-run failed: ${dryRun.error?.message ?? dryRun.stderr}`);
-const dry = JSON.parse(dryRun.stdout)[0];
-const files = dry.files.map((f) => f.path);
+/** List file names inside an npm tarball (gzip + ustar/pax). Reads the artifact itself, so it does not depend on npm's --json output shape. */
+function readTarEntries(file) {
+  const buf = gunzipSync(readFileSync(file)), names = [];
+  let paxPath = null;
+  for (let off = 0; off + 512 <= buf.length; ) {
+    const h = buf.subarray(off, off + 512);
+    if (h.every((b) => b === 0)) break;
+    const field = (a, b) => { const s = h.subarray(a, b), z = s.indexOf(0); return s.subarray(0, z < 0 ? s.length : z).toString("utf8"); };
+    const size = parseInt(field(124, 136).trim() || "0", 8), type = String.fromCharCode(h[156]);
+    const body = buf.subarray(off + 512, off + 512 + size);
+    if (type === "x") paxPath = /(?:^|\n)\d+ path=([^\n]*)\n/.exec(body.toString("utf8"))?.[1] ?? null;
+    else if (type === "0" || type === "\0") {
+      const prefix = field(345, 500), name = paxPath ?? (prefix ? `${prefix}/${field(0, 100)}` : field(0, 100));
+      names.push(name.replace(/^package\//, "")); paxPath = null;
+    }
+    off += 512 + Math.ceil(size / 512) * 512;
+  }
+  return names;
+}
+
+// Pack once, for real. Every check below inspects/installs this exact tarball.
+const tmp = mkdtempSync(path.join(tmpdir(), "ui-pkg-"));
+process.on("exit", () => rmSync(tmp, { recursive: true, force: true }));
+const packRun = npm(["pack", "--ignore-scripts", "--pack-destination", tmp], { cwd: repo });
+const tgzName = readdirSync(tmp).find((f) => f.endsWith(".tgz"));
+if (packRun.status !== 0 || !tgzName) {
+  console.log(`FAIL npm pack produced no tarball (status ${packRun.status}): ${packRun.error?.message ?? ""}\n${packRun.stderr ?? ""}\n${packRun.stdout ?? ""}`);
+  process.exit(1);
+}
+const tgz = path.join(tmp, tgzName);
+const packedSize = statSync(tgz).size;
+const files = readTarEntries(tgz);
 const bad = files.filter((f) => /(^|\/)(tests?|tests-browser|node_modules|\.github|site|showcase|playground|demo|scripts)\//.test(f) || /\.(map|env)$|\.DS_Store$/.test(f));
 check("tarball has no tests/site/playground/scripts/maps", bad.length === 0, bad.slice(0, 3).join(", "));
 for (const must of ["package.json", "LICENSE", "README.md", "cli/bin.mjs", "mcp/server.mjs", "registry/index.json", "docs/llms.txt", "docs/llms-full.txt", "docs/skill/SKILL.md"])
@@ -58,17 +87,16 @@ for (const must of ["package.json", "LICENSE", "README.md", "cli/bin.mjs", "mcp/
 const index = JSON.parse(readFileSync(path.join(repo, "registry", "index.json"), "utf8")).items;
 const missing = index.filter((i) => !files.includes(`registry/r/${i.name}.json`)).map((i) => i.name);
 check(`all ${index.length} registry items are in the tarball`, missing.length === 0, missing.join(","));
-check(`packed size ${dry.size} B within budget ${SIZE_BUDGET} B`, dry.size <= SIZE_BUDGET);
+check(`packed size ${packedSize} B within budget ${SIZE_BUDGET} B`, packedSize <= SIZE_BUDGET);
 
 /* 3) install the real tarball in a clean project and use it like a user */
-const tmp = mkdtempSync(path.join(tmpdir(), "ui-pkg-"));
 try {
-  const pack = npm(["pack", "--ignore-scripts", "--pack-destination", tmp], { cwd: repo });
-  const tgz = path.join(tmp, pack.stdout.trim().split("\n").pop());
   const proj = path.join(tmp, "proj");
   mkdirSync(proj, { recursive: true }); writeFileSync(path.join(proj, "package.json"), '{"name":"smoke","version":"1.0.0","private":true}');
   const inst = npm(["install", tgz, "--ignore-scripts", "--no-audit", "--no-fund"], { cwd: proj });
-  check("clean install adds exactly 1 package (no transitive deps)", /added 1 package/.test(inst.stdout + inst.stderr), (inst.stdout + inst.stderr).trim().split("\n").pop());
+  const installed = readdirSync(path.join(proj, "node_modules")).filter((n) => !n.startsWith("."));
+  const scoped = existsSync(path.join(proj, "node_modules/@moeinmnia")) ? readdirSync(path.join(proj, "node_modules/@moeinmnia")) : [];
+  check("clean install adds exactly 1 package (no transitive deps)", inst.status === 0 && installed.join() === "@moeinmnia" && scoped.join() === "ui", `(node_modules: ${installed.join(",")}; exit ${inst.status})`);
   const ui = (...args) => npm(["exec", "--no-install", "--", "@moeinmnia/ui", ...args], { cwd: proj }); // same resolution as `npx @moeinmnia/ui`
 
   check("`npx @moeinmnia/ui list` works offline from the tarball", ui("list").stdout.includes("popover"));
