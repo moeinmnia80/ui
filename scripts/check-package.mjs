@@ -97,9 +97,21 @@ try {
   const installed = readdirSync(path.join(proj, "node_modules")).filter((n) => !n.startsWith("."));
   const scoped = existsSync(path.join(proj, "node_modules/@moeinmnia")) ? readdirSync(path.join(proj, "node_modules/@moeinmnia")) : [];
   check("clean install adds exactly 1 package (no transitive deps)", inst.status === 0 && installed.join() === "@moeinmnia" && scoped.join() === "ui", `(node_modules: ${installed.join(",")}; exit ${inst.status})`);
-  const ui = (...args) => npm(["exec", "--no-install", "--", "@moeinmnia/ui", ...args], { cwd: proj }); // same resolution as `npx @moeinmnia/ui`
+  const binFile = path.join(proj, "node_modules/@moeinmnia/ui/cli/bin.mjs");
+  // `npx pkg` == `npm exec -- pkg`. npm versions differ on how "do not download" is spelled, so probe equivalent forms and report which worked.
+  const probes = [["--no-install"], ["--no"], []].map((flags) => ({ label: flags.join(" ") || "(no flag)", run: (args) => npm(["exec", ...flags, "--", "@moeinmnia/ui", ...args], { cwd: proj }) }));
+  let viaNpm = null; const diag = [];
+  for (const probe of probes) {
+    const r = probe.run(["list"]);
+    if (r.status === 0 && r.stdout.includes("popover")) { viaNpm = probe; break; }
+    diag.push(`    npm exec ${probe.label}: exit ${r.status}${r.error ? " " + r.error.message : ""} ${(r.stderr || r.stdout || "").trim().replace(/\s+/g, " ").slice(0, 280)}`);
+  }
+  check("`npm exec -- @moeinmnia/ui list` (what npx runs) resolves the bin and works offline", !!viaNpm, viaNpm ? `(flags: ${viaNpm.label})` : `\n${diag.join("\n")}`);
+  if (viaNpm && viaNpm !== probes[0]) warn(`this npm does not accept "--no-install" for exec; it worked with: ${viaNpm.label}`);
+  // later steps use the npm route when it works, otherwise run the same file directly so the remaining checks still report
+  const ui = (...args) => (viaNpm ? viaNpm.run(args) : sh(process.execPath, [binFile, ...args], { cwd: proj }));
+  check("bin \"ui\" is linked into node_modules/.bin (npx picks the bin named like the package)", existsSync(path.join(proj, "node_modules/.bin", process.platform === "win32" ? "ui.cmd" : "ui")));
 
-  check("`npx @moeinmnia/ui list` works offline from the tarball", ui("list").stdout.includes("popover"));
   check("`init` succeeds", ui("init").status === 0);
   const add = ui("add", "popover");
   check("`add popover` succeeds and pulls its dependencies", add.status === 0 && existsSync(path.join(proj, "components/ui/popover.tsx")) && existsSync(path.join(proj, "components/ui/primitives/use-floating-layer.ts")));
