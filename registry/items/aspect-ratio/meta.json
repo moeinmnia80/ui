@@ -1,0 +1,1 @@
+{ "name": "aspect-ratio", "type": "component", "description": "Keeps media or any content at a fixed proportion with the native aspect-ratio property.", "dependencies": [], "files": ["aspect-ratio.tsx", "aspect-ratio.css"], "budget": { "gzipJs": 350, "gzipCss": 300 } }

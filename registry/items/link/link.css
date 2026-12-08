@@ -1,0 +1,14 @@
+@layer ui.components {
+  [data-ui="link"] {
+    color: var(--ui-accent-text);
+    text-decoration: underline;
+    text-decoration-color: color-mix(in oklab, var(--ui-accent) 40%, transparent);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.22em;
+    border-radius: var(--ui-radius-sm);
+    transition: text-decoration-color var(--ui-duration) var(--ui-ease), color var(--ui-duration) var(--ui-ease);
+  }
+  [data-ui="link"][data-variant="muted"] { color: var(--ui-muted-fg); text-decoration-color: var(--ui-line); }
+  [data-ui="link"]:hover { text-decoration-color: currentColor; }
+  [data-ui="link"]:focus-visible { outline: 2px solid transparent; box-shadow: var(--ui-focus-ring); }
+}

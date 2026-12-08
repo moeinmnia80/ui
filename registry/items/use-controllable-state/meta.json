@@ -1,0 +1,1 @@
+{ "name": "use-controllable-state", "type": "primitive", "description": "Controlled/uncontrolled state with a stable setter.", "dependencies": [], "files": ["use-controllable-state.ts"], "budget": { "gzipJs": 350 } }

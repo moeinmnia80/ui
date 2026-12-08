@@ -1,0 +1,29 @@
+{
+  "name": "progress",
+  "type": "component",
+  "description": "Determinate / indeterminate progress bar (role=progressbar), RTL-correct fill.",
+  "dependencies": [],
+  "files": [
+    {
+      "name": "progress.tsx",
+      "hash": "0a0327afea267ae6607b31eed2a896b75ce1c0b1af6d731e170174f4c1653937",
+      "content": "import * as React from \"react\";\n\nexport interface ProgressProps extends Omit<React.HTMLAttributes<HTMLDivElement>, \"role\"> {\n  /** Current value; `null` (or omitted) = indeterminate. */\n  value?: number | null;\n  max?: number;\n  size?: \"sm\" | \"md\" | \"lg\";\n  /** Text alternative announced instead of the raw number, e.g. (v, max) => `${v} of ${max} files`. */\n  getValueLabel?: (value: number, max: number) => string;\n}\n\n/** role=progressbar. It needs a name: pass aria-label or aria-labelledby. */\nexport const Progress = React.forwardRef<HTMLDivElement, ProgressProps>(function Progress(\n  { value = null, max = 100, size = \"md\", getValueLabel, style, ...props },\n  ref\n) {\n  const determinate = value !== null && Number.isFinite(value);\n  const clamped = determinate ? Math.min(max, Math.max(0, value)) : 0;\n  const pct = max > 0 ? (clamped / max) * 100 : 0;\n\n  return (\n    <div\n      ref={ref}\n      role=\"progressbar\"\n      data-ui=\"progress\"\n      data-size={size}\n      data-state={!determinate ? \"indeterminate\" : clamped >= max ? \"complete\" : \"loading\"}\n      aria-valuemin={0}\n      aria-valuemax={max}\n      // omitted while indeterminate, as the ARIA spec requires\n      aria-valuenow={determinate ? clamped : undefined}\n      aria-valuetext={determinate && getValueLabel ? getValueLabel(clamped, max) : undefined}\n      style={{ [\"--_pct\" as string]: `${pct}%`, ...style }}\n      {...props}\n    >\n      <div data-ui=\"progress-bar\" />\n    </div>\n  );\n});\n"
+    },
+    {
+      "name": "progress.css",
+      "hash": "25646e229cc02f1edd7c3246c85ee17540ba2fd17d5d58a6a1b93b6bf9adcc04",
+      "content": "@layer ui.components {\n  [data-ui=\"progress\"] {\n    --_h: 0.5rem;\n    position: relative;\n    box-sizing: border-box;\n    inline-size: 100%;\n    block-size: var(--_h);\n    overflow: hidden;\n    border-radius: var(--ui-radius-pill);\n    background: color-mix(in oklab, var(--ui-accent) 20%, var(--ui-bg));\n  }\n  [data-ui=\"progress\"][data-size=\"sm\"] { --_h: 0.3125rem; }\n  [data-ui=\"progress\"][data-size=\"lg\"] { --_h: 0.875rem; }\n\n  /* logical offsets: fills from the right in RTL with no extra code */\n  [data-ui=\"progress-bar\"] {\n    position: absolute;\n    inset-block: 0;\n    inset-inline-start: 0;\n    inline-size: var(--_pct, 0%);\n    border-radius: inherit;\n    background: linear-gradient(90deg, var(--ui-accent), var(--ui-accent-2));\n    box-shadow: var(--ui-highlight), var(--ui-glow);\n    transition: inline-size 400ms var(--ui-ease);\n  }\n  [data-ui=\"progress\"]:dir(rtl) > [data-ui=\"progress-bar\"] { background: linear-gradient(270deg, var(--ui-accent), var(--ui-accent-2)); }\n  [data-ui=\"progress\"][data-state=\"indeterminate\"] > [data-ui=\"progress-bar\"] { inline-size: 40%; transition: none; animation: ui-indeterminate 1.4s ease-in-out infinite; }\n  @keyframes ui-indeterminate { from { inset-inline-start: -40%; } to { inset-inline-start: 100%; } }\n\n  @media (prefers-reduced-motion: reduce) {\n    [data-ui=\"progress\"][data-state=\"indeterminate\"] > [data-ui=\"progress-bar\"] { inline-size: 100%; inset-inline-start: 0; animation: none; opacity: 0.45; }\n    [data-ui=\"progress-bar\"] { transition: none; }\n  }\n}\n"
+    }
+  ],
+  "budget": {
+    "gzipJs": 600,
+    "gzipCss": 600
+  },
+  "a11y": [
+    "role=progressbar with aria-valuemin/max/now",
+    "aria-valuenow omitted while indeterminate (per ARIA)",
+    "aria-valuetext via getValueLabel",
+    "Reduced motion replaces the sweeping bar with a static one"
+  ],
+  "hash": "3a3a456492ea5f426b0e06a7aefa82b4ca1baa067ceb43aaf1949938b457aaf8"
+}

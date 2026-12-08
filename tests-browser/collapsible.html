@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../playground/components/ui/ui.css">
+<style>body{margin:16px;background:var(--ui-canvas);color:var(--ui-fg);font-family:var(--ui-font)}</style></head>
+<body>
+  <button id="t" aria-controls="c1" aria-expanded="false">Toggle</button>
+  <div id="c1" data-ui="collapsible-content" data-state="closed"><div data-ui="collapsible-inner"><div style="padding:8px 0;line-height:20px">Line one<br>Line two<br>Line three</div></div></div>
+  <script>t.onclick=()=>{const o=c1.dataset.state!=="open";c1.dataset.state=o?"open":"closed";t.setAttribute("aria-expanded",o)}</script>
+</body></html>

@@ -1,0 +1,23 @@
+{
+  "name": "kbd",
+  "type": "component",
+  "description": "Keyboard key hint (semantic <kbd>).",
+  "dependencies": [],
+  "files": [
+    {
+      "name": "kbd.tsx",
+      "hash": "1118c57b6e8a5c8e6d96bca01711a4f52a11c53908abca69362d26a964b11cb3",
+      "content": "import * as React from \"react\";\n\nexport const Kbd = React.forwardRef<HTMLElement, React.HTMLAttributes<HTMLElement>>(function Kbd(props, ref) {\n  return <kbd ref={ref} data-ui=\"kbd\" {...props} />;\n});\n"
+    },
+    {
+      "name": "kbd.css",
+      "hash": "deb6e33c84fcb0962eb7784c55b76c083c6fe029464ee7bdf8b698d7a8997741",
+      "content": "@layer ui.components {\n  [data-ui=\"kbd\"] {\n    box-sizing: border-box;\n    display: inline-flex;\n    align-items: center;\n    justify-content: center;\n    min-inline-size: 1.25rem;\n    block-size: 1.25rem;\n    padding-inline: 0.25rem;\n    border-radius: var(--ui-radius-sm);\n    background: var(--ui-muted);\n    color: var(--ui-muted-fg);\n    font-family: var(--ui-font);\n    font-size: 0.75rem;\n    font-weight: var(--ui-font-weight);\n    line-height: 1;\n    box-shadow: inset 0 -1px 0 var(--ui-border);\n    user-select: none;\n  }\n}\n"
+    }
+  ],
+  "budget": {
+    "gzipJs": 200,
+    "gzipCss": 300
+  },
+  "hash": "897b7297e1cd203d8000b22a4ee2edcffac202a6f5e7f0a622713885d102441d"
+}

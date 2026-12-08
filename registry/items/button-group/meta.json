@@ -1,0 +1,1 @@
+{ "name": "button-group", "type": "component", "description": "Joins buttons into a single segmented control (RTL-safe logical radii).", "dependencies": ["button"], "files": ["button-group.tsx", "button-group.css"], "budget": { "gzipJs": 250, "gzipCss": 450 }, "a11y": ["role=group; label it with aria-label/aria-labelledby when meaningful"] }

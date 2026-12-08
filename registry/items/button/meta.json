@@ -1,0 +1,23 @@
+{
+  "name": "button",
+  "type": "component",
+  "description": "Button with variants, sizes, asChild and a CSS-only loading state.",
+  "dependencies": [
+    "slot"
+  ],
+  "files": [
+    "button.tsx",
+    "button.css"
+  ],
+  "budget": {
+    "gzipJs": 650,
+    "gzipCss": 1400
+  },
+  "a11y": [
+    "Native <button>, type=button by default",
+    "loading keeps focus and sets aria-busy + aria-disabled",
+    "asChild + disabled uses aria-disabled and blocks click",
+    "Visible :focus-visible ring"
+  ],
+  "usage": "import { Button } from \"@/components/ui/button\";\n<Button>Save</Button>"
+}

@@ -1,0 +1,19 @@
+{
+  "name": "slot",
+  "type": "primitive",
+  "description": "asChild support: merge props, handlers, className, style and refs into the child.",
+  "dependencies": [
+    "compose-refs"
+  ],
+  "files": [
+    {
+      "name": "slot.tsx",
+      "hash": "1404500a9f24a3f2e7bb74cc86127a207e3255fc79bee6ce3fdbb0cc613359b9",
+      "content": "import * as React from \"react\";\nimport { useComposedRefs } from \"./compose-refs\";\n\ntype AnyProps = Record<string, unknown>;\n\nconst isReact19 = parseInt(React.version, 10) >= 19;\n\n/** Child props win, except: handlers are chained, className is joined, style is merged. */\nfunction mergeProps(slotProps: AnyProps, childProps: AnyProps): AnyProps {\n  const merged: AnyProps = { ...slotProps, ...childProps };\n\n  for (const key of Object.keys(slotProps)) {\n    const slotVal = slotProps[key];\n    const childVal = childProps[key];\n    if (/^on[A-Z]/.test(key) && typeof slotVal === \"function\" && typeof childVal === \"function\") {\n      merged[key] = (...args: unknown[]) => {\n        (childVal as (...a: unknown[]) => void)(...args);\n        (slotVal as (...a: unknown[]) => void)(...args);\n      };\n    }\n  }\n  if (slotProps.className || childProps.className) {\n    merged.className = [slotProps.className, childProps.className].filter(Boolean).join(\" \");\n  }\n  if (slotProps.style || childProps.style) {\n    merged.style = { ...(slotProps.style as object), ...(childProps.style as object) };\n  }\n  return merged;\n}\n\n/**\n * Renders its single child element with the Slot's props merged in.\n * This powers the `asChild` pattern: <Button asChild><a href=\"/x\" /></Button>\n */\nexport const Slot = React.forwardRef<HTMLElement, React.HTMLAttributes<HTMLElement>>(\n  function Slot({ children, ...slotProps }, forwardedRef) {\n    const child = React.isValidElement(children) ? (children as React.ReactElement<AnyProps>) : null;\n    const childRef = child\n      ? isReact19\n        ? (child.props.ref as React.Ref<HTMLElement> | undefined)\n        : (child as unknown as { ref?: React.Ref<HTMLElement> }).ref\n      : undefined;\n    const ref = useComposedRefs(forwardedRef, childRef);\n\n    if (!child) return null;\n    return React.cloneElement(child, { ...mergeProps(slotProps as AnyProps, child.props), ref } as AnyProps);\n  }\n);\n"
+    }
+  ],
+  "budget": {
+    "gzipJs": 600
+  },
+  "hash": "a6e1c0ec0a4bf17536aa6cf2656c0244d361525b97cebea7b3535215261a40e6"
+}

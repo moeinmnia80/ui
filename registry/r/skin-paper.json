@@ -1,0 +1,19 @@
+{
+  "name": "skin-paper",
+  "type": "skin",
+  "description": "Editorial: warm paper, serif type, hairlines, terracotta ink.",
+  "dependencies": [
+    "base"
+  ],
+  "files": [
+    {
+      "name": "paper.css",
+      "hash": "7481c3006de2bb7bd94abffbc0080c2f6b6508e95f3093461565152514370c0f",
+      "content": "/* paper: editorial. Warm stock, serif type, hairlines instead of shadows, terracotta ink. */\n@layer ui.skin {\n  [data-ui-skin=\"paper\"] {\n    --ui-canvas: light-dark(#f1eadc, #14120f);\n    --ui-bg: light-dark(#fbf7ee, #1c1914);\n    --ui-raised: light-dark(#fdfaf3, #232019);\n    --ui-fg: light-dark(#211c15, #f3ecdd);\n    --ui-muted: light-dark(#efe7d6, #2a2620);\n    --ui-muted-fg: light-dark(#6f6556, #b2a893);\n    --ui-border: light-dark(rgb(60 45 20 / 0.16), rgb(255 240 210 / 0.14));\n    --ui-line: light-dark(rgb(60 45 20 / 0.3), rgb(255 240 210 / 0.26));\n    --ui-border-strong: light-dark(#8c7f68, #8d826d);\n    --ui-input-border: light-dark(#8c7f68, #8d826d);\n    --ui-accent: light-dark(oklch(0.5 0.14 38), oklch(0.7 0.13 48));\n    --ui-accent-2: var(--ui-accent);\n    --ui-accent-fg: light-dark(#fff8ef, #1c1914);\n    --ui-accent-image: linear-gradient(var(--ui-accent), var(--ui-accent));\n    --ui-control-border: var(--ui-accent);\n    --ui-radius-sm: 0.1875rem;\n    --ui-radius-md: 0.3125rem;\n    --ui-radius-lg: 0.5rem;\n    --ui-radius-xl: 0.625rem;\n    --ui-radius-pill: 0.3125rem;\n    --ui-shadow-c: light-dark(rgb(60 40 10 / 0.3), rgb(0 0 0 / 0.6));\n    --ui-shadow-xs: none;\n    --ui-shadow-sm: none;\n    --ui-shadow-md: 0 8px 18px -10px color-mix(in srgb, var(--ui-shadow-c) 80%, transparent);\n    --ui-shadow-lg: 0 24px 40px -22px color-mix(in srgb, var(--ui-shadow-c) 100%, transparent);\n    --ui-highlight: 0 0 #0000;\n    --ui-glow: 0 0 #0000;\n    --ui-active-filter: none;\n    --ui-hover-filter: brightness(1.08);\n    --ui-bar-w: 2px;\n    --ui-icon-mix: 0%;\n    --ui-wash: 0%;\n    --ui-overlay-blur: 0px;\n    --ui-secondary: var(--ui-muted);\n    --ui-secondary-border: var(--ui-line);\n    --ui-secondary-shadow: none;\n    --ui-edge: 0 0 #0000;\n    --ui-font: ui-serif, \"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, \"Vazirmatn\", serif;\n    --ui-font-weight: 600;\n    --ui-tracking: 0.002em;\n    --ui-duration: 120ms;\n    --ui-press-scale: 1;\n  }\n}\n"
+    }
+  ],
+  "budget": {
+    "gzipCss": 700
+  },
+  "hash": "fec91e28443ed4606e975a6f8fd3fe8a201d33785a590fe54d0fd9b4b0f53bf3"
+}

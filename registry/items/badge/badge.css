@@ -1,0 +1,40 @@
+@layer ui.components {
+  [data-ui="badge"] {
+    --_c: var(--ui-accent);
+    --_bg: var(--ui-accent-image);
+    --_fg: var(--ui-accent-fg);
+    --_bd: var(--ui-control-border);
+
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.125rem 0.5rem;
+    border: var(--ui-border-w) solid var(--_bd);
+    border-radius: var(--ui-radius-badge);
+    background: var(--_bg);
+    color: var(--_fg);
+    box-shadow: var(--ui-highlight);
+    font-family: var(--ui-font);
+    font-size: 0.75rem;
+    font-weight: var(--ui-font-weight);
+    line-height: 1.25;
+    white-space: nowrap;
+    text-decoration: none;
+  }
+  /* tinted: status colours and the "soft" accent badge */
+  :is([data-ui="badge"][data-variant="soft"], [data-ui="badge"][data-variant="success"], [data-ui="badge"][data-variant="warning"], [data-ui="badge"][data-variant="info"]) {
+    --_bg: color-mix(in oklab, var(--_c) 13%, var(--ui-bg));
+    --_fg: color-mix(in oklab, var(--_c) 82%, var(--ui-fg));
+    --_bd: color-mix(in oklab, var(--_c) var(--ui-tint-mix), var(--ui-border));
+    box-shadow: none;
+  }
+  [data-ui="badge"][data-variant="soft"] { --_fg: var(--ui-accent-text); }
+  [data-ui="badge"][data-variant="secondary"] { --_bg: var(--ui-secondary); --_fg: var(--ui-fg); --_bd: var(--ui-secondary-border); box-shadow: none; }
+  [data-ui="badge"][data-variant="outline"] { --_bg: transparent; --_fg: var(--ui-fg); --_bd: var(--ui-line); box-shadow: none; }
+  [data-ui="badge"][data-variant="success"] { --_c: var(--ui-success); }
+  [data-ui="badge"][data-variant="warning"] { --_c: var(--ui-warning); }
+  [data-ui="badge"][data-variant="info"] { --_c: var(--ui-info); }
+  [data-ui="badge"][data-variant="destructive"] { --_bg: var(--ui-danger-image); --_fg: var(--ui-danger-fg); --_bd: var(--ui-destructive-border); }
+  [data-ui="badge"] > svg { flex: none; inline-size: 0.75rem; block-size: 0.75rem; }
+}

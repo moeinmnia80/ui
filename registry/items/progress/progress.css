@@ -1,0 +1,34 @@
+@layer ui.components {
+  [data-ui="progress"] {
+    --_h: 0.5rem;
+    position: relative;
+    box-sizing: border-box;
+    inline-size: 100%;
+    block-size: var(--_h);
+    overflow: hidden;
+    border-radius: var(--ui-radius-pill);
+    background: color-mix(in oklab, var(--ui-accent) 20%, var(--ui-bg));
+  }
+  [data-ui="progress"][data-size="sm"] { --_h: 0.3125rem; }
+  [data-ui="progress"][data-size="lg"] { --_h: 0.875rem; }
+
+  /* logical offsets: fills from the right in RTL with no extra code */
+  [data-ui="progress-bar"] {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    inline-size: var(--_pct, 0%);
+    border-radius: inherit;
+    background: linear-gradient(90deg, var(--ui-accent), var(--ui-accent-2));
+    box-shadow: var(--ui-highlight), var(--ui-glow);
+    transition: inline-size 400ms var(--ui-ease);
+  }
+  [data-ui="progress"]:dir(rtl) > [data-ui="progress-bar"] { background: linear-gradient(270deg, var(--ui-accent), var(--ui-accent-2)); }
+  [data-ui="progress"][data-state="indeterminate"] > [data-ui="progress-bar"] { inline-size: 40%; transition: none; animation: ui-indeterminate 1.4s ease-in-out infinite; }
+  @keyframes ui-indeterminate { from { inset-inline-start: -40%; } to { inset-inline-start: 100%; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-ui="progress"][data-state="indeterminate"] > [data-ui="progress-bar"] { inline-size: 100%; inset-inline-start: 0; animation: none; opacity: 0.45; }
+    [data-ui="progress-bar"] { transition: none; }
+  }
+}

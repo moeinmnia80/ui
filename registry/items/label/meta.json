@@ -1,0 +1,1 @@
+{ "name": "label", "type": "component", "description": "Styled <label>.", "dependencies": [], "files": ["label.tsx", "label.css"], "budget": { "gzipJs": 200, "gzipCss": 250 } }

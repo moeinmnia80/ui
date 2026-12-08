@@ -1,0 +1,20 @@
+{
+  "name": "input-group",
+  "type": "component",
+  "description": "Input with icon/text/button addons under one border and focus ring.",
+  "dependencies": [
+    "input"
+  ],
+  "files": [
+    "input-group.tsx",
+    "input-group.css"
+  ],
+  "budget": {
+    "gzipJs": 450,
+    "gzipCss": 900
+  },
+  "a11y": [
+    "Focus ring on the whole group via :has(:focus-visible)",
+    "Addon click focuses the input but never steals clicks from buttons/links"
+  ]
+}

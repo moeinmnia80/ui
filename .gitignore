@@ -1,0 +1,5 @@
+node_modules
+playground
+shots
+tests-browser/.dist
+site/.dist

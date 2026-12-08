@@ -1,0 +1,19 @@
+{
+  "name": "skin-brutal",
+  "type": "skin",
+  "description": "Hard borders, offset shadows, press-down buttons.",
+  "dependencies": [
+    "base"
+  ],
+  "files": [
+    {
+      "name": "brutal.css",
+      "hash": "46096a001947c2d251308378644c8724af8bbd82a31f699c60c242be3638a8e2",
+      "content": "/* brutal: thick black borders, hard offset shadows, buttons that press into the page. */\n@layer ui.skin {\n  [data-ui-skin=\"brutal\"] {\n    --ui-canvas: light-dark(#fff4c2, #141209);\n    --ui-bg: light-dark(#ffffff, #1b1a14);\n    --ui-raised: light-dark(#ffffff, #1b1a14);\n    --ui-fg: light-dark(#0a0a0a, #fffbe6);\n    --ui-muted: light-dark(#ffe98a, #2e2b17);\n    --ui-muted-fg: light-dark(#44401f, #cfc89a);\n    --ui-border: light-dark(#0a0a0a, #fffbe6);\n    --ui-line: light-dark(#0a0a0a, #fffbe6);\n    --ui-border-strong: light-dark(#0a0a0a, #fffbe6);\n    --ui-input-border: light-dark(#0a0a0a, #fffbe6);\n    --ui-accent: light-dark(#ffd400, #ffd400);\n    --ui-accent-2: #ff5c8a;\n    --ui-accent-fg: #0a0a0a;\n    --ui-accent-image: linear-gradient(var(--ui-accent), var(--ui-accent));\n    --ui-accent-text: var(--ui-fg);\n    --ui-accent-soft: light-dark(#fff0a6, #3a3414);\n    --ui-control-border: light-dark(#0a0a0a, #fffbe6);\n    --ui-ring: light-dark(#0a0a0a, #fffbe6);\n    --ui-focus-ring: 0 0 0 3px var(--ui-bg), 0 0 0 6px var(--ui-ring);\n    --ui-field-ring: 0 0 0 3px var(--ui-bg), 0 0 0 6px var(--ui-ring);\n    --ui-glow: 0 0 #0000;\n    --ui-active-filter: none;\n    --ui-hover-filter: brightness(1.06);\n    --ui-bar-w: 5px;\n    --ui-wash: 0%;\n    --ui-overlay-blur: 0px;\n    --ui-danger: #ff3b3b;\n    --ui-danger-fg: #0a0a0a;\n    --ui-radius-sm: 0;\n    --ui-radius-md: 0;\n    --ui-radius-lg: 0;\n    --ui-radius-xl: 0;\n    --ui-radius-pill: 0;\n    --ui-border-w: 2px;\n    --ui-shadow-c: light-dark(#0a0a0a, #fffbe6);\n    --ui-shadow-xs: 2px 2px 0 0 var(--ui-shadow-c);\n    --ui-shadow-sm: 3px 3px 0 0 var(--ui-shadow-c);\n    --ui-shadow-md: 5px 5px 0 0 var(--ui-shadow-c);\n    --ui-shadow-lg: 8px 8px 0 0 var(--ui-shadow-c);\n    --ui-shadow-pressed: 1px 1px 0 0 var(--ui-shadow-c);\n    --ui-highlight: 0 0 #0000;\n    --ui-edge: 0 0 #0000;\n    --ui-overlay: rgb(10 10 10 / 0.55);\n    --ui-tint-mix: 0%;\n    --ui-font-weight: 800;\n    --ui-tracking: 0;\n    --ui-duration: 70ms;\n    --ui-spring: linear;\n    --ui-press-x: 2px;\n    --ui-press-y: 2px;\n    --ui-press-scale: 1;\n  }\n}\n"
+    }
+  ],
+  "budget": {
+    "gzipCss": 900
+  },
+  "hash": "0164c12f10b23d31fc95351ee83371b8aef69fe48ff1ef4ae9c92b6f08b21640"
+}

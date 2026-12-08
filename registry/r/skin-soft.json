@@ -1,0 +1,19 @@
+{
+  "name": "skin-soft",
+  "type": "skin",
+  "description": "Rounded, gentle shadows.",
+  "dependencies": [
+    "base"
+  ],
+  "files": [
+    {
+      "name": "soft.css",
+      "hash": "144d8ec600867a6c91874503d5df76cbaa9d89d18fc2c176491dda6c2da2a759",
+      "content": "/* soft: rounded, tactile, pastel rose. Depth comes from big diffuse shadows instead of borders. */\n@layer ui.skin {\n  [data-ui-skin=\"soft\"] {\n    --ui-canvas: light-dark(#f8f2f1, #121011);\n    --ui-bg: light-dark(#fffdfc, #1b1819);\n    --ui-raised: light-dark(#ffffff, #231f21);\n    --ui-muted: light-dark(#f6ecea, #292425);\n    --ui-muted-fg: light-dark(#7d6d6b, #b3a5a3);\n    --ui-fg: light-dark(#2a1e1d, #fbf3f2);\n    --ui-border: light-dark(rgb(90 40 30 / 0.09), rgb(255 235 230 / 0.1));\n    --ui-line: light-dark(rgb(90 40 30 / 0.16), rgb(255 235 230 / 0.18));\n    --ui-input-border: light-dark(#a89a97, #85797a);\n    --ui-accent: light-dark(oklch(0.64 0.18 12), oklch(0.7 0.16 12));\n    --ui-accent-2: light-dark(oklch(0.7 0.16 45), oklch(0.74 0.14 45));\n    --ui-accent-image: linear-gradient(135deg, var(--ui-accent), var(--ui-accent-2));\n    --ui-control-border: transparent;\n    --ui-secondary: var(--ui-muted);\n    --ui-secondary-border: transparent;\n    --ui-secondary-shadow: none;\n    --ui-radius-sm: 0.75rem;\n    --ui-radius-md: 1rem;\n    --ui-radius-lg: 1.375rem;\n    --ui-radius-xl: 1.75rem;\n    --ui-shadow-c: light-dark(rgb(120 50 40 / 0.26), rgb(0 0 0 / 0.7));\n    --ui-shadow-sm: 0 2px 6px color-mix(in srgb, var(--ui-shadow-c) 30%, transparent), 0 1px 1px color-mix(in srgb, var(--ui-shadow-c) 14%, transparent);\n    --ui-shadow-md: 0 14px 30px -10px color-mix(in srgb, var(--ui-shadow-c) 60%, transparent);\n    --ui-shadow-lg: 0 36px 70px -20px color-mix(in srgb, var(--ui-shadow-c) 90%, transparent);\n    --ui-duration: 220ms;\n    --ui-font-weight: 600;\n    --ui-tracking: 0;\n  }\n}\n"
+    }
+  ],
+  "budget": {
+    "gzipCss": 800
+  },
+  "hash": "4e7ff0eb3a5967de96f899ce5bbe1ff113b397d21df68f83b9025b3280993748"
+}

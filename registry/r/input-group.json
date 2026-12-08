@@ -1,0 +1,29 @@
+{
+  "name": "input-group",
+  "type": "component",
+  "description": "Input with icon/text/button addons under one border and focus ring.",
+  "dependencies": [
+    "input"
+  ],
+  "files": [
+    {
+      "name": "input-group.tsx",
+      "hash": "d457c9a959fcea7641ed66fec2030fa67824713ee23f79f95eecf81fba93c76d",
+      "content": "import * as React from \"react\";\n\n/** Draws one border/focus ring around an input and its addons. Order in the DOM = order on screen. */\nexport const InputGroup = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(function InputGroup(\n  props,\n  ref\n) {\n  return <div ref={ref} data-ui=\"input-group\" {...props} />;\n});\n\n/** Icon / text / button next to the input. Clicking its empty space focuses the input. */\nexport const InputGroupAddon = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(\n  function InputGroupAddon({ onClick, ...props }, ref) {\n    return (\n      <div\n        ref={ref}\n        data-ui=\"input-group-addon\"\n        onClick={(event) => {\n          onClick?.(event);\n          if (event.defaultPrevented) return;\n          if ((event.target as HTMLElement).closest(\"button, a, input, textarea, select\")) return;\n          event.currentTarget.parentElement?.querySelector<HTMLElement>(\"input, textarea\")?.focus();\n        }}\n        {...props}\n      />\n    );\n  }\n);\n\n/** Borderless icon/text button for use inside an addon (clear, reveal password, steppers...). */\nexport const InputGroupButton = React.forwardRef<HTMLButtonElement, React.ButtonHTMLAttributes<HTMLButtonElement>>(\n  function InputGroupButton({ type, ...props }, ref) {\n    return <button ref={ref} type={type ?? \"button\"} data-ui=\"input-group-button\" {...props} />;\n  }\n);\n"
+    },
+    {
+      "name": "input-group.css",
+      "hash": "62c104d8a3300482dec05cd53e1290da90b6090f15b5c49cc1966ad395355a70",
+      "content": "@layer ui.components {\n  [data-ui=\"input-group\"] {\n    box-sizing: border-box;\n    display: flex;\n    align-items: center;\n    inline-size: 100%;\n    block-size: var(--ui-h-md);\n    border: var(--ui-border-w) solid var(--ui-input-border);\n    border-radius: var(--ui-radius-md);\n    background: var(--ui-bg);\n    box-shadow: var(--ui-edge), var(--ui-shadow-xs);\n    -webkit-backdrop-filter: var(--ui-blur);\n    backdrop-filter: var(--ui-blur);\n    transition: border-color var(--ui-duration) var(--ui-ease), box-shadow var(--ui-duration) var(--ui-ease);\n  }\n  [data-ui=\"input-group\"]:hover:not(:has(> :is(:disabled, :focus-visible))) {\n    border-color: color-mix(in srgb, var(--ui-input-border), var(--ui-fg) var(--ui-hover-border-mix));\n  }\n  [data-ui=\"input-group\"]:has(> :focus-visible) {\n    border-color: var(--ui-ring);\n    box-shadow: var(--ui-field-ring), var(--ui-shadow-xs);\n  }\n  [data-ui=\"input-group\"]:has(> [aria-invalid=\"true\"]) { border-color: var(--ui-danger); }\n  [data-ui=\"input-group\"]:has(> :disabled) { opacity: 0.5; }\n\n  /* the group owns border, radius, shadow and focus ring */\n  [data-ui=\"input-group\"] > :is([data-ui=\"input\"], [data-ui=\"textarea\"]) {\n    flex: 1;\n    block-size: 100%;\n    border: 0;\n    border-radius: 0;\n    background: transparent;\n    box-shadow: none;\n    outline: none;\n    -webkit-backdrop-filter: none;\n    backdrop-filter: none;\n  }\n  [data-ui=\"input-group\"] > :is([data-ui=\"input\"], [data-ui=\"textarea\"]):focus-visible { box-shadow: none; }\n\n  [data-ui=\"input-group-addon\"] {\n    display: flex;\n    flex: none;\n    align-items: center;\n    gap: 0.375rem;\n    padding-inline: 0.75rem;\n    color: var(--ui-muted-fg);\n    font-size: 0.875rem;\n    user-select: none;\n  }\n  [data-ui=\"input-group-addon\"] > svg { flex: none; inline-size: 1.125em; block-size: 1.125em; }\n  [data-ui=\"input-group\"] > [data-ui=\"input-group-addon\"]:first-child { padding-inline-end: 0; }\n  [data-ui=\"input-group\"] > [data-ui=\"input-group-addon\"]:last-child { padding-inline-start: 0; }\n\n  [data-ui=\"input-group-button\"] {\n    display: grid;\n    place-items: center;\n    inline-size: 1.875rem;\n    block-size: 1.875rem;\n    margin-inline: -0.375rem;\n    padding: 0;\n    border: 0;\n    border-radius: var(--ui-radius-sm);\n    background: transparent;\n    color: var(--ui-muted-fg);\n    font-family: var(--ui-font);\n    cursor: pointer;\n    transition: background-color var(--ui-duration) var(--ui-ease), color var(--ui-duration) var(--ui-ease);\n  }\n  [data-ui=\"input-group-button\"]:hover:not(:disabled) { background: var(--ui-muted); color: var(--ui-fg); }\n  [data-ui=\"input-group-button\"]:focus-visible { outline: 2px solid transparent; box-shadow: var(--ui-focus-ring); }\n  [data-ui=\"input-group-button\"]:disabled { cursor: not-allowed; opacity: 0.4; }\n  [data-ui=\"input-group-button\"] > svg { inline-size: 1.125rem; block-size: 1.125rem; }\n}\n"
+    }
+  ],
+  "budget": {
+    "gzipJs": 450,
+    "gzipCss": 900
+  },
+  "a11y": [
+    "Focus ring on the whole group via :has(:focus-visible)",
+    "Addon click focuses the input but never steals clicks from buttons/links"
+  ],
+  "hash": "9598ef4a52bfeb0411abc52d82f6950f607b9b0f6372f27d47878c4f958b56b4"
+}

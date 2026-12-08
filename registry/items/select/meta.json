@@ -1,0 +1,9 @@
+{
+  "name": "select", "type": "component",
+  "description": "Custom select (WAI-ARIA select-only combobox): keyboard, type-to-find, groups, flip/shift positioning, native popover top layer.",
+  "dependencies": ["compose-refs", "create-context", "field-context", "use-controllable-state", "use-outside-press", "use-position", "use-typeahead"],
+  "files": ["select.tsx", "select.css"],
+  "budget": { "gzipJs": 3600, "gzipCss": 1500 },
+  "a11y": ["role=combobox trigger with aria-expanded / aria-controls / aria-activedescendant; focus never leaves the trigger", "role=listbox / option / group with aria-selected and aria-disabled", "Keys: Up/Down, Home/End, PageUp/PageDown, Enter/Space, Escape, Tab (commits), Alt+Up/Down, type-to-find", "Escape is consumed so a surrounding Dialog stays open", "Named by Field label (button is labelable; list via aria-labelledby)", "Hidden input posts the value with forms", "forced-colors highlight"],
+  "usage": "import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from \"@/components/ui/select\";\n<Select name=\"fruit\"><SelectTrigger><SelectValue placeholder=\"Pick one\" /></SelectTrigger>\n  <SelectContent><SelectItem value=\"apple\">Apple</SelectItem></SelectContent>\n</Select>"
+}

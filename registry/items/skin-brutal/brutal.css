@@ -1,0 +1,56 @@
+/* brutal: thick black borders, hard offset shadows, buttons that press into the page. */
+@layer ui.skin {
+  [data-ui-skin="brutal"] {
+    --ui-canvas: light-dark(#fff4c2, #141209);
+    --ui-bg: light-dark(#ffffff, #1b1a14);
+    --ui-raised: light-dark(#ffffff, #1b1a14);
+    --ui-fg: light-dark(#0a0a0a, #fffbe6);
+    --ui-muted: light-dark(#ffe98a, #2e2b17);
+    --ui-muted-fg: light-dark(#44401f, #cfc89a);
+    --ui-border: light-dark(#0a0a0a, #fffbe6);
+    --ui-line: light-dark(#0a0a0a, #fffbe6);
+    --ui-border-strong: light-dark(#0a0a0a, #fffbe6);
+    --ui-input-border: light-dark(#0a0a0a, #fffbe6);
+    --ui-accent: light-dark(#ffd400, #ffd400);
+    --ui-accent-2: #ff5c8a;
+    --ui-accent-fg: #0a0a0a;
+    --ui-accent-image: linear-gradient(var(--ui-accent), var(--ui-accent));
+    --ui-accent-text: var(--ui-fg);
+    --ui-accent-soft: light-dark(#fff0a6, #3a3414);
+    --ui-control-border: light-dark(#0a0a0a, #fffbe6);
+    --ui-ring: light-dark(#0a0a0a, #fffbe6);
+    --ui-focus-ring: 0 0 0 3px var(--ui-bg), 0 0 0 6px var(--ui-ring);
+    --ui-field-ring: 0 0 0 3px var(--ui-bg), 0 0 0 6px var(--ui-ring);
+    --ui-glow: 0 0 #0000;
+    --ui-active-filter: none;
+    --ui-hover-filter: brightness(1.06);
+    --ui-bar-w: 5px;
+    --ui-wash: 0%;
+    --ui-overlay-blur: 0px;
+    --ui-danger: #ff3b3b;
+    --ui-danger-fg: #0a0a0a;
+    --ui-radius-sm: 0;
+    --ui-radius-md: 0;
+    --ui-radius-lg: 0;
+    --ui-radius-xl: 0;
+    --ui-radius-pill: 0;
+    --ui-border-w: 2px;
+    --ui-shadow-c: light-dark(#0a0a0a, #fffbe6);
+    --ui-shadow-xs: 2px 2px 0 0 var(--ui-shadow-c);
+    --ui-shadow-sm: 3px 3px 0 0 var(--ui-shadow-c);
+    --ui-shadow-md: 5px 5px 0 0 var(--ui-shadow-c);
+    --ui-shadow-lg: 8px 8px 0 0 var(--ui-shadow-c);
+    --ui-shadow-pressed: 1px 1px 0 0 var(--ui-shadow-c);
+    --ui-highlight: 0 0 #0000;
+    --ui-edge: 0 0 #0000;
+    --ui-overlay: rgb(10 10 10 / 0.55);
+    --ui-tint-mix: 0%;
+    --ui-font-weight: 800;
+    --ui-tracking: 0;
+    --ui-duration: 70ms;
+    --ui-spring: linear;
+    --ui-press-x: 2px;
+    --ui-press-y: 2px;
+    --ui-press-scale: 1;
+  }
+}

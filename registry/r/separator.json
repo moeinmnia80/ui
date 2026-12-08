@@ -1,0 +1,27 @@
+{
+  "name": "separator",
+  "type": "component",
+  "description": "Divider. Decorative by default (role=none); real separator role on request.",
+  "dependencies": [],
+  "files": [
+    {
+      "name": "separator.tsx",
+      "hash": "766536431aca4b34cc4eaf67b64b7c4d7c5c0680adf5e893384fefa37055914e",
+      "content": "import * as React from \"react\";\n\nexport interface SeparatorProps extends React.HTMLAttributes<HTMLDivElement> {\n  orientation?: \"horizontal\" | \"vertical\";\n  /** Purely visual (default). Set false when it separates meaningful sections for assistive tech. */\n  decorative?: boolean;\n}\n\nexport const Separator = React.forwardRef<HTMLDivElement, SeparatorProps>(function Separator(\n  { orientation = \"horizontal\", decorative = true, ...props },\n  ref\n) {\n  return (\n    <div\n      ref={ref}\n      data-ui=\"separator\"\n      data-orientation={orientation}\n      role={decorative ? \"none\" : \"separator\"}\n      // horizontal is the implicit default of role=separator\n      aria-orientation={!decorative && orientation === \"vertical\" ? \"vertical\" : undefined}\n      {...props}\n    />\n  );\n});\n"
+    },
+    {
+      "name": "separator.css",
+      "hash": "78a8ef17cc195db75c77248382636e427c9889a7dfc65c64b7ec7b2549587423",
+      "content": "@layer ui.components {\n  [data-ui=\"separator\"] { flex: none; background: var(--ui-border); }\n  [data-ui=\"separator\"][data-orientation=\"horizontal\"] { inline-size: 100%; block-size: var(--ui-border-w); }\n  [data-ui=\"separator\"][data-orientation=\"vertical\"] { align-self: stretch; inline-size: var(--ui-border-w); min-block-size: 1em; }\n}\n"
+    }
+  ],
+  "budget": {
+    "gzipJs": 300,
+    "gzipCss": 250
+  },
+  "a11y": [
+    "decorative -> role=none",
+    "non-decorative -> role=separator (+aria-orientation when vertical)"
+  ],
+  "hash": "6d21ae5b6440fc8697f076e6355d60d031ee2acd208fa9533654f10e00cba4ca"
+}

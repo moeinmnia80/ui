@@ -1,0 +1,9 @@
+{
+  "name": "dropdown-menu", "type": "component",
+  "description": "WAI-ARIA menu button + menu: items, checkbox / radio items, labels, separators, type-to-find. Top layer, flip/shift positioning.",
+  "dependencies": ["compose-refs", "create-context", "slot", "use-controllable-state", "use-floating-layer", "use-outside-press", "use-presence", "use-typeahead"],
+  "files": ["dropdown-menu.tsx", "dropdown-menu.css"],
+  "budget": { "gzipJs": 3000, "gzipCss": 1200 },
+  "a11y": ["Trigger: aria-haspopup=menu, aria-expanded, aria-controls only while open", "role=menu / menuitem / menuitemcheckbox / menuitemradio, aria-checked, aria-disabled", "Keys: ArrowDown/Up (wrap), Home/End, Enter/Space, Escape (focus back to trigger), Tab closes, type-to-find", "ArrowDown/ArrowUp on the closed trigger open it on the first / last item", "Escape is consumed so a surrounding Dialog stays open", "Hover moves real focus like a native menu", "forced-colors highlight; reduced motion respected", "Not yet: submenus, context-menu, menubar"],
+  "usage": "import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem } from \"@/components/ui/dropdown-menu\";\n<DropdownMenu><DropdownMenuTrigger>Actions</DropdownMenuTrigger>\n  <DropdownMenuContent><DropdownMenuItem>Rename</DropdownMenuItem></DropdownMenuContent>\n</DropdownMenu>"
+}

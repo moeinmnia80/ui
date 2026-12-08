@@ -1,0 +1,66 @@
+@layer ui.components {
+  [data-ui="checkbox"],
+  [data-ui="radio"] {
+    appearance: none;
+    flex: none;
+    box-sizing: border-box;
+    display: inline-grid;
+    place-content: center;
+    inline-size: 1rem;
+    block-size: 1rem;
+    margin: 0;
+    border: var(--ui-border-w) solid var(--ui-input-border);
+    background: var(--ui-bg);
+    box-shadow: var(--ui-edge), var(--ui-shadow-xs);
+    cursor: pointer;
+    transition:
+      background-color var(--ui-duration) var(--ui-ease),
+      border-color var(--ui-duration) var(--ui-ease),
+      box-shadow var(--ui-duration) var(--ui-ease);
+  }
+  [data-ui="checkbox"] { border-radius: calc(var(--ui-radius-sm) * 0.7); }
+  [data-ui="radio"] { border-radius: 50%; }
+
+  :is([data-ui="checkbox"], [data-ui="radio"]):hover:not(:disabled) { border-color: color-mix(in srgb, var(--ui-input-border), var(--ui-fg) calc(var(--ui-hover-border-mix) + 20%)); }
+  :is([data-ui="checkbox"], [data-ui="radio"]):checked,
+  [data-ui="checkbox"]:indeterminate {
+    background: var(--ui-accent-image);
+    border-color: var(--ui-accent);
+    box-shadow: var(--ui-highlight), var(--ui-shadow-xs);
+  }
+  :is([data-ui="checkbox"], [data-ui="radio"]):focus-visible { outline: 2px solid transparent; box-shadow: var(--ui-focus-ring); }
+  :is([data-ui="checkbox"], [data-ui="radio"])[aria-invalid="true"] { border-color: var(--ui-danger); }
+  :is([data-ui="checkbox"], [data-ui="radio"]):disabled { cursor: not-allowed; opacity: 0.5; }
+
+  /* check mark: physical borders on purpose, a check never mirrors in RTL */
+  [data-ui="checkbox"]::before {
+    content: "";
+    inline-size: 0.5625rem;
+    block-size: 0.28rem;
+    border-left: 2px solid var(--ui-accent-fg);
+    border-bottom: 2px solid var(--ui-accent-fg);
+    transform: translateY(-1px) rotate(-45deg) scale(0);
+    transition: transform var(--ui-duration) var(--ui-spring);
+  }
+  [data-ui="checkbox"]:checked::before { transform: translateY(-1px) rotate(-45deg) scale(1); }
+  [data-ui="checkbox"]:indeterminate::before { inline-size: 0.5rem; block-size: 0; border-left: 0; transform: scale(1); }
+
+  [data-ui="radio"]::before {
+    content: "";
+    inline-size: 0.5rem;
+    block-size: 0.5rem;
+    border-radius: 50%;
+    background: var(--ui-accent-fg);
+    transform: scale(0);
+    transition: transform var(--ui-duration) var(--ui-spring);
+  }
+  [data-ui="radio"]:checked::before { transform: scale(1); }
+
+  @media (forced-colors: active) {
+    :is([data-ui="checkbox"], [data-ui="radio"]) { border-color: ButtonText; }
+    :is([data-ui="checkbox"], [data-ui="radio"]):checked, [data-ui="checkbox"]:indeterminate { background: Highlight; border-color: Highlight; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :is([data-ui="checkbox"], [data-ui="radio"], [data-ui="checkbox"]::before, [data-ui="radio"]::before) { transition: none; }
+  }
+}

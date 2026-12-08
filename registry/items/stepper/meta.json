@@ -1,0 +1,24 @@
+{
+  "name": "stepper",
+  "type": "component",
+  "description": "Step indicator: ordered list, aria-current=step, complete/current/upcoming, optional click-back on completed steps; horizontal or vertical, RTL-correct.",
+  "dependencies": [
+    "create-context",
+    "visually-hidden"
+  ],
+  "files": [
+    "stepper.tsx",
+    "stepper.css"
+  ],
+  "budget": {
+    "gzipJs": 1100,
+    "gzipCss": 1000
+  },
+  "a11y": [
+    "A real <ol>: assistive tech announces the list and the position",
+    "Current step has aria-current=step; every step has screen-reader status text (labels are props)",
+    "Only completed steps become buttons, and only when onStepClick is given",
+    "Markers are decorative (aria-hidden); the number is not the only signal (check mark, text)",
+    "Connectors use logical properties and mirror in RTL"
+  ]
+}

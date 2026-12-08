@@ -1,0 +1,23 @@
+{
+  "name": "icon-button",
+  "type": "component",
+  "description": "Icon-only Button with a REQUIRED label (aria-label + title).",
+  "dependencies": [
+    "button"
+  ],
+  "files": [
+    {
+      "name": "icon-button.tsx",
+      "hash": "ed7b39bc00f2e03484cdb00a93f31adf501a3ea7abdc661910e5a27603b363ca",
+      "content": "import * as React from \"react\";\nimport { Button, type ButtonProps } from \"./button\";\n\nexport interface IconButtonProps extends Omit<ButtonProps, \"children\" | \"size\" | \"aria-label\" | \"asChild\"> {\n  /** Required accessible name. Icon-only buttons are unusable without one. */\n  label: string;\n  icon: React.ReactNode;\n  size?: \"sm\" | \"md\" | \"lg\";\n}\n\nconst SIZE = { sm: \"icon-sm\", md: \"icon\", lg: \"icon-lg\" } as const;\n\nexport const IconButton = React.forwardRef<HTMLButtonElement, IconButtonProps>(function IconButton(\n  { label, icon, size = \"md\", title, ...props },\n  ref\n) {\n  return (\n    <Button ref={ref} size={SIZE[size]} aria-label={label} title={title ?? label} {...props}>\n      <span aria-hidden=\"true\" style={{ display: \"contents\" }}>\n        {icon}\n      </span>\n    </Button>\n  );\n});\n"
+    }
+  ],
+  "budget": {
+    "gzipJs": 400
+  },
+  "a11y": [
+    "label is a required prop",
+    "icon is aria-hidden"
+  ],
+  "hash": "1940b33586003dc86c00683e7c0abf11dab3067c9ea39bed23c29ab925712573"
+}

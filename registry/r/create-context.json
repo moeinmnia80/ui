@@ -1,0 +1,17 @@
+{
+  "name": "create-context",
+  "type": "primitive",
+  "description": "Typed context factory with a helpful error outside the root.",
+  "dependencies": [],
+  "files": [
+    {
+      "name": "create-context.ts",
+      "hash": "c757bc6403e95a7d52834c662529bdb46681aaa861456ef9cbd929dc2f9bb4ce",
+      "content": "import * as React from \"react\";\n\n/**\n * Typed context that throws a readable error when a part is used outside its root.\n * Returns [Provider, useContext].\n */\nexport function createContext<T>(rootName: string) {\n  const Context = React.createContext<T | null>(null);\n  Context.displayName = rootName;\n\n  function useRequiredContext(consumerName: string): T {\n    const value = React.useContext(Context);\n    if (value === null) {\n      throw new Error(`<${consumerName}> must be used inside <${rootName}>.`);\n    }\n    return value;\n  }\n\n  return [Context.Provider, useRequiredContext] as const;\n}\n"
+    }
+  ],
+  "budget": {
+    "gzipJs": 250
+  },
+  "hash": "50d61d0adbc0258c6bcf49b606f8ac4acfbb3d843e8f45e455c433da67f721b6"
+}

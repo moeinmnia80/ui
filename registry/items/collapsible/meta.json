@@ -1,0 +1,6 @@
+{
+  "name": "collapsible", "type": "component", "description": "Show/hide a region: trigger and content are separate parts; CSS-only height animation.",
+  "dependencies": ["slot", "create-context", "use-controllable-state"], "files": ["collapsible.tsx", "collapsible.css"],
+  "budget": { "gzipJs": 1100, "gzipCss": 500 },
+  "a11y": ["Trigger is a real button with aria-expanded and aria-controls", "Closed content is visibility:hidden: not focusable, not read", "asChild + disabled uses aria-disabled and blocks the click", "Reduced motion removes the animation"]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "compose-refs",
+  "type": "primitive",
+  "description": "Merge multiple refs into one stable callback ref.",
+  "dependencies": [],
+  "files": [
+    {
+      "name": "compose-refs.ts",
+      "hash": "4f1a6c7f30f83f1b68859f74dd32ee9037a86281a070fc82f63be0c2cba1dfa9",
+      "content": "import * as React from \"react\";\n\ntype PossibleRef<T> = React.Ref<T> | undefined;\n\nfunction setRef<T>(ref: PossibleRef<T>, value: T | null) {\n  if (typeof ref === \"function\") ref(value);\n  else if (ref) (ref as React.MutableRefObject<T | null>).current = value;\n}\n\n/** Merge several refs (callback or object) into one callback ref. */\nexport function composeRefs<T>(...refs: PossibleRef<T>[]): React.RefCallback<T> {\n  return (node) => refs.forEach((ref) => setRef(ref, node));\n}\n\n/** Stable-identity version of composeRefs: only changes when a ref changes. */\nexport function useComposedRefs<T>(...refs: PossibleRef<T>[]): React.RefCallback<T> {\n  // eslint-disable-next-line react-hooks/exhaustive-deps\n  return React.useCallback(composeRefs(...refs), refs);\n}\n"
+    }
+  ],
+  "budget": {
+    "gzipJs": 250
+  },
+  "hash": "21c56786460674f0f77e1fe3d7348728d21b511041f58c9ea1feb71606675423"
+}

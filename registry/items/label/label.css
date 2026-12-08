@@ -1,0 +1,5 @@
+@layer ui.components {
+  [data-ui="label"] { font-size: 0.875rem; font-weight: var(--ui-font-weight); line-height: 1; color: var(--ui-fg); }
+  [data-ui="label"][data-required]::after { content: " *"; color: var(--ui-danger); }
+  [data-ui="label"][data-disabled] { opacity: 0.5; }
+}

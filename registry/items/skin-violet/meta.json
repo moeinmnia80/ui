@@ -1,0 +1,1 @@
+{ "name": "skin-violet", "type": "skin", "description": "Colourful and tactile: violet gradient fills, sheen, springy presses.", "dependencies": ["base"], "files": ["violet.css"], "budget": { "gzipCss": 700 } }

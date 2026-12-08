@@ -1,0 +1,26 @@
+@layer ui.components {
+  [data-ui="collapsible-trigger"] {
+    font-family: var(--ui-font);
+    cursor: pointer;
+  }
+  [data-ui="collapsible-trigger"]:is(:disabled, [aria-disabled="true"]) { cursor: not-allowed; opacity: 0.5; }
+  [data-ui="collapsible-trigger"]:focus-visible { outline: 2px solid transparent; box-shadow: var(--ui-focus-ring); }
+
+  /* height animation without measuring: grid rows go 0fr -> 1fr */
+  [data-ui="collapsible-content"] {
+    display: grid;
+    grid-template-rows: 0fr;
+    visibility: hidden;
+    transition:
+      grid-template-rows calc(var(--ui-duration) * 1.4) var(--ui-ease),
+      visibility 0s linear calc(var(--ui-duration) * 1.4);
+  }
+  [data-ui="collapsible-content"][data-state="open"] {
+    grid-template-rows: 1fr;
+    visibility: visible;
+    transition-delay: 0s, 0s;
+  }
+  [data-ui="collapsible-inner"] { min-block-size: 0; overflow: hidden; }
+
+  @media (prefers-reduced-motion: reduce) { [data-ui="collapsible-content"] { transition: none; } }
+}

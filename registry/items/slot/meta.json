@@ -1,0 +1,1 @@
+{ "name": "slot", "type": "primitive", "description": "asChild support: merge props, handlers, className, style and refs into the child.", "dependencies": ["compose-refs"], "files": ["slot.tsx"], "budget": { "gzipJs": 600 } }

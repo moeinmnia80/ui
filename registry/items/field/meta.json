@@ -1,0 +1,5 @@
+{
+  "name": "field", "type": "component", "description": "Label + control + description + error wiring (ids, aria-describedby, aria-invalid, disabled, required).",
+  "dependencies": ["field-context", "label"], "files": ["field.tsx", "field.css"], "budget": { "gzipJs": 1500, "gzipCss": 450 },
+  "a11y": ["label[for] <-> control[id] generated automatically", "aria-describedby lists description/error only while they exist", "aria-invalid from `invalid`", "FieldError is role=alert and renders only when invalid", "Group controls (radiogroup) are named with aria-labelledby"]
+}

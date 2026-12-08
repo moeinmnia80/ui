@@ -1,0 +1,544 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "name": "accordion",
+      "type": "component",
+      "description": "Single or multiple expandable sections (WAI-ARIA accordion): headings, aria-expanded, arrow/Home/End between headers.",
+      "dependencies": [
+        "collapsible",
+        "create-context",
+        "use-controllable-state"
+      ],
+      "hash": "77217aa3c55af3d62afa0625c8245acd96345817ce82458224dd0ed0a230bf2e"
+    },
+    {
+      "name": "alert",
+      "type": "component",
+      "description": "Inline message with variants and icons. Announces only when asked (live), optional dismiss.",
+      "dependencies": [],
+      "hash": "3f36384e79a97547c405e095cedbe483b557ad4402e39fcb1f8e1f24bb96a7f0"
+    },
+    {
+      "name": "aspect-ratio",
+      "type": "component",
+      "description": "Keeps media or any content at a fixed proportion with the native aspect-ratio property.",
+      "dependencies": [],
+      "hash": "f586596d3e8fa90897569f8f091c255c6cd9e0052c9db8d82d69e9612ae25791"
+    },
+    {
+      "name": "avatar",
+      "type": "component",
+      "description": "Avatar with preloaded image, delayed fallback and an overlapping group.",
+      "dependencies": [
+        "create-context"
+      ],
+      "hash": "37f3eec0cfa8cf928fbc1df5220abc297c0e7320afe6d586e361aeceeb517a99"
+    },
+    {
+      "name": "badge",
+      "type": "component",
+      "description": "Small status label with variants and asChild.",
+      "dependencies": [
+        "slot"
+      ],
+      "hash": "ddf90e45135ae145aec4a45e07d2546f883a1ed7a1cf86d7a7c066363d63568b"
+    },
+    {
+      "name": "base",
+      "type": "style",
+      "description": "Layer order + design tokens (light/dark, modern skin as default).",
+      "dependencies": [],
+      "hash": "634deb0419dcf58e77e28bf3a4b7c35f12526bd1ce76b6ad9fc739ef8fca8e23"
+    },
+    {
+      "name": "breadcrumb",
+      "type": "component",
+      "description": "Breadcrumb trail: nav landmark + ordered list, aria-current page, decorative separators, router links via asChild.",
+      "dependencies": [
+        "slot",
+        "visually-hidden"
+      ],
+      "hash": "97ef0b188b2d5fcd2c010bd18e92531e62a16d9423425cdf699b1c681eb9b589"
+    },
+    {
+      "name": "button",
+      "type": "component",
+      "description": "Button with variants, sizes, asChild and a CSS-only loading state.",
+      "dependencies": [
+        "slot"
+      ],
+      "hash": "d67208b7f11e3fc8252c09f37457bd41aad2ebcfe5fc3036104bdd7da688869d"
+    },
+    {
+      "name": "button-group",
+      "type": "component",
+      "description": "Joins buttons into a single segmented control (RTL-safe logical radii).",
+      "dependencies": [
+        "button"
+      ],
+      "hash": "445b2e94c97c8ed7e4c73b825dfe613f7a9827ae71f8eb1d9ce355c8bddab2b1"
+    },
+    {
+      "name": "card",
+      "type": "component",
+      "description": "Surface with header (title, description, action), content and footer.",
+      "dependencies": [],
+      "hash": "cc4fa1c8f40cf4522a225906870ee0ad9c381cfee0cfd636cf3677014fb19caa"
+    },
+    {
+      "name": "checkbox",
+      "type": "component",
+      "description": "Native checkbox drawn with CSS: indeterminate, controlled or native-uncontrolled (react-hook-form friendly).",
+      "dependencies": [
+        "compose-refs",
+        "field-context"
+      ],
+      "hash": "0c95222b2d9f8765ffd63646dec2f869c00d8d8cc8d875ffe7f85bf8eff92847"
+    },
+    {
+      "name": "collapsible",
+      "type": "component",
+      "description": "Show/hide a region: trigger and content are separate parts; CSS-only height animation.",
+      "dependencies": [
+        "slot",
+        "create-context",
+        "use-controllable-state"
+      ],
+      "hash": "8529e9b44cffd13d6552aac2657c371a9e47e6331f80ec3e769135ceb4a33c65"
+    },
+    {
+      "name": "compose-refs",
+      "type": "primitive",
+      "description": "Merge multiple refs into one stable callback ref.",
+      "dependencies": [],
+      "hash": "21c56786460674f0f77e1fe3d7348728d21b511041f58c9ea1feb71606675423"
+    },
+    {
+      "name": "create-context",
+      "type": "primitive",
+      "description": "Typed context factory with a helpful error outside the root.",
+      "dependencies": [],
+      "hash": "50d61d0adbc0258c6bcf49b606f8ac4acfbb3d843e8f45e455c433da67f721b6"
+    },
+    {
+      "name": "dialog",
+      "type": "component",
+      "description": "Modal dialog on native <dialog>: focus trap, inert background, Escape, top layer and focus restore come from the browser.",
+      "dependencies": [
+        "slot",
+        "compose-refs",
+        "create-context",
+        "use-controllable-state",
+        "use-presence"
+      ],
+      "hash": "7b4554f3964f793d5360fb3c4bc1de993b8e0f67890f84ea516df40dd56d7001"
+    },
+    {
+      "name": "dropdown-menu",
+      "type": "component",
+      "description": "WAI-ARIA menu button + menu: items, checkbox / radio items, labels, separators, type-to-find. Top layer, flip/shift positioning.",
+      "dependencies": [
+        "compose-refs",
+        "create-context",
+        "slot",
+        "use-controllable-state",
+        "use-floating-layer",
+        "use-outside-press",
+        "use-presence",
+        "use-typeahead"
+      ],
+      "hash": "026bfa95fcb9623a5b3226d5625d2ad8876e5e4c9c5f0d0db2e9e16e95f2cc04"
+    },
+    {
+      "name": "empty-state",
+      "type": "component",
+      "description": "Placeholder for empty lists/results: icon, title (choose heading level), description, actions.",
+      "dependencies": [],
+      "hash": "b6c657dfee203431e38478d9ce46440f452a5964b9735bef32b3d60c854a3b3e"
+    },
+    {
+      "name": "field",
+      "type": "component",
+      "description": "Label + control + description + error wiring (ids, aria-describedby, aria-invalid, disabled, required).",
+      "dependencies": [
+        "field-context",
+        "label"
+      ],
+      "hash": "3dc1196388f23d73a398941a1d4b6c107479e47d9878d30abfc524ddc6c6e069"
+    },
+    {
+      "name": "field-context",
+      "type": "primitive",
+      "description": "Optional context that wires controls to a Field (id, aria-describedby, invalid, disabled, required).",
+      "dependencies": [],
+      "hash": "21d27da7c5f356d7a431d719d403f7fd59ab4d5e78cd1997c2a052a490f57c63"
+    },
+    {
+      "name": "icon-button",
+      "type": "component",
+      "description": "Icon-only Button with a REQUIRED label (aria-label + title).",
+      "dependencies": [
+        "button"
+      ],
+      "hash": "1940b33586003dc86c00683e7c0abf11dab3067c9ea39bed23c29ab925712573"
+    },
+    {
+      "name": "input",
+      "type": "component",
+      "description": "Text input. Works alone, with react-hook-form register, or inside Field.",
+      "dependencies": [
+        "field-context"
+      ],
+      "hash": "53cadaa9c50ec29c98e958a2d4aae5ff403e6843b123fdc164c9501a82037675"
+    },
+    {
+      "name": "input-group",
+      "type": "component",
+      "description": "Input with icon/text/button addons under one border and focus ring.",
+      "dependencies": [
+        "input"
+      ],
+      "hash": "9598ef4a52bfeb0411abc52d82f6950f607b9b0f6372f27d47878c4f958b56b4"
+    },
+    {
+      "name": "kbd",
+      "type": "component",
+      "description": "Keyboard key hint (semantic <kbd>).",
+      "dependencies": [],
+      "hash": "897b7297e1cd203d8000b22a4ee2edcffac202a6f5e7f0a622713885d102441d"
+    },
+    {
+      "name": "label",
+      "type": "component",
+      "description": "Styled <label>.",
+      "dependencies": [],
+      "hash": "487b012129404d050d9263809c3febd88270e501900e1e3bc5c34a45c11bbb4c"
+    },
+    {
+      "name": "link",
+      "type": "component",
+      "description": "Styled anchor; asChild for router links; safe external links.",
+      "dependencies": [
+        "slot",
+        "visually-hidden"
+      ],
+      "hash": "74c0c0516d41aaee9f380507ade0f7216923870ebe8ef49ee3e014ccea6c0828"
+    },
+    {
+      "name": "number-input",
+      "type": "component",
+      "description": "Spinbutton with steppers; parses Persian/Arabic digits; arrows, PageUp/Down, Home/End; clamps and rounds on commit.",
+      "dependencies": [
+        "input",
+        "input-group",
+        "use-controllable-state"
+      ],
+      "hash": "b5650143b1682f6a5a9b648221dffb315c91cf74ec9028b2c5270e2dbdd6b069"
+    },
+    {
+      "name": "pagination",
+      "type": "component",
+      "description": "Pagination: pure getPaginationRange, composable parts, and a ready PaginationNav (buttons, or real links with renderHref).",
+      "dependencies": [
+        "slot"
+      ],
+      "hash": "4c8a3eee097cfead733158d2a420c6d9b35ab59afaff61afd4a26410c3daba31"
+    },
+    {
+      "name": "password-input",
+      "type": "component",
+      "description": "Password field with a reveal toggle (aria-pressed, translatable label).",
+      "dependencies": [
+        "input",
+        "input-group"
+      ],
+      "hash": "9c41955929d3fad09ba34291a6bd3a87a01efacb00f35088c1393aa5a78db551"
+    },
+    {
+      "name": "popover",
+      "type": "component",
+      "description": "Non-modal popup dialog anchored to a trigger: top layer (native popover), flip/shift positioning, focus in and back, Escape + outside press.",
+      "dependencies": [
+        "compose-refs",
+        "create-context",
+        "slot",
+        "use-controllable-state",
+        "use-floating-layer",
+        "use-outside-press",
+        "use-presence"
+      ],
+      "hash": "ed0f243bfdfc52a9628b77fda63342863523d4e616a93a92dd71cfd3e0aabbe4"
+    },
+    {
+      "name": "progress",
+      "type": "component",
+      "description": "Determinate / indeterminate progress bar (role=progressbar), RTL-correct fill.",
+      "dependencies": [],
+      "hash": "3a3a456492ea5f426b0e06a7aefa82b4ca1baa067ceb43aaf1949938b457aaf8"
+    },
+    {
+      "name": "radio-group",
+      "type": "component",
+      "description": "Radio group on native radios: native arrow keys, roving tab stop, RTL and form posting.",
+      "dependencies": [
+        "checkbox",
+        "create-context",
+        "field-context"
+      ],
+      "hash": "83a77d6e94fe909919d1b762f1f2a46a1262f5833e56b2428f1b14a14b407160"
+    },
+    {
+      "name": "scroll-area",
+      "type": "component",
+      "description": "Scroll container: native scrolling, thin themed scrollbar, optional scroll-driven edge fades. Zero JavaScript.",
+      "dependencies": [],
+      "hash": "408b618ac1762f0f43b9b4b1b68d36f52501a3128de68d290c7ff78db2726343"
+    },
+    {
+      "name": "select",
+      "type": "component",
+      "description": "Custom select (WAI-ARIA select-only combobox): keyboard, type-to-find, groups, flip/shift positioning, native popover top layer.",
+      "dependencies": [
+        "compose-refs",
+        "create-context",
+        "field-context",
+        "use-controllable-state",
+        "use-outside-press",
+        "use-position",
+        "use-typeahead"
+      ],
+      "hash": "d3778df38010c2af4fa22eacb8c0ff514cb06a7ec21df7973785aea34e0b800f"
+    },
+    {
+      "name": "separator",
+      "type": "component",
+      "description": "Divider. Decorative by default (role=none); real separator role on request.",
+      "dependencies": [],
+      "hash": "6d21ae5b6440fc8697f076e6355d60d031ee2acd208fa9533654f10e00cba4ca"
+    },
+    {
+      "name": "skeleton",
+      "type": "component",
+      "description": "Loading placeholder with a pulse (off for reduced motion).",
+      "dependencies": [],
+      "hash": "6217553c7660cf7b55a9043c0c1d7c2ba688ddd09f7dd47a5e1f00ec14b4cc63"
+    },
+    {
+      "name": "skin-brutal",
+      "type": "skin",
+      "description": "Hard borders, offset shadows, press-down buttons.",
+      "dependencies": [
+        "base"
+      ],
+      "hash": "0164c12f10b23d31fc95351ee83371b8aef69fe48ff1ef4ae9c92b6f08b21640"
+    },
+    {
+      "name": "skin-glass",
+      "type": "skin",
+      "description": "Translucent surfaces with backdrop blur and a blue-violet accent.",
+      "dependencies": [
+        "base"
+      ],
+      "hash": "66b5efc03c2253fdd123c47d93771d262568f985000e957975e540cfab46ed0f"
+    },
+    {
+      "name": "skin-paper",
+      "type": "skin",
+      "description": "Editorial: warm paper, serif type, hairlines, terracotta ink.",
+      "dependencies": [
+        "base"
+      ],
+      "hash": "fec91e28443ed4606e975a6f8fd3fe8a201d33785a590fe54d0fd9b4b0f53bf3"
+    },
+    {
+      "name": "skin-soft",
+      "type": "skin",
+      "description": "Rounded, gentle shadows.",
+      "dependencies": [
+        "base"
+      ],
+      "hash": "4e7ff0eb3a5967de96f899ce5bbe1ff113b397d21df68f83b9025b3280993748"
+    },
+    {
+      "name": "skin-violet",
+      "type": "skin",
+      "description": "Colourful and tactile: violet gradient fills, sheen, springy presses.",
+      "dependencies": [
+        "base"
+      ],
+      "hash": "4e7dd09b7294e7b2c9a9aa101d899773c61dbf758da37ae36217609273446685"
+    },
+    {
+      "name": "slider",
+      "type": "component",
+      "description": "Single-thumb slider on native <input type=range> with a themed filled track; RTL aware.",
+      "dependencies": [
+        "field-context"
+      ],
+      "hash": "63a2edf7300e41b0a08335b0a83932417a170c03142e7a509340f2409cfb2016"
+    },
+    {
+      "name": "slot",
+      "type": "primitive",
+      "description": "asChild support: merge props, handlers, className, style and refs into the child.",
+      "dependencies": [
+        "compose-refs"
+      ],
+      "hash": "a6e1c0ec0a4bf17536aa6cf2656c0244d361525b97cebea7b3535215261a40e6"
+    },
+    {
+      "name": "spinner",
+      "type": "component",
+      "description": "Loading indicator with a translatable screen-reader label (or decorative).",
+      "dependencies": [
+        "visually-hidden"
+      ],
+      "hash": "02dceb80efb84b5e08c55920b8be371e09a40951ccf7945375d563c87849e5a1"
+    },
+    {
+      "name": "stepper",
+      "type": "component",
+      "description": "Step indicator: ordered list, aria-current=step, complete/current/upcoming, optional click-back on completed steps; horizontal or vertical, RTL-correct.",
+      "dependencies": [
+        "create-context",
+        "visually-hidden"
+      ],
+      "hash": "2fd6784116cc81c3dd3df217c9a6bd5aaea6902cf29fb8f3345247ed599a692f"
+    },
+    {
+      "name": "switch",
+      "type": "component",
+      "description": "Native checkbox with role=switch, RTL-correct thumb travel, uncontrolled or controlled.",
+      "dependencies": [
+        "field-context"
+      ],
+      "hash": "f5c1ab100cfc6f502fed60aa767b48e7ef6635a55379375dddd7d40f4f797a41"
+    },
+    {
+      "name": "tabs",
+      "type": "component",
+      "description": "WAI-ARIA tabs: automatic or manual activation, RTL-aware arrow keys, pill or line variant, vertical orientation.",
+      "dependencies": [
+        "compose-refs",
+        "create-context",
+        "use-controllable-state",
+        "use-roving-focus"
+      ],
+      "hash": "dc83d9a6f32d2500b823d033567c5644f68db96c1623a0029add8facefcdeaa8"
+    },
+    {
+      "name": "textarea",
+      "type": "component",
+      "description": "Multiline input; optional CSS-only auto-resize.",
+      "dependencies": [
+        "input",
+        "field-context"
+      ],
+      "hash": "a6b153c2214d8579bf43400e55b9b25f0c9e47c9ef740a9b6b32a92d7d4da4bd"
+    },
+    {
+      "name": "toast",
+      "type": "component",
+      "description": "Imperative toasts (toast(), toast.promise) with a persistent live region, pause on hover/focus/hidden tab, Escape and hotkey, top-layer rendering. No provider.",
+      "dependencies": [
+        "spinner",
+        "use-presence"
+      ],
+      "hash": "4e9ec74635829136882bdb0d275785d711f32714abe08502df45ebd27a3dc066"
+    },
+    {
+      "name": "toggle",
+      "type": "component",
+      "description": "Two-state toggle button (aria-pressed), controlled or uncontrolled.",
+      "dependencies": [
+        "use-controllable-state"
+      ],
+      "hash": "c25ff9ed9b15d6c1c300d074f1b674d67818302f0bc9a1fd8107f8314f74ac7f"
+    },
+    {
+      "name": "toggle-group",
+      "type": "component",
+      "description": "Single or multiple selection of toggles with roving focus (arrows, Home/End, RTL-aware).",
+      "dependencies": [
+        "toggle",
+        "use-roving-focus",
+        "create-context",
+        "compose-refs",
+        "use-controllable-state"
+      ],
+      "hash": "05df69fa3ccc45d8045f45e80af6f35290634b1dcd034a459ec9191d5764f305"
+    },
+    {
+      "name": "tooltip",
+      "type": "component",
+      "description": "Tooltip meeting WCAG 1.4.13: dismissible (Escape), hoverable, persistent. Hover delay + warm-up, keyboard focus, no touch. Top layer via native popover.",
+      "dependencies": [
+        "compose-refs",
+        "create-context",
+        "slot",
+        "use-controllable-state",
+        "use-floating-layer"
+      ],
+      "hash": "8d548749883591edba4e61359a3cc3e11e8c6e700d7a0c3e75372472b770a02c"
+    },
+    {
+      "name": "use-controllable-state",
+      "type": "primitive",
+      "description": "Controlled/uncontrolled state with a stable setter.",
+      "dependencies": [],
+      "hash": "cc72f08705331eab12c3bdf97fef0ee2132f1418a6e364f291eb82cc7e685eb2"
+    },
+    {
+      "name": "use-floating-layer",
+      "type": "primitive",
+      "description": "Top-layer floating surface (native popover=manual) anchored with usePosition. Shared by popover, tooltip and menus.",
+      "dependencies": [
+        "use-position"
+      ],
+      "hash": "f73a035b8deff2e96ec5adbc273562827d7a8ceeb5a18ad04da11441f7a6429e"
+    },
+    {
+      "name": "use-outside-press",
+      "type": "primitive",
+      "description": "Detect pointer presses outside a set of elements (light dismiss).",
+      "dependencies": [],
+      "hash": "b936bec62a4bb4aa4d468468d7669977203c25295ccb815ba37d0be018b6f060"
+    },
+    {
+      "name": "use-position",
+      "type": "primitive",
+      "description": "Anchored positioning: flip, shift, match-width, RTL-aware. Pure computePosition + a hook that writes CSS variables (no re-renders on scroll).",
+      "dependencies": [],
+      "hash": "a5bba0b03f934b885f2f7c3bf76be2a57b8ad52335f0cf5f2c243f793b854b63"
+    },
+    {
+      "name": "use-presence",
+      "type": "primitive",
+      "description": "Keep content mounted while a CSS exit animation plays.",
+      "dependencies": [],
+      "hash": "030585051d69bf2b9a1937b374c98185d447d16f4ea8de7c25320fa579ca32f2"
+    },
+    {
+      "name": "use-roving-focus",
+      "type": "primitive",
+      "description": "Roving tabindex + arrow/Home/End navigation, RTL-aware, DOM-order based.",
+      "dependencies": [],
+      "hash": "b046f8f4ad9ee3642807265da9798351a2cac0d5f3bb0c873d1351b22b435710"
+    },
+    {
+      "name": "use-typeahead",
+      "type": "primitive",
+      "description": "Type-to-find for listboxes and menus (prefix search, repeated-key cycling).",
+      "dependencies": [],
+      "hash": "fd51da4081bfe1901b02a7b25ff663b355b7506d8dfd86da056bbadc78e0a4d3"
+    },
+    {
+      "name": "visually-hidden",
+      "type": "primitive",
+      "description": "Screen-reader-only text with inline styles (no CSS needed).",
+      "dependencies": [],
+      "hash": "c45c161ef36ef5cc34d53390ec94cc2fbe0ed15bb05eaeca64365574fb363a8e"
+    }
+  ]
+}

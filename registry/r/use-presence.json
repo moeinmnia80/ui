@@ -1,0 +1,17 @@
+{
+  "name": "use-presence",
+  "type": "primitive",
+  "description": "Keep content mounted while a CSS exit animation plays.",
+  "dependencies": [],
+  "files": [
+    {
+      "name": "use-presence.ts",
+      "hash": "1b89c0c1fd808c349d93dc8e352ffa51ee18ae9f9d2f85bac81cada345597bf2",
+      "content": "import * as React from \"react\";\n\nfunction toMs(value: string): number[] {\n  return value.split(\",\").map((part) => {\n    const n = parseFloat(part);\n    return part.trim().endsWith(\"ms\") ? n : n * 1000;\n  });\n}\n\n/** Longest CSS transition/animation (duration + delay) on an element, in ms. */\nfunction exitDuration(el: Element): number {\n  const s = getComputedStyle(el);\n  const total = (d: string, delay: string) => {\n    const durations = toMs(d);\n    const delays = toMs(delay);\n    return Math.max(0, ...durations.map((v, i) => v + (delays[i % delays.length] ?? 0)));\n  };\n  return Math.max(\n    total(s.transitionDuration || \"0s\", s.transitionDelay || \"0s\"),\n    total(s.animationDuration || \"0s\", s.animationDelay || \"0s\")\n  );\n}\n\n/**\n * Keeps content mounted while a CSS exit transition/animation runs.\n * Returns `mounted`: true while `present` OR while the exit is still playing.\n * No animation (or reduced motion) -> unmounts right away.\n */\nexport function usePresence(present: boolean, ref: React.RefObject<HTMLElement | null>) {\n  const [mounted, setMounted] = React.useState(present);\n  if (present && !mounted) setMounted(true);\n\n  React.useEffect(() => {\n    if (present || !mounted) return;\n    const el = ref.current;\n    const ms = el ? exitDuration(el) : 0;\n    if (ms <= 20) {\n      setMounted(false);\n      return;\n    }\n    const id = setTimeout(() => setMounted(false), ms + 30);\n    return () => clearTimeout(id);\n  }, [present, mounted, ref]);\n\n  return mounted;\n}\n"
+    }
+  ],
+  "budget": {
+    "gzipJs": 500
+  },
+  "hash": "030585051d69bf2b9a1937b374c98185d447d16f4ea8de7c25320fa579ca32f2"
+}

@@ -1,0 +1,23 @@
+{
+  "name": "input",
+  "type": "component",
+  "description": "Text input. Works alone, with react-hook-form register, or inside Field.",
+  "dependencies": [
+    "field-context"
+  ],
+  "files": [
+    "input.tsx",
+    "input.css"
+  ],
+  "budget": {
+    "gzipJs": 450,
+    "gzipCss": 700
+  },
+  "a11y": [
+    "Native <input>; wired to Field automatically",
+    "Neutral hairline border by default (shadcn look); prefers-contrast: more or data-ui-contrast=\"more\" raises it to >= 3:1",
+    "16px font on touch devices (no iOS zoom)",
+    "aria-invalid styles"
+  ],
+  "usage": "import { Input } from \"@/components/ui/input\";\n<Input name=\"email\" type=\"email\" aria-label=\"Email\" />"
+}

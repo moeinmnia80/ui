@@ -1,0 +1,649 @@
+# @moeinmnia/ui — full reference
+
+## accordion (component)
+Single or multiple expandable sections (WAI-ARIA accordion): headings, aria-expanded, arrow/Home/End between headers.
+Install: npx @moeinmnia/ui add accordion
+Depends on: collapsible, create-context, use-controllable-state
+Budget (gzip bytes): js 1700, css 700
+Accessibility:
+- Each trigger is a button inside a heading (level is a prop)
+- aria-expanded + aria-controls on every trigger
+- Up/Down/Home/End move between headers (wrapping, disabled skipped); Tab still visits each header
+- single (optionally collapsible) or multiple
+- Disabled items are skipped by keyboard navigation
+Usage: (not documented yet)
+
+## alert (component)
+Inline message with variants and icons. Announces only when asked (live), optional dismiss.
+Install: npx @moeinmnia/ui add alert
+Depends on: nothing
+Budget (gzip bytes): js 900, css 800
+Accessibility:
+- Static by default: no role=alert on load (it would interrupt screen readers)
+- live=polite -> role=status, live=assertive -> role=alert
+- Icon is decorative (aria-hidden); meaning lives in the text, color is never the only signal
+- Dismiss label is a prop
+Usage: (not documented yet)
+
+## aspect-ratio (component)
+Keeps media or any content at a fixed proportion with the native aspect-ratio property.
+Install: npx @moeinmnia/ui add aspect-ratio
+Depends on: nothing
+Budget (gzip bytes): js 350, css 300
+Usage: (not documented yet)
+
+## avatar (component)
+Avatar with preloaded image, delayed fallback and an overlapping group.
+Install: npx @moeinmnia/ui add avatar
+Depends on: create-context
+Budget (gzip bytes): js 1100, css 600
+Accessibility:
+- alt is a required prop on AvatarImage
+- Image only rendered after it loads: no broken-image icon or alt text flash
+Usage: (not documented yet)
+
+## badge (component)
+Small status label with variants and asChild.
+Install: npx @moeinmnia/ui add badge
+Depends on: slot
+Budget (gzip bytes): js 350, css 600
+Accessibility:
+- Presentational text; color is never the only signal (keep the label text meaningful)
+Usage: (not documented yet)
+
+## base (style)
+Layer order + design tokens (light/dark, modern skin as default).
+Install: npx @moeinmnia/ui add base
+Depends on: nothing
+Budget (gzip bytes): js -, css 1900
+Usage: (not documented yet)
+
+## breadcrumb (component)
+Breadcrumb trail: nav landmark + ordered list, aria-current page, decorative separators, router links via asChild.
+Install: npx @moeinmnia/ui add breadcrumb
+Depends on: slot, visually-hidden
+Budget (gzip bytes): js 900, css 600
+Accessibility:
+- <nav aria-label> (label is a prop) containing an <ol>
+- Current page is aria-current=page and not a link
+- Separators are aria-hidden presentational items; the chevron mirrors in RTL
+- Ellipsis has a translatable screen-reader label
+Usage: (not documented yet)
+
+## button (component)
+Button with variants, sizes, asChild and a CSS-only loading state.
+Install: npx @moeinmnia/ui add button
+Depends on: slot
+Budget (gzip bytes): js 650, css 1400
+Accessibility:
+- Native <button>, type=button by default
+- loading keeps focus and sets aria-busy + aria-disabled
+- asChild + disabled uses aria-disabled and blocks click
+- Visible :focus-visible ring
+Usage:
+```tsx
+import { Button } from "@/components/ui/button";
+<Button>Save</Button>
+```
+
+## button-group (component)
+Joins buttons into a single segmented control (RTL-safe logical radii).
+Install: npx @moeinmnia/ui add button-group
+Depends on: button
+Budget (gzip bytes): js 250, css 450
+Accessibility:
+- role=group; label it with aria-label/aria-labelledby when meaningful
+Usage: (not documented yet)
+
+## card (component)
+Surface with header (title, description, action), content and footer.
+Install: npx @moeinmnia/ui add card
+Depends on: nothing
+Budget (gzip bytes): js 650, css 700
+Accessibility:
+- Presentational container; title level is a prop (as) so the page outline stays correct
+Usage: (not documented yet)
+
+## checkbox (component)
+Native checkbox drawn with CSS: indeterminate, controlled or native-uncontrolled (react-hook-form friendly).
+Install: npx @moeinmnia/ui add checkbox
+Depends on: compose-refs, field-context
+Budget (gzip bytes): js 750, css 950
+Accessibility:
+- Real <input type=checkbox>: keyboard, forms, autofill, screen readers built in
+- Indeterminate is exposed natively as mixed
+- Neutral hairline border by default (shadcn look); prefers-contrast: more or data-ui-contrast="more" raises it to >= 3:1
+- Windows high-contrast (forced-colors) supported
+Usage:
+```tsx
+import { Checkbox } from "@/components/ui/checkbox";
+<Checkbox name="terms" aria-label="Accept terms" />
+```
+
+## collapsible (component)
+Show/hide a region: trigger and content are separate parts; CSS-only height animation.
+Install: npx @moeinmnia/ui add collapsible
+Depends on: slot, create-context, use-controllable-state
+Budget (gzip bytes): js 1100, css 500
+Accessibility:
+- Trigger is a real button with aria-expanded and aria-controls
+- Closed content is visibility:hidden: not focusable, not read
+- asChild + disabled uses aria-disabled and blocks the click
+- Reduced motion removes the animation
+Usage: (not documented yet)
+
+## compose-refs (primitive)
+Merge multiple refs into one stable callback ref.
+Install: npx @moeinmnia/ui add compose-refs
+Depends on: nothing
+Budget (gzip bytes): js 250, css -
+Usage: (not documented yet)
+
+## create-context (primitive)
+Typed context factory with a helpful error outside the root.
+Install: npx @moeinmnia/ui add create-context
+Depends on: nothing
+Budget (gzip bytes): js 250, css -
+Usage: (not documented yet)
+
+## dialog (component)
+Modal dialog on native <dialog>: focus trap, inert background, Escape, top layer and focus restore come from the browser.
+Install: npx @moeinmnia/ui add dialog
+Depends on: slot, compose-refs, create-context, use-controllable-state, use-presence
+Budget (gzip bytes): js 1900, css 1000
+Accessibility:
+- showModal(): focus trapped, background inert, focus restored on close
+- aria-labelledby / aria-describedby wired only when Title / Description exist
+- Escape goes through state so controlled dialogs can refuse
+- Backdrop dismiss requires press start AND end on the backdrop
+- closeLabel is a prop (no hard-coded language)
+- Reduced motion respected
+Usage:
+```tsx
+import { Dialog, DialogTrigger, DialogContent, DialogTitle } from "@/components/ui/dialog";
+<Dialog><DialogTrigger>Open</DialogTrigger>
+  <DialogContent><DialogTitle>Hello</DialogTitle></DialogContent>
+</Dialog>
+```
+
+## dropdown-menu (component)
+WAI-ARIA menu button + menu: items, checkbox / radio items, labels, separators, type-to-find. Top layer, flip/shift positioning.
+Install: npx @moeinmnia/ui add dropdown-menu
+Depends on: compose-refs, create-context, slot, use-controllable-state, use-floating-layer, use-outside-press, use-presence, use-typeahead
+Budget (gzip bytes): js 3000, css 1200
+Accessibility:
+- Trigger: aria-haspopup=menu, aria-expanded, aria-controls only while open
+- role=menu / menuitem / menuitemcheckbox / menuitemradio, aria-checked, aria-disabled
+- Keys: ArrowDown/Up (wrap), Home/End, Enter/Space, Escape (focus back to trigger), Tab closes, type-to-find
+- ArrowDown/ArrowUp on the closed trigger open it on the first / last item
+- Escape is consumed so a surrounding Dialog stays open
+- Hover moves real focus like a native menu
+- forced-colors highlight; reduced motion respected
+- Not yet: submenus, context-menu, menubar
+Usage:
+```tsx
+import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem } from "@/components/ui/dropdown-menu";
+<DropdownMenu><DropdownMenuTrigger>Actions</DropdownMenuTrigger>
+  <DropdownMenuContent><DropdownMenuItem>Rename</DropdownMenuItem></DropdownMenuContent>
+</DropdownMenu>
+```
+
+## empty-state (component)
+Placeholder for empty lists/results: icon, title (choose heading level), description, actions.
+Install: npx @moeinmnia/ui add empty-state
+Depends on: nothing
+Budget (gzip bytes): js 650, css 550
+Accessibility:
+- Title heading level is a prop (as) so the page outline stays correct
+- Icon is aria-hidden
+Usage: (not documented yet)
+
+## field (component)
+Label + control + description + error wiring (ids, aria-describedby, aria-invalid, disabled, required).
+Install: npx @moeinmnia/ui add field
+Depends on: field-context, label
+Budget (gzip bytes): js 1500, css 450
+Accessibility:
+- label[for] <-> control[id] generated automatically
+- aria-describedby lists description/error only while they exist
+- aria-invalid from `invalid`
+- FieldError is role=alert and renders only when invalid
+- Group controls (radiogroup) are named with aria-labelledby
+Usage: (not documented yet)
+
+## field-context (primitive)
+Optional context that wires controls to a Field (id, aria-describedby, invalid, disabled, required).
+Install: npx @moeinmnia/ui add field-context
+Depends on: nothing
+Budget (gzip bytes): js 600, css -
+Usage: (not documented yet)
+
+## icon-button (component)
+Icon-only Button with a REQUIRED label (aria-label + title).
+Install: npx @moeinmnia/ui add icon-button
+Depends on: button
+Budget (gzip bytes): js 400, css -
+Accessibility:
+- label is a required prop
+- icon is aria-hidden
+Usage: (not documented yet)
+
+## input (component)
+Text input. Works alone, with react-hook-form register, or inside Field.
+Install: npx @moeinmnia/ui add input
+Depends on: field-context
+Budget (gzip bytes): js 450, css 700
+Accessibility:
+- Native <input>; wired to Field automatically
+- Neutral hairline border by default (shadcn look); prefers-contrast: more or data-ui-contrast="more" raises it to >= 3:1
+- 16px font on touch devices (no iOS zoom)
+- aria-invalid styles
+Usage:
+```tsx
+import { Input } from "@/components/ui/input";
+<Input name="email" type="email" aria-label="Email" />
+```
+
+## input-group (component)
+Input with icon/text/button addons under one border and focus ring.
+Install: npx @moeinmnia/ui add input-group
+Depends on: input
+Budget (gzip bytes): js 450, css 900
+Accessibility:
+- Focus ring on the whole group via :has(:focus-visible)
+- Addon click focuses the input but never steals clicks from buttons/links
+Usage: (not documented yet)
+
+## kbd (component)
+Keyboard key hint (semantic <kbd>).
+Install: npx @moeinmnia/ui add kbd
+Depends on: nothing
+Budget (gzip bytes): js 200, css 300
+Usage: (not documented yet)
+
+## label (component)
+Styled <label>.
+Install: npx @moeinmnia/ui add label
+Depends on: nothing
+Budget (gzip bytes): js 200, css 250
+Usage: (not documented yet)
+
+## link (component)
+Styled anchor; asChild for router links; safe external links.
+Install: npx @moeinmnia/ui add link
+Depends on: slot, visually-hidden
+Budget (gzip bytes): js 600, css 400
+Accessibility:
+- external adds rel=noopener noreferrer + screen-reader text (label is a prop)
+- Underlined by default: links are not identified by color alone
+- Visible focus ring
+Usage: (not documented yet)
+
+## number-input (component)
+Spinbutton with steppers; parses Persian/Arabic digits; arrows, PageUp/Down, Home/End; clamps and rounds on commit.
+Install: npx @moeinmnia/ui add number-input
+Depends on: input, input-group, use-controllable-state
+Budget (gzip bytes): js 1900, css -
+Accessibility:
+- role=spinbutton with aria-valuenow/min/max
+- Keyboard: Up/Down, Shift/PageUp/PageDown x10, Home/End
+- Stepper labels are props (translate them)
+- inputMode=decimal for mobile keyboards
+- Steppers are tabindex=-1 (the keyboard has arrows) but remain buttons for AT
+Usage: (not documented yet)
+
+## pagination (component)
+Pagination: pure getPaginationRange, composable parts, and a ready PaginationNav (buttons, or real links with renderHref).
+Install: npx @moeinmnia/ui add pagination
+Depends on: slot
+Budget (gzip bytes): js 2300, css 800
+Accessibility:
+- <nav aria-label> (label is a prop)
+- Current page: aria-current=page
+- Previous/Next are real disabled buttons (or aria-disabled links) at the ends
+- Every page button has a translatable aria-label (labels.page)
+- Ellipsis has a screen-reader label; chevrons mirror in RTL
+- Constant length range: the control does not shift while paging
+Usage: (not documented yet)
+
+## password-input (component)
+Password field with a reveal toggle (aria-pressed, translatable label).
+Install: npx @moeinmnia/ui add password-input
+Depends on: input, input-group
+Budget (gzip bytes): js 650, css -
+Accessibility:
+- Toggle button keeps a constant name; aria-pressed exposes the state
+- autocomplete defaults to current-password (override with new-password)
+- Wired to Field like any Input
+Usage: (not documented yet)
+
+## popover (component)
+Non-modal popup dialog anchored to a trigger: top layer (native popover), flip/shift positioning, focus in and back, Escape + outside press.
+Install: npx @moeinmnia/ui add popover
+Depends on: compose-refs, create-context, slot, use-controllable-state, use-floating-layer, use-outside-press, use-presence
+Budget (gzip bytes): js 1800, css 900
+Accessibility:
+- Trigger: aria-haspopup=dialog, aria-expanded, aria-controls (managed id wins over a user id)
+- role=dialog, labelled by PopoverTitle only when it exists
+- Focus moves into the popover on open; returns to the trigger on Escape / close button
+- Escape is consumed so a surrounding Dialog stays open
+- Outside press closes without stealing focus from what was clicked
+- Reduced motion respected
+Usage:
+```tsx
+import { Popover, PopoverTrigger, PopoverContent, PopoverTitle } from "@/components/ui/popover";
+<Popover><PopoverTrigger>Open</PopoverTrigger>
+  <PopoverContent><PopoverTitle>Hello</PopoverTitle></PopoverContent>
+</Popover>
+```
+
+## progress (component)
+Determinate / indeterminate progress bar (role=progressbar), RTL-correct fill.
+Install: npx @moeinmnia/ui add progress
+Depends on: nothing
+Budget (gzip bytes): js 600, css 600
+Accessibility:
+- role=progressbar with aria-valuemin/max/now
+- aria-valuenow omitted while indeterminate (per ARIA)
+- aria-valuetext via getValueLabel
+- Reduced motion replaces the sweeping bar with a static one
+Usage: (not documented yet)
+
+## radio-group (component)
+Radio group on native radios: native arrow keys, roving tab stop, RTL and form posting.
+Install: npx @moeinmnia/ui add radio-group
+Depends on: checkbox, create-context, field-context
+Budget (gzip bytes): js 1100, css 200
+Accessibility:
+- role=radiogroup, named by Field label via aria-labelledby
+- Native radios: arrow keys, Tab stop and selection handled by the browser
+- aria-invalid / aria-describedby / aria-required on the group
+- Visuals shared with checkbox.css (checkbox is a dependency for that)
+Usage: (not documented yet)
+
+## scroll-area (component)
+Scroll container: native scrolling, thin themed scrollbar, optional scroll-driven edge fades. Zero JavaScript.
+Install: npx @moeinmnia/ui add scroll-area
+Depends on: nothing
+Budget (gzip bytes): js 450, css 650
+Accessibility:
+- Focusable by default so keyboard users can scroll it (WCAG 2.1.1)
+- Optional label turns it into a named region
+- Native scrolling is untouched: wheel, touch, keyboard and find-in-page all work
+- Fade is progressive enhancement; it is a static hint tied to the scroll position, so it stays with reduced motion
+Usage: (not documented yet)
+
+## select (component)
+Custom select (WAI-ARIA select-only combobox): keyboard, type-to-find, groups, flip/shift positioning, native popover top layer.
+Install: npx @moeinmnia/ui add select
+Depends on: compose-refs, create-context, field-context, use-controllable-state, use-outside-press, use-position, use-typeahead
+Budget (gzip bytes): js 3600, css 1500
+Accessibility:
+- role=combobox trigger with aria-expanded / aria-controls / aria-activedescendant; focus never leaves the trigger
+- role=listbox / option / group with aria-selected and aria-disabled
+- Keys: Up/Down, Home/End, PageUp/PageDown, Enter/Space, Escape, Tab (commits), Alt+Up/Down, type-to-find
+- Escape is consumed so a surrounding Dialog stays open
+- Named by Field label (button is labelable; list via aria-labelledby)
+- Hidden input posts the value with forms
+- forced-colors highlight
+Usage:
+```tsx
+import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from "@/components/ui/select";
+<Select name="fruit"><SelectTrigger><SelectValue placeholder="Pick one" /></SelectTrigger>
+  <SelectContent><SelectItem value="apple">Apple</SelectItem></SelectContent>
+</Select>
+```
+
+## separator (component)
+Divider. Decorative by default (role=none); real separator role on request.
+Install: npx @moeinmnia/ui add separator
+Depends on: nothing
+Budget (gzip bytes): js 300, css 250
+Accessibility:
+- decorative -> role=none
+- non-decorative -> role=separator (+aria-orientation when vertical)
+Usage: (not documented yet)
+
+## skeleton (component)
+Loading placeholder with a pulse (off for reduced motion).
+Install: npx @moeinmnia/ui add skeleton
+Depends on: nothing
+Budget (gzip bytes): js 250, css 400
+Accessibility:
+- aria-hidden by default
+- prefers-reduced-motion disables the animation
+Usage: (not documented yet)
+
+## skin-brutal (skin)
+Hard borders, offset shadows, press-down buttons.
+Install: npx @moeinmnia/ui add skin-brutal
+Depends on: base
+Budget (gzip bytes): js -, css 900
+Usage: (not documented yet)
+
+## skin-glass (skin)
+Translucent surfaces with backdrop blur and a blue-violet accent.
+Install: npx @moeinmnia/ui add skin-glass
+Depends on: base
+Budget (gzip bytes): js -, css 800
+Usage: (not documented yet)
+
+## skin-paper (skin)
+Editorial: warm paper, serif type, hairlines, terracotta ink.
+Install: npx @moeinmnia/ui add skin-paper
+Depends on: base
+Budget (gzip bytes): js -, css 700
+Usage: (not documented yet)
+
+## skin-soft (skin)
+Rounded, gentle shadows.
+Install: npx @moeinmnia/ui add skin-soft
+Depends on: base
+Budget (gzip bytes): js -, css 800
+Usage: (not documented yet)
+
+## skin-violet (skin)
+Colourful and tactile: violet gradient fills, sheen, springy presses.
+Install: npx @moeinmnia/ui add skin-violet
+Depends on: base
+Budget (gzip bytes): js -, css 700
+Usage: (not documented yet)
+
+## slider (component)
+Single-thumb slider on native <input type=range> with a themed filled track; RTL aware.
+Install: npx @moeinmnia/ui add slider
+Depends on: field-context
+Budget (gzip bytes): js 650, css 900
+Accessibility:
+- Native range: arrows, Home/End, PageUp/PageDown, touch, screen readers built in
+- Fill direction flips in RTL (:dir(rtl))
+- Wired to Field (label, description, invalid)
+Usage: (not documented yet)
+
+## slot (primitive)
+asChild support: merge props, handlers, className, style and refs into the child.
+Install: npx @moeinmnia/ui add slot
+Depends on: compose-refs
+Budget (gzip bytes): js 600, css -
+Usage: (not documented yet)
+
+## spinner (component)
+Loading indicator with a translatable screen-reader label (or decorative).
+Install: npx @moeinmnia/ui add spinner
+Depends on: visually-hidden
+Budget (gzip bytes): js 450, css 400
+Accessibility:
+- role=status with visually-hidden label (a prop)
+- decorative mode removes it from the accessibility tree
+- Reduced motion slows the animation instead of stopping it
+Usage: (not documented yet)
+
+## stepper (component)
+Step indicator: ordered list, aria-current=step, complete/current/upcoming, optional click-back on completed steps; horizontal or vertical, RTL-correct.
+Install: npx @moeinmnia/ui add stepper
+Depends on: create-context, visually-hidden
+Budget (gzip bytes): js 1100, css 1000
+Accessibility:
+- A real <ol>: assistive tech announces the list and the position
+- Current step has aria-current=step; every step has screen-reader status text (labels are props)
+- Only completed steps become buttons, and only when onStepClick is given
+- Markers are decorative (aria-hidden); the number is not the only signal (check mark, text)
+- Connectors use logical properties and mirror in RTL
+Usage: (not documented yet)
+
+## switch (component)
+Native checkbox with role=switch, RTL-correct thumb travel, uncontrolled or controlled.
+Install: npx @moeinmnia/ui add switch
+Depends on: field-context
+Budget (gzip bytes): js 550, css 700
+Accessibility:
+- role=switch on a real checkbox
+- Space toggles; submits with forms
+- Thumb positioned with logical properties (RTL safe)
+- forced-colors supported
+Usage: (not documented yet)
+
+## tabs (component)
+WAI-ARIA tabs: automatic or manual activation, RTL-aware arrow keys, pill or line variant, vertical orientation.
+Install: npx @moeinmnia/ui add tabs
+Depends on: compose-refs, create-context, use-controllable-state, use-roving-focus
+Budget (gzip bytes): js 2100, css 1100
+Accessibility:
+- role=tablist / tab / tabpanel with aria-selected, aria-controls, aria-labelledby
+- The selected tab is the one tab stop; arrows, Home, End move focus (flip in RTL, vertical uses Up/Down)
+- automatic activation selects on focus; manual needs Enter/Space
+- Disabled tabs are skipped
+- Panels always exist (hidden), so aria-controls never dangles; unmountOnHide only drops their children
+- Falls back to the first tab when no value is given
+Usage:
+```tsx
+import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
+<Tabs defaultValue="a"><TabsList><TabsTrigger value="a">A</TabsTrigger></TabsList>
+  <TabsContent value="a">Content A</TabsContent>
+</Tabs>
+```
+
+## textarea (component)
+Multiline input; optional CSS-only auto-resize.
+Install: npx @moeinmnia/ui add textarea
+Depends on: input, field-context
+Budget (gzip bytes): js 450, css 250
+Usage: (not documented yet)
+
+## toast (component)
+Imperative toasts (toast(), toast.promise) with a persistent live region, pause on hover/focus/hidden tab, Escape and hotkey, top-layer rendering. No provider.
+Install: npx @moeinmnia/ui add toast
+Depends on: spinner, use-presence
+Budget (gzip bytes): js 3600, css 1400
+Accessibility:
+- Persistent aria-live=polite region (labelled, label is a prop); errors use role=alert
+- Timers pause on hover, focus within and hidden tab (WCAG 2.2.1); duration Infinity for must-read messages
+- Escape dismisses the focused toast and returns focus; Alt+T (configurable) moves focus into the toasts
+- Close button label is a prop
+- Rendered in the top layer, above dialogs
+- Reduced motion respected
+Usage:
+```tsx
+import { toast, Toaster } from "@/components/ui/toast";
+<><Toaster /><button onClick={() => toast.success("Saved")}>Save</button></>
+```
+
+## toggle (component)
+Two-state toggle button (aria-pressed), controlled or uncontrolled.
+Install: npx @moeinmnia/ui add toggle
+Depends on: use-controllable-state
+Budget (gzip bytes): js 650, css 800
+Accessibility:
+- aria-pressed reflects state
+- Pressed state is shown by fill, not color alone... plus aria-pressed for AT
+- Visible focus ring
+Usage: (not documented yet)
+
+## toggle-group (component)
+Single or multiple selection of toggles with roving focus (arrows, Home/End, RTL-aware).
+Install: npx @moeinmnia/ui add toggle-group
+Depends on: toggle, use-roving-focus, create-context, compose-refs, use-controllable-state
+Budget (gzip bytes): js 1400, css 200
+Accessibility:
+- role=group, items are aria-pressed toggle buttons
+- Roving tabindex: one tab stop, arrows/Home/End move focus
+- Arrow direction flips in RTL
+- Disabled items are skipped
+Usage: (not documented yet)
+
+## tooltip (component)
+Tooltip meeting WCAG 1.4.13: dismissible (Escape), hoverable, persistent. Hover delay + warm-up, keyboard focus, no touch. Top layer via native popover.
+Install: npx @moeinmnia/ui add tooltip
+Depends on: compose-refs, create-context, slot, use-controllable-state, use-floating-layer
+Budget (gzip bytes): js 1700, css 700
+Accessibility:
+- role=tooltip, linked with aria-describedby (always present, so it is announced on focus)
+- Opens on keyboard focus-visible and on hover (mouse/pen only); never on touch
+- Escape dismisses without moving focus; consumed so a surrounding Dialog stays open
+- Hoverable: pointer may move onto the tooltip (closeDelay grace)
+- Persistent until hover/focus leaves or Escape
+- Tooltip text describes; the control keeps its own accessible name
+- forced-colors border; reduced motion respected
+Usage:
+```tsx
+import { Tooltip, TooltipTrigger, TooltipContent } from "@/components/ui/tooltip";
+<Tooltip><TooltipTrigger>Help</TooltipTrigger>
+  <TooltipContent>Short hint</TooltipContent>
+</Tooltip>
+```
+
+## use-controllable-state (primitive)
+Controlled/uncontrolled state with a stable setter.
+Install: npx @moeinmnia/ui add use-controllable-state
+Depends on: nothing
+Budget (gzip bytes): js 350, css -
+Usage: (not documented yet)
+
+## use-floating-layer (primitive)
+Top-layer floating surface (native popover=manual) anchored with usePosition. Shared by popover, tooltip and menus.
+Install: npx @moeinmnia/ui add use-floating-layer
+Depends on: use-position
+Budget (gzip bytes): js 350, css -
+Usage: (not documented yet)
+
+## use-outside-press (primitive)
+Detect pointer presses outside a set of elements (light dismiss).
+Install: npx @moeinmnia/ui add use-outside-press
+Depends on: nothing
+Budget (gzip bytes): js 400, css -
+Usage: (not documented yet)
+
+## use-position (primitive)
+Anchored positioning: flip, shift, match-width, RTL-aware. Pure computePosition + a hook that writes CSS variables (no re-renders on scroll).
+Install: npx @moeinmnia/ui add use-position
+Depends on: nothing
+Budget (gzip bytes): js 1300, css -
+Usage: (not documented yet)
+
+## use-presence (primitive)
+Keep content mounted while a CSS exit animation plays.
+Install: npx @moeinmnia/ui add use-presence
+Depends on: nothing
+Budget (gzip bytes): js 500, css -
+Usage: (not documented yet)
+
+## use-roving-focus (primitive)
+Roving tabindex + arrow/Home/End navigation, RTL-aware, DOM-order based.
+Install: npx @moeinmnia/ui add use-roving-focus
+Depends on: nothing
+Budget (gzip bytes): js 900, css -
+Usage: (not documented yet)
+
+## use-typeahead (primitive)
+Type-to-find for listboxes and menus (prefix search, repeated-key cycling).
+Install: npx @moeinmnia/ui add use-typeahead
+Depends on: nothing
+Budget (gzip bytes): js 550, css -
+Usage: (not documented yet)
+
+## visually-hidden (primitive)
+Screen-reader-only text with inline styles (no CSS needed).
+Install: npx @moeinmnia/ui add visually-hidden
+Depends on: nothing
+Budget (gzip bytes): js 300, css -
+Usage: (not documented yet)

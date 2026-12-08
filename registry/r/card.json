@@ -1,0 +1,26 @@
+{
+  "name": "card",
+  "type": "component",
+  "description": "Surface with header (title, description, action), content and footer.",
+  "dependencies": [],
+  "files": [
+    {
+      "name": "card.tsx",
+      "hash": "e08421080a92f952c0c04e32641f6ead62292b3fbc7c419ebee700a9dc7d34e2",
+      "content": "import * as React from \"react\";\n\ntype Div = React.HTMLAttributes<HTMLDivElement>;\n\nexport const Card = React.forwardRef<HTMLDivElement, Div>(function Card(props, ref) {\n  return <div ref={ref} data-ui=\"card\" {...props} />;\n});\n\n/** Title + description on the left, an optional <CardAction> (button, badge...) on the inline-end. */\nexport const CardHeader = React.forwardRef<HTMLDivElement, Div>(function CardHeader(props, ref) {\n  return <div ref={ref} data-ui=\"card-header\" {...props} />;\n});\n\nexport interface CardTitleProps extends React.HTMLAttributes<HTMLHeadingElement> {\n  /** Choose the level that fits your page outline (as=\"h2\"). Default: a plain div, like shadcn. */\n  as?: \"h1\" | \"h2\" | \"h3\" | \"h4\" | \"h5\" | \"h6\" | \"p\" | \"div\";\n}\n\nexport const CardTitle = React.forwardRef<HTMLHeadingElement, CardTitleProps>(function CardTitle(\n  { as: Tag = \"div\", ...props },\n  ref\n) {\n  return <Tag ref={ref as React.Ref<never>} data-ui=\"card-title\" {...props} />;\n});\n\nexport const CardDescription = React.forwardRef<HTMLParagraphElement, React.HTMLAttributes<HTMLParagraphElement>>(\n  function CardDescription(props, ref) {\n    return <p ref={ref} data-ui=\"card-description\" {...props} />;\n  }\n);\n\nexport const CardAction = React.forwardRef<HTMLDivElement, Div>(function CardAction(props, ref) {\n  return <div ref={ref} data-ui=\"card-action\" {...props} />;\n});\n\nexport const CardContent = React.forwardRef<HTMLDivElement, Div>(function CardContent(props, ref) {\n  return <div ref={ref} data-ui=\"card-content\" {...props} />;\n});\n\nexport const CardFooter = React.forwardRef<HTMLDivElement, Div>(function CardFooter(props, ref) {\n  return <div ref={ref} data-ui=\"card-footer\" {...props} />;\n});\n"
+    },
+    {
+      "name": "card.css",
+      "hash": "edc420c9e38ae4fa22b1a627f427573a21a4c47dc3ae8f124c746b12ca04db1d",
+      "content": "@layer ui.components {\n  [data-ui=\"card\"] {\n    box-sizing: border-box;\n    display: flex;\n    flex-direction: column;\n    gap: 1.5rem;\n    padding-block: 1.5rem;\n    border: var(--ui-border-w) solid var(--ui-border);\n    border-radius: var(--ui-radius-xl);\n    background: var(--ui-raised);\n    color: var(--ui-fg);\n    box-shadow: var(--ui-edge), var(--ui-shadow-sm);\n    font-family: var(--ui-font);\n    -webkit-backdrop-filter: var(--ui-blur);\n    backdrop-filter: var(--ui-blur);\n  }\n\n  /* header: [ title / description ] [ action ] */\n  [data-ui=\"card-header\"] {\n    display: grid;\n    grid-template-columns: 1fr auto;\n    align-items: start;\n    gap: 0.375rem 1rem;\n    padding-inline: 1.5rem;\n  }\n  [data-ui=\"card-title\"] { text-wrap: balance; grid-column: 1; margin: 0; font-size: 1rem; font-weight: 600; line-height: 1; letter-spacing: -0.01em; }\n  [data-ui=\"card-description\"] { grid-column: 1; margin: 0; font-size: 0.875rem; line-height: 1.5; color: var(--ui-muted-fg); text-wrap: pretty; }\n  [data-ui=\"card-action\"] { grid-column: 2; grid-row: 1 / span 2; align-self: start; justify-self: end; }\n\n  [data-ui=\"card-content\"] { padding-inline: 1.5rem; font-size: 0.875rem; }\n  [data-ui=\"card-footer\"] { display: flex; align-items: center; gap: 0.5rem; padding-inline: 1.5rem; }\n}\n"
+    }
+  ],
+  "budget": {
+    "gzipJs": 650,
+    "gzipCss": 700
+  },
+  "a11y": [
+    "Presentational container; title level is a prop (as) so the page outline stays correct"
+  ],
+  "hash": "cc4fa1c8f40cf4522a225906870ee0ad9c381cfee0cfd636cf3677014fb19caa"
+}

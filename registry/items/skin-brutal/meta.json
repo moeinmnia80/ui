@@ -1,0 +1,1 @@
+{ "name": "skin-brutal", "type": "skin", "description": "Hard borders, offset shadows, press-down buttons.", "dependencies": ["base"], "files": ["brutal.css"], "budget": { "gzipCss": 900 } }

@@ -1,0 +1,28 @@
+{
+  "name": "button-group",
+  "type": "component",
+  "description": "Joins buttons into a single segmented control (RTL-safe logical radii).",
+  "dependencies": [
+    "button"
+  ],
+  "files": [
+    {
+      "name": "button-group.tsx",
+      "hash": "b4c0743702839ec34a6e4fe7fc66e9d6d3bcd7acd3945b6e2f6f9d370951fbc4",
+      "content": "import * as React from \"react\";\n\nexport interface ButtonGroupProps extends React.HTMLAttributes<HTMLDivElement> {\n  orientation?: \"horizontal\" | \"vertical\";\n}\n\n/** Visually joins buttons into one control. Give it an aria-label when the group has a shared meaning. */\nexport const ButtonGroup = React.forwardRef<HTMLDivElement, ButtonGroupProps>(function ButtonGroup(\n  { orientation = \"horizontal\", ...props },\n  ref\n) {\n  return <div ref={ref} role=\"group\" data-ui=\"button-group\" data-orientation={orientation} {...props} />;\n});\n"
+    },
+    {
+      "name": "button-group.css",
+      "hash": "3e33e3e76c36e6aef32df75a5e7236d3b597dd52d50df2e7347e3b4027115ced",
+      "content": "@layer ui.components {\n  [data-ui=\"button-group\"] { display: inline-flex; }\n  [data-ui=\"button-group\"][data-orientation=\"vertical\"] { flex-direction: column; }\n\n  [data-ui=\"button-group\"] > * { box-shadow: none; }\n  [data-ui=\"button-group\"] > :focus-visible { position: relative; z-index: 1; }\n\n  [data-ui=\"button-group\"][data-orientation=\"horizontal\"] > :not(:first-child) {\n    border-start-start-radius: 0;\n    border-end-start-radius: 0;\n    margin-inline-start: calc(var(--ui-border-w) * -1);\n  }\n  [data-ui=\"button-group\"][data-orientation=\"horizontal\"] > :not(:last-child) {\n    border-start-end-radius: 0;\n    border-end-end-radius: 0;\n  }\n  [data-ui=\"button-group\"][data-orientation=\"vertical\"] > :not(:first-child) {\n    border-start-start-radius: 0;\n    border-start-end-radius: 0;\n    margin-block-start: calc(var(--ui-border-w) * -1);\n  }\n  [data-ui=\"button-group\"][data-orientation=\"vertical\"] > :not(:last-child) {\n    border-end-start-radius: 0;\n    border-end-end-radius: 0;\n  }\n}\n"
+    }
+  ],
+  "budget": {
+    "gzipJs": 250,
+    "gzipCss": 450
+  },
+  "a11y": [
+    "role=group; label it with aria-label/aria-labelledby when meaningful"
+  ],
+  "hash": "445b2e94c97c8ed7e4c73b825dfe613f7a9827ae71f8eb1d9ce355c8bddab2b1"
+}

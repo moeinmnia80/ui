@@ -1,0 +1,9 @@
+{
+  "name": "toast", "type": "component",
+  "description": "Imperative toasts (toast(), toast.promise) with a persistent live region, pause on hover/focus/hidden tab, Escape and hotkey, top-layer rendering. No provider.",
+  "dependencies": ["spinner", "use-presence"],
+  "files": ["toast.tsx", "toast-store.ts", "toast.css"],
+  "budget": { "gzipJs": 3600, "gzipCss": 1400 },
+  "a11y": ["Persistent aria-live=polite region (labelled, label is a prop); errors use role=alert", "Timers pause on hover, focus within and hidden tab (WCAG 2.2.1); duration Infinity for must-read messages", "Escape dismisses the focused toast and returns focus; Alt+T (configurable) moves focus into the toasts", "Close button label is a prop", "Rendered in the top layer, above dialogs", "Reduced motion respected"],
+  "usage": "import { toast, Toaster } from \"@/components/ui/toast\";\n<><Toaster /><button onClick={() => toast.success(\"Saved\")}>Save</button></>"
+}

@@ -1,0 +1,1 @@
+{ "name": "use-outside-press", "type": "primitive", "description": "Detect pointer presses outside a set of elements (light dismiss).", "dependencies": [], "files": ["use-outside-press.ts"], "budget": { "gzipJs": 400 } }

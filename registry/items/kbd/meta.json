@@ -1,0 +1,1 @@
+{ "name": "kbd", "type": "component", "description": "Keyboard key hint (semantic <kbd>).", "dependencies": [], "files": ["kbd.tsx", "kbd.css"], "budget": { "gzipJs": 200, "gzipCss": 300 } }

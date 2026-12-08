@@ -1,0 +1,47 @@
+/* paper: editorial. Warm stock, serif type, hairlines instead of shadows, terracotta ink. */
+@layer ui.skin {
+  [data-ui-skin="paper"] {
+    --ui-canvas: light-dark(#f1eadc, #14120f);
+    --ui-bg: light-dark(#fbf7ee, #1c1914);
+    --ui-raised: light-dark(#fdfaf3, #232019);
+    --ui-fg: light-dark(#211c15, #f3ecdd);
+    --ui-muted: light-dark(#efe7d6, #2a2620);
+    --ui-muted-fg: light-dark(#6f6556, #b2a893);
+    --ui-border: light-dark(rgb(60 45 20 / 0.16), rgb(255 240 210 / 0.14));
+    --ui-line: light-dark(rgb(60 45 20 / 0.3), rgb(255 240 210 / 0.26));
+    --ui-border-strong: light-dark(#8c7f68, #8d826d);
+    --ui-input-border: light-dark(#8c7f68, #8d826d);
+    --ui-accent: light-dark(oklch(0.5 0.14 38), oklch(0.7 0.13 48));
+    --ui-accent-2: var(--ui-accent);
+    --ui-accent-fg: light-dark(#fff8ef, #1c1914);
+    --ui-accent-image: linear-gradient(var(--ui-accent), var(--ui-accent));
+    --ui-control-border: var(--ui-accent);
+    --ui-radius-sm: 0.1875rem;
+    --ui-radius-md: 0.3125rem;
+    --ui-radius-lg: 0.5rem;
+    --ui-radius-xl: 0.625rem;
+    --ui-radius-pill: 0.3125rem;
+    --ui-shadow-c: light-dark(rgb(60 40 10 / 0.3), rgb(0 0 0 / 0.6));
+    --ui-shadow-xs: none;
+    --ui-shadow-sm: none;
+    --ui-shadow-md: 0 8px 18px -10px color-mix(in srgb, var(--ui-shadow-c) 80%, transparent);
+    --ui-shadow-lg: 0 24px 40px -22px color-mix(in srgb, var(--ui-shadow-c) 100%, transparent);
+    --ui-highlight: 0 0 #0000;
+    --ui-glow: 0 0 #0000;
+    --ui-active-filter: none;
+    --ui-hover-filter: brightness(1.08);
+    --ui-bar-w: 2px;
+    --ui-icon-mix: 0%;
+    --ui-wash: 0%;
+    --ui-overlay-blur: 0px;
+    --ui-secondary: var(--ui-muted);
+    --ui-secondary-border: var(--ui-line);
+    --ui-secondary-shadow: none;
+    --ui-edge: 0 0 #0000;
+    --ui-font: ui-serif, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Vazirmatn", serif;
+    --ui-font-weight: 600;
+    --ui-tracking: 0.002em;
+    --ui-duration: 120ms;
+    --ui-press-scale: 1;
+  }
+}

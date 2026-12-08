@@ -1,0 +1,1 @@
+{ "name": "skin-paper", "type": "skin", "description": "Editorial: warm paper, serif type, hairlines, terracotta ink.", "dependencies": ["base"], "files": ["paper.css"], "budget": { "gzipCss": 700 } }

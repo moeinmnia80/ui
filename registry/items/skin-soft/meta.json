@@ -1,0 +1,1 @@
+{ "name": "skin-soft", "type": "skin", "description": "Rounded, gentle shadows.", "dependencies": ["base"], "files": ["soft.css"], "budget": { "gzipCss": 800 } }

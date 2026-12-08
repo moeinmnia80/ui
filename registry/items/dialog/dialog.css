@@ -1,0 +1,77 @@
+@layer ui.components {
+  [data-ui="dialog"] {
+    box-sizing: border-box;
+    inline-size: min(32rem, calc(100vw - 2rem));
+    max-block-size: min(85dvh, 40rem);
+    margin: auto;
+    padding: 0;
+    overflow: auto;
+    border: var(--ui-border-w) solid var(--ui-border);
+    border-radius: var(--ui-radius-lg);
+    background: var(--ui-raised);
+    color: var(--ui-fg);
+    box-shadow: var(--ui-edge), var(--ui-shadow-lg);
+    -webkit-backdrop-filter: var(--ui-blur);
+    backdrop-filter: var(--ui-blur);
+
+    /* exit state (also the enter starting state) */
+    opacity: 0;
+    transform: translateY(0.75rem) scale(0.96);
+    transition:
+      opacity var(--ui-duration) var(--ui-ease),
+      transform calc(var(--ui-duration) * 1.6) var(--ui-spring),
+      overlay var(--ui-duration) allow-discrete,
+      display var(--ui-duration) allow-discrete;
+  }
+  [data-ui="dialog"][open] { opacity: 1; transform: none; }
+  @starting-style {
+    [data-ui="dialog"][open] { opacity: 0; transform: translateY(0.75rem) scale(0.96); }
+  }
+
+  [data-ui="dialog"]::backdrop {
+    background: var(--ui-overlay, rgb(0 0 0 / 0.5));
+    -webkit-backdrop-filter: blur(var(--ui-overlay-blur));
+    backdrop-filter: blur(var(--ui-overlay-blur));
+    opacity: 0;
+    transition:
+      opacity var(--ui-duration) var(--ui-ease),
+      overlay var(--ui-duration) allow-discrete,
+      display var(--ui-duration) allow-discrete;
+  }
+  [data-ui="dialog"][open]::backdrop { opacity: 1; }
+  @starting-style {
+    [data-ui="dialog"][open]::backdrop { opacity: 0; }
+  }
+
+  /* scroll lock without JS */
+  html:has([data-ui="dialog"][open]) { overflow: hidden; scrollbar-gutter: stable; }
+
+  [data-ui="dialog-body"] { position: relative; display: grid; gap: 1.125rem; padding: 1.5rem; }
+  [data-ui="dialog-header"] { display: grid; gap: 0.375rem; padding-inline-end: 2rem; }
+  [data-ui="dialog-title"] { text-wrap: balance; margin: 0; font-size: 1.1875rem; font-weight: 600; line-height: 1.2; letter-spacing: -0.012em; }
+  [data-ui="dialog-description"] { margin: 0; font-size: 0.875rem; line-height: 1.55; color: var(--ui-muted-fg); text-wrap: pretty; }
+  [data-ui="dialog-footer"] { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.5rem; margin-block-start: 0.25rem; }
+
+  [data-ui="dialog-x"] {
+    position: absolute;
+    inset-block-start: 0.875rem;
+    inset-inline-end: 0.875rem;
+    display: grid;
+    place-items: center;
+    inline-size: 2rem;
+    block-size: 2rem;
+    padding: 0;
+    border: 0;
+    border-radius: var(--ui-radius-sm);
+    background: transparent;
+    color: var(--ui-muted-fg);
+    cursor: pointer;
+    transition: background-color var(--ui-duration) var(--ui-ease), color var(--ui-duration) var(--ui-ease);
+  }
+  [data-ui="dialog-x"]:hover { background: var(--ui-muted); color: var(--ui-fg); }
+  [data-ui="dialog-x"]:focus-visible { outline: 2px solid transparent; box-shadow: var(--ui-focus-ring); }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-ui="dialog"], [data-ui="dialog"]::backdrop { transition-duration: 0.01ms; }
+  }
+}

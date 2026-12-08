@@ -1,0 +1,1 @@
+{ "name": "use-presence", "type": "primitive", "description": "Keep content mounted while a CSS exit animation plays.", "dependencies": [], "files": ["use-presence.ts"], "budget": { "gzipJs": 500 } }

@@ -1,0 +1,17 @@
+{
+  "name": "visually-hidden",
+  "type": "primitive",
+  "description": "Screen-reader-only text with inline styles (no CSS needed).",
+  "dependencies": [],
+  "files": [
+    {
+      "name": "visually-hidden.tsx",
+      "hash": "ec744b548a5631fbaf68a568cf1e2b55e909a49ab4ae325156c4e5b2c78579fe",
+      "content": "import * as React from \"react\";\n\nconst style: React.CSSProperties = {\n  position: \"absolute\",\n  width: 1,\n  height: 1,\n  margin: -1,\n  padding: 0,\n  overflow: \"hidden\",\n  clip: \"rect(0 0 0 0)\",\n  whiteSpace: \"nowrap\",\n  border: 0,\n};\n\n/** Hidden visually, still read by screen readers. Inline styles: works without any CSS. */\nexport const VisuallyHidden = React.forwardRef<HTMLSpanElement, React.HTMLAttributes<HTMLSpanElement>>(\n  function VisuallyHidden({ style: userStyle, ...props }, ref) {\n    return <span ref={ref} style={{ ...style, ...userStyle }} {...props} />;\n  }\n);\n"
+    }
+  ],
+  "budget": {
+    "gzipJs": 300
+  },
+  "hash": "c45c161ef36ef5cc34d53390ec94cc2fbe0ed15bb05eaeca64365574fb363a8e"
+}

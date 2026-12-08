@@ -1,0 +1,1 @@
+{ "name": "field-context", "type": "primitive", "description": "Optional context that wires controls to a Field (id, aria-describedby, invalid, disabled, required).", "dependencies": [], "files": ["field-context.ts"], "budget": { "gzipJs": 600 } }

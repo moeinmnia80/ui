@@ -1,0 +1,30 @@
+{
+  "name": "spinner",
+  "type": "component",
+  "description": "Loading indicator with a translatable screen-reader label (or decorative).",
+  "dependencies": [
+    "visually-hidden"
+  ],
+  "files": [
+    {
+      "name": "spinner.tsx",
+      "hash": "1806edb6efd7317ec3752efc29ffc6afdb1465bc7c65912dbd3b5dbd93568f96",
+      "content": "import * as React from \"react\";\nimport { VisuallyHidden } from \"./primitives/visually-hidden\";\n\nexport interface SpinnerProps extends Omit<React.HTMLAttributes<HTMLSpanElement>, \"role\"> {\n  size?: \"sm\" | \"md\" | \"lg\";\n  /** Screen-reader text (translate it!). */\n  label?: string;\n  /** Purely decorative (e.g. next to visible \"Loading...\" text): hidden from assistive tech. */\n  decorative?: boolean;\n}\n\nexport const Spinner = React.forwardRef<HTMLSpanElement, SpinnerProps>(function Spinner(\n  { size = \"md\", label = \"Loading\", decorative = false, ...props },\n  ref\n) {\n  return (\n    <span\n      ref={ref}\n      data-ui=\"spinner\"\n      data-size={size}\n      role={decorative ? undefined : \"status\"}\n      aria-hidden={decorative || undefined}\n      {...props}\n    >\n      {!decorative && <VisuallyHidden>{label}</VisuallyHidden>}\n    </span>\n  );\n});\n"
+    },
+    {
+      "name": "spinner.css",
+      "hash": "a01bcac23fc621e1df7ad807a5d5bd1b6cc5d1d5750203d06ee48ea249174edc",
+      "content": "@layer ui.components {\n  [data-ui=\"spinner\"] {\n    --_s: 1.25rem;\n    --_w: 2.5px;\n    display: inline-block;\n    flex: none;\n    box-sizing: border-box;\n    inline-size: var(--_s);\n    block-size: var(--_s);\n    border-radius: 50%;\n    background: conic-gradient(from 0deg, transparent 8%, var(--ui-accent) 100%);\n    -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - var(--_w)), #000 calc(100% - var(--_w) + 0.5px));\n    mask: radial-gradient(farthest-side, transparent calc(100% - var(--_w)), #000 calc(100% - var(--_w) + 0.5px));\n    animation: ui-spin 800ms linear infinite;\n  }\n  [data-ui=\"spinner\"][data-size=\"sm\"] { --_s: 1rem; --_w: 2px; }\n  [data-ui=\"spinner\"][data-size=\"lg\"] { --_s: 2rem; --_w: 3.5px; }\n  @keyframes ui-spin { to { transform: rotate(360deg); } }\n  @media (prefers-reduced-motion: reduce) { [data-ui=\"spinner\"] { animation-duration: 2.4s; } }\n}\n"
+    }
+  ],
+  "budget": {
+    "gzipJs": 450,
+    "gzipCss": 400
+  },
+  "a11y": [
+    "role=status with visually-hidden label (a prop)",
+    "decorative mode removes it from the accessibility tree",
+    "Reduced motion slows the animation instead of stopping it"
+  ],
+  "hash": "02dceb80efb84b5e08c55920b8be371e09a40951ccf7945375d563c87849e5a1"
+}

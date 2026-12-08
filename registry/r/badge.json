@@ -1,0 +1,28 @@
+{
+  "name": "badge",
+  "type": "component",
+  "description": "Small status label with variants and asChild.",
+  "dependencies": [
+    "slot"
+  ],
+  "files": [
+    {
+      "name": "badge.tsx",
+      "hash": "2b375beb85c53f11e877a54e3cf8c8c9ee032819f8c5886ee46179f6ad405a01",
+      "content": "import * as React from \"react\";\nimport { Slot } from \"./primitives/slot\";\n\nexport type BadgeVariant = \"default\" | \"soft\" | \"secondary\" | \"outline\" | \"success\" | \"warning\" | \"info\" | \"destructive\";\n\nexport interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {\n  variant?: BadgeVariant;\n  asChild?: boolean;\n}\n\nexport const Badge = React.forwardRef<HTMLSpanElement, BadgeProps>(function Badge(\n  { variant = \"default\", asChild = false, ...props },\n  ref\n) {\n  const Comp: React.ElementType = asChild ? Slot : \"span\";\n  return <Comp ref={ref} data-ui=\"badge\" data-variant={variant} {...props} />;\n});\n"
+    },
+    {
+      "name": "badge.css",
+      "hash": "144a736754a3003444ff6c035bb658ea99ffd4ca6aa28be7f6b5ebbce1284889",
+      "content": "@layer ui.components {\n  [data-ui=\"badge\"] {\n    --_c: var(--ui-accent);\n    --_bg: var(--ui-accent-image);\n    --_fg: var(--ui-accent-fg);\n    --_bd: var(--ui-control-border);\n\n    box-sizing: border-box;\n    display: inline-flex;\n    align-items: center;\n    gap: 0.25rem;\n    padding: 0.125rem 0.5rem;\n    border: var(--ui-border-w) solid var(--_bd);\n    border-radius: var(--ui-radius-badge);\n    background: var(--_bg);\n    color: var(--_fg);\n    box-shadow: var(--ui-highlight);\n    font-family: var(--ui-font);\n    font-size: 0.75rem;\n    font-weight: var(--ui-font-weight);\n    line-height: 1.25;\n    white-space: nowrap;\n    text-decoration: none;\n  }\n  /* tinted: status colours and the \"soft\" accent badge */\n  :is([data-ui=\"badge\"][data-variant=\"soft\"], [data-ui=\"badge\"][data-variant=\"success\"], [data-ui=\"badge\"][data-variant=\"warning\"], [data-ui=\"badge\"][data-variant=\"info\"]) {\n    --_bg: color-mix(in oklab, var(--_c) 13%, var(--ui-bg));\n    --_fg: color-mix(in oklab, var(--_c) 82%, var(--ui-fg));\n    --_bd: color-mix(in oklab, var(--_c) var(--ui-tint-mix), var(--ui-border));\n    box-shadow: none;\n  }\n  [data-ui=\"badge\"][data-variant=\"soft\"] { --_fg: var(--ui-accent-text); }\n  [data-ui=\"badge\"][data-variant=\"secondary\"] { --_bg: var(--ui-secondary); --_fg: var(--ui-fg); --_bd: var(--ui-secondary-border); box-shadow: none; }\n  [data-ui=\"badge\"][data-variant=\"outline\"] { --_bg: transparent; --_fg: var(--ui-fg); --_bd: var(--ui-line); box-shadow: none; }\n  [data-ui=\"badge\"][data-variant=\"success\"] { --_c: var(--ui-success); }\n  [data-ui=\"badge\"][data-variant=\"warning\"] { --_c: var(--ui-warning); }\n  [data-ui=\"badge\"][data-variant=\"info\"] { --_c: var(--ui-info); }\n  [data-ui=\"badge\"][data-variant=\"destructive\"] { --_bg: var(--ui-danger-image); --_fg: var(--ui-danger-fg); --_bd: var(--ui-destructive-border); }\n  [data-ui=\"badge\"] > svg { flex: none; inline-size: 0.75rem; block-size: 0.75rem; }\n}\n"
+    }
+  ],
+  "budget": {
+    "gzipJs": 350,
+    "gzipCss": 600
+  },
+  "a11y": [
+    "Presentational text; color is never the only signal (keep the label text meaningful)"
+  ],
+  "hash": "ddf90e45135ae145aec4a45e07d2546f883a1ed7a1cf86d7a7c066363d63568b"
+}

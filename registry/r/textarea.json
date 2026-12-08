@@ -1,0 +1,26 @@
+{
+  "name": "textarea",
+  "type": "component",
+  "description": "Multiline input; optional CSS-only auto-resize.",
+  "dependencies": [
+    "input",
+    "field-context"
+  ],
+  "files": [
+    {
+      "name": "textarea.tsx",
+      "hash": "c8b787698a65cbc0063e238dc52967855e8d81379fd5ba6cb8666b50df5094c7",
+      "content": "import * as React from \"react\";\nimport { useFieldControl } from \"./primitives/field-context\";\n\nexport interface TextareaProps extends React.TextareaHTMLAttributes<HTMLTextAreaElement> {\n  /** Grow with content using CSS `field-sizing: content` (no JS). Ignored by browsers without support. */\n  autoResize?: boolean;\n}\n\nexport const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(function Textarea(\n  { autoResize = false, ...props },\n  ref\n) {\n  const control = useFieldControl(props);\n  return <textarea ref={ref} data-ui=\"textarea\" data-auto-resize={autoResize || undefined} {...props} {...control} />;\n});\n"
+    },
+    {
+      "name": "textarea.css",
+      "hash": "673cc8edfeac4b42c162ce9234577cdb6fe1bbaf339033ee7d56dda241ea8fc5",
+      "content": "/* Shares the control styles in input.css (selectors are shared), so `input` is a dependency. */\n@layer ui.components {\n  [data-ui=\"textarea\"] { min-block-size: 5rem; padding: 0.5rem 0.75rem; line-height: 1.5; resize: vertical; }\n  [data-ui=\"textarea\"][data-auto-resize] { field-sizing: content; resize: none; }\n}\n"
+    }
+  ],
+  "budget": {
+    "gzipJs": 450,
+    "gzipCss": 250
+  },
+  "hash": "a6b153c2214d8579bf43400e55b9b25f0c9e47c9ef740a9b6b32a92d7d4da4bd"
+}

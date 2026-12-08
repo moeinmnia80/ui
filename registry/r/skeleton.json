@@ -1,0 +1,27 @@
+{
+  "name": "skeleton",
+  "type": "component",
+  "description": "Loading placeholder with a pulse (off for reduced motion).",
+  "dependencies": [],
+  "files": [
+    {
+      "name": "skeleton.tsx",
+      "hash": "959d5941f877e5680bbee6188c72e71c02e1065ac7fcd4d6bf71f5aa9b44f13c",
+      "content": "import * as React from \"react\";\n\nexport interface SkeletonProps extends React.HTMLAttributes<HTMLDivElement> {\n  /** Round shape (avatars). */\n  circle?: boolean;\n}\n\n/** Placeholder block. Hidden from assistive tech: mark the loading region with aria-busy instead. */\nexport const Skeleton = React.forwardRef<HTMLDivElement, SkeletonProps>(function Skeleton(\n  { circle = false, ...props },\n  ref\n) {\n  return <div ref={ref} data-ui=\"skeleton\" data-shape={circle ? \"circle\" : undefined} aria-hidden=\"true\" {...props} />;\n});\n"
+    },
+    {
+      "name": "skeleton.css",
+      "hash": "44b5719da226b49eca26968f18a66bcba63d8d8de6b7c45806f50775f9640c07",
+      "content": "@layer ui.components {\n  [data-ui=\"skeleton\"] {\n    min-block-size: 1em;\n    border-radius: var(--ui-radius-md);\n    background: var(--ui-muted);\n    animation: ui-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;\n  }\n  [data-ui=\"skeleton\"][data-shape=\"circle\"] { border-radius: var(--ui-radius-pill); aspect-ratio: 1; }\n  @keyframes ui-pulse { 50% { opacity: 0.5; } }\n  @media (prefers-reduced-motion: reduce) { [data-ui=\"skeleton\"] { animation: none; } }\n}\n"
+    }
+  ],
+  "budget": {
+    "gzipJs": 250,
+    "gzipCss": 400
+  },
+  "a11y": [
+    "aria-hidden by default",
+    "prefers-reduced-motion disables the animation"
+  ],
+  "hash": "6217553c7660cf7b55a9043c0c1d7c2ba688ddd09f7dd47a5e1f00ec14b4cc63"
+}

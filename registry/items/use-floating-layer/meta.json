@@ -1,0 +1,1 @@
+{ "name": "use-floating-layer", "type": "primitive", "description": "Top-layer floating surface (native popover=manual) anchored with usePosition. Shared by popover, tooltip and menus.", "dependencies": ["use-position"], "files": ["use-floating-layer.ts"], "budget": { "gzipJs": 350 } }

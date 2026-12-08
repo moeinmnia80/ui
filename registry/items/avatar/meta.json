@@ -1,0 +1,1 @@
+{ "name": "avatar", "type": "component", "description": "Avatar with preloaded image, delayed fallback and an overlapping group.", "dependencies": ["create-context"], "files": ["avatar.tsx", "avatar.css"], "budget": { "gzipJs": 1100, "gzipCss": 600 }, "a11y": ["alt is a required prop on AvatarImage", "Image only rendered after it loads: no broken-image icon or alt text flash"] }

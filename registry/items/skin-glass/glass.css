@@ -1,0 +1,33 @@
+/* glass: translucent surfaces with backdrop blur. Put a colourful background behind the page.
+   Note: legibility depends on what is behind the glass, so verify contrast on your own backgrounds. */
+@layer ui.skin {
+  [data-ui-skin="glass"] {
+    --ui-canvas: transparent;
+    --ui-bg: light-dark(rgb(255 255 255 / 0.55), rgb(28 28 34 / 0.5));
+    --ui-raised: light-dark(rgb(255 255 255 / 0.7), rgb(30 30 38 / 0.62));
+    --ui-muted: light-dark(rgb(255 255 255 / 0.4), rgb(255 255 255 / 0.08));
+    --ui-fg: light-dark(#0b1020, #f4f6ff);
+    --ui-muted-fg: light-dark(rgb(11 16 32 / 0.62), rgb(244 246 255 / 0.66));
+    --ui-border: light-dark(rgb(255 255 255 / 0.7), rgb(255 255 255 / 0.14));
+    --ui-line: light-dark(rgb(255 255 255 / 0.85), rgb(255 255 255 / 0.22));
+    --ui-border-strong: light-dark(rgb(11 16 32 / 0.5), rgb(244 246 255 / 0.55));
+    --ui-input-border: light-dark(rgb(11 16 32 / 0.34), rgb(244 246 255 / 0.4));
+    --ui-accent: light-dark(oklch(0.6 0.2 258), oklch(0.7 0.17 258));
+    --ui-accent-2: light-dark(oklch(0.62 0.22 300), oklch(0.72 0.18 300));
+    --ui-accent-image: linear-gradient(135deg, var(--ui-accent), var(--ui-accent-2));
+    --ui-control-border: rgb(255 255 255 / 0.45);
+    --ui-focus-ring: 0 0 0 2px rgb(255 255 255 / 0.9), 0 0 0 4px var(--ui-ring);
+    --ui-radius-sm: 0.625rem;
+    --ui-radius-md: 0.875rem;
+    --ui-radius-lg: 1.125rem;
+    --ui-radius-xl: 1.625rem;
+    --ui-shadow-c: light-dark(rgb(30 40 120 / 0.34), rgb(0 0 0 / 0.6));
+    --ui-shadow-md: 0 14px 34px -10px color-mix(in srgb, var(--ui-shadow-c) 70%, transparent), 0 2px 6px color-mix(in srgb, var(--ui-shadow-c) 18%, transparent);
+    --ui-shadow-lg: 0 40px 80px -24px color-mix(in srgb, var(--ui-shadow-c) 100%, transparent);
+    --ui-highlight: inset 0 1px 0 rgb(255 255 255 / 0.45);
+    --ui-edge: inset 0 1px 0 rgb(255 255 255 / 0.55);
+    --ui-blur: blur(20px) saturate(170%);
+    --ui-overlay: rgb(20 24 60 / 0.28);
+    --ui-duration: 200ms;
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "badge",
+  "type": "component",
+  "description": "Small status label with variants and asChild.",
+  "dependencies": [
+    "slot"
+  ],
+  "files": [
+    "badge.tsx",
+    "badge.css"
+  ],
+  "budget": {
+    "gzipJs": 350,
+    "gzipCss": 600
+  },
+  "a11y": [
+    "Presentational text; color is never the only signal (keep the label text meaningful)"
+  ]
+}

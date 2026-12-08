@@ -1,0 +1,1 @@
+{ "name": "card", "type": "component", "description": "Surface with header (title, description, action), content and footer.", "dependencies": [], "files": ["card.tsx", "card.css"], "budget": { "gzipJs": 650, "gzipCss": 700 }, "a11y": ["Presentational container; title level is a prop (as) so the page outline stays correct"] }

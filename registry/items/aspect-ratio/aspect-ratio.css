@@ -1,0 +1,6 @@
+@layer ui.components {
+  [data-ui="aspect-ratio"] { position: relative; inline-size: 100%; overflow: hidden; border-radius: var(--ui-radius-md); background: var(--ui-muted); }
+  [data-ui="aspect-ratio"] > :is(img, video, canvas, iframe, picture, svg) { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; }
+  [data-ui="aspect-ratio"][data-fit="contain"] > :is(img, video) { object-fit: contain; }
+  [data-ui="aspect-ratio"][data-fit="fill"] > :is(img, video) { object-fit: fill; }
+}

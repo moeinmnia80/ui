@@ -1,0 +1,43 @@
+@layer ui.components {
+  /* registered so the browser can animate them: they drive the fade mask below */
+  @property --ui-fade-start { syntax: "<length>"; inherits: false; initial-value: 0px; }
+  @property --ui-fade-end { syntax: "<length>"; inherits: false; initial-value: 0px; }
+
+  [data-ui="scroll-area"] {
+    box-sizing: border-box;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--ui-muted-fg) 55%, transparent) transparent;
+    border-radius: var(--ui-radius-md);
+  }
+  [data-ui="scroll-area"][data-orientation="vertical"] { overflow-block: auto; overflow-inline: hidden; }
+  [data-ui="scroll-area"][data-orientation="horizontal"] { overflow-inline: auto; overflow-block: hidden; }
+  [data-ui="scroll-area"][data-orientation="both"] { overflow: auto; }
+
+  /* inset ring: an outside ring would be clipped by the fade mask */
+  [data-ui="scroll-area"]:focus-visible { outline: 2px solid transparent; box-shadow: inset 0 0 0 2px var(--ui-ring); }
+
+  /* edge fades: only where the browser supports scroll-driven animations; otherwise the content just scrolls */
+  @supports (animation-timeline: scroll()) {
+    [data-ui="scroll-area"][data-fade] { animation: ui-fade linear both; animation-range: 0 100%; }
+    [data-ui="scroll-area"][data-fade][data-orientation="vertical"] {
+      animation-timeline: scroll(self block);
+      mask-image: linear-gradient(to bottom, transparent, #000 var(--ui-fade-start), #000 calc(100% - var(--ui-fade-end)), transparent);
+    }
+    [data-ui="scroll-area"][data-fade][data-orientation="horizontal"] {
+      animation-timeline: scroll(self inline);
+      mask-image: linear-gradient(to right, transparent, #000 var(--ui-fade-start), #000 calc(100% - var(--ui-fade-end)), transparent);
+    }
+    [data-ui="scroll-area"][data-fade][data-orientation="horizontal"]:dir(rtl) {
+      mask-image: linear-gradient(to left, transparent, #000 var(--ui-fade-start), #000 calc(100% - var(--ui-fade-end)), transparent);
+    }
+    @keyframes ui-fade {
+      /* the first 2rem of scrolling fades the start edge in; the last 2rem fades the end edge out */
+      0% { --ui-fade-start: 0px; --ui-fade-end: 2rem; }
+      5% { --ui-fade-start: 2rem; }
+      95% { --ui-fade-end: 2rem; }
+      100% { --ui-fade-start: 2rem; --ui-fade-end: 0px; }
+    }
+    /* kept with reduced motion on purpose: the fade shows WHERE you are in the content, it does not move anything */
+  }
+}

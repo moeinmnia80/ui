@@ -1,0 +1,5 @@
+@layer ui.components {
+  [data-ui="separator"] { flex: none; background: var(--ui-border); }
+  [data-ui="separator"][data-orientation="horizontal"] { inline-size: 100%; block-size: var(--ui-border-w); }
+  [data-ui="separator"][data-orientation="vertical"] { align-self: stretch; inline-size: var(--ui-border-w); min-block-size: 1em; }
+}

@@ -1,0 +1,1 @@
+{ "name": "skin-glass", "type": "skin", "description": "Translucent surfaces with backdrop blur and a blue-violet accent.", "dependencies": ["base"], "files": ["glass.css"], "budget": { "gzipCss": 800 } }

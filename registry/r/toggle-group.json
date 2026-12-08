@@ -1,0 +1,35 @@
+{
+  "name": "toggle-group",
+  "type": "component",
+  "description": "Single or multiple selection of toggles with roving focus (arrows, Home/End, RTL-aware).",
+  "dependencies": [
+    "toggle",
+    "use-roving-focus",
+    "create-context",
+    "compose-refs",
+    "use-controllable-state"
+  ],
+  "files": [
+    {
+      "name": "toggle-group.tsx",
+      "hash": "05056d878bfbd757be42e1e8000e31c67cb64b562c3188b4ec63a5a364b71ced",
+      "content": "import * as React from \"react\";\nimport { createContext } from \"./primitives/create-context\";\nimport { useComposedRefs } from \"./primitives/compose-refs\";\nimport { useControllableState } from \"./primitives/use-controllable-state\";\nimport { useRovingFocus } from \"./primitives/use-roving-focus\";\nimport { Toggle, type ToggleProps } from \"./toggle\";\n\ninterface GroupContextValue {\n  values: string[];\n  toggle: (value: string) => void;\n  variant: \"default\" | \"outline\";\n  size: \"sm\" | \"md\" | \"lg\";\n  disabled: boolean;\n  getItemProps: ReturnType<typeof useRovingFocus>[\"getItemProps\"];\n}\nconst [ToggleGroupProvider, useToggleGroup] = createContext<GroupContextValue>(\"ToggleGroup\");\n\ninterface CommonProps extends Omit<React.HTMLAttributes<HTMLDivElement>, \"defaultValue\" | \"onChange\"> {\n  variant?: \"default\" | \"outline\";\n  size?: \"sm\" | \"md\" | \"lg\";\n  disabled?: boolean;\n  orientation?: \"horizontal\" | \"vertical\";\n  /** Wrap focus from the last item to the first. Default: true. */\n  loop?: boolean;\n  /** Override detected text direction (arrow keys flip in RTL automatically). */\n  dir?: \"ltr\" | \"rtl\";\n}\ninterface SingleProps extends CommonProps {\n  type: \"single\";\n  value?: string;\n  defaultValue?: string;\n  /** \"\" means nothing is selected. */\n  onValueChange?: (value: string) => void;\n}\ninterface MultipleProps extends CommonProps {\n  type: \"multiple\";\n  value?: string[];\n  defaultValue?: string[];\n  onValueChange?: (value: string[]) => void;\n}\nexport type ToggleGroupProps = SingleProps | MultipleProps;\n\nconst toArray = (v: string | string[] | undefined) => (v === undefined ? undefined : Array.isArray(v) ? v : v ? [v] : []);\n\nexport const ToggleGroup = React.forwardRef<HTMLDivElement, ToggleGroupProps>(function ToggleGroup(props, forwardedRef) {\n  const {\n    type, value, defaultValue, onValueChange,\n    variant = \"default\", size = \"md\", disabled = false, orientation = \"horizontal\", loop = true, dir,\n    onKeyDown,\n    ...rest\n  } = props;\n\n  const [values, setValues] = useControllableState<string[]>({\n    value: toArray(value),\n    defaultValue: toArray(defaultValue) ?? [],\n    onChange: (next) => (type === \"single\" ? (onValueChange as SingleProps[\"onValueChange\"])?.(next[0] ?? \"\") : (onValueChange as MultipleProps[\"onValueChange\"])?.(next)),\n  });\n\n  const roving = useRovingFocus<HTMLDivElement>({ orientation, loop, dir, initialKey: values[0] ?? null });\n  const ref = useComposedRefs(forwardedRef, roving.ref);\n\n  const toggle = React.useCallback(\n    (item: string) =>\n      setValues((prev) =>\n        type === \"single\" ? (prev.includes(item) ? [] : [item]) : prev.includes(item) ? prev.filter((v) => v !== item) : [...prev, item]\n      ),\n    [type, setValues]\n  );\n\n  const ctx = React.useMemo(\n    () => ({ values, toggle, variant, size, disabled, getItemProps: roving.getItemProps }),\n    // getItemProps changes with the roving tab stop, which is exactly when items must re-render\n    // eslint-disable-next-line react-hooks/exhaustive-deps\n    [values, toggle, variant, size, disabled, roving.getItemProps]\n  );\n\n  return (\n    <ToggleGroupProvider value={ctx}>\n      <div\n        ref={ref}\n        role=\"group\"\n        data-ui=\"toggle-group\"\n        data-orientation={orientation}\n        {...rest}\n        onKeyDown={(event) => {\n          onKeyDown?.(event);\n          roving.onKeyDown(event);\n        }}\n      />\n    </ToggleGroupProvider>\n  );\n});\n\nexport interface ToggleGroupItemProps extends Omit<ToggleProps, \"pressed\" | \"defaultPressed\" | \"onPressedChange\"> {\n  value: string;\n}\n\nexport const ToggleGroupItem = React.forwardRef<HTMLButtonElement, ToggleGroupItemProps>(function ToggleGroupItem(\n  { value, variant, size, disabled, onFocus, ...props },\n  ref\n) {\n  const ctx = useToggleGroup(\"ToggleGroupItem\");\n  const roving = ctx.getItemProps(value);\n  return (\n    <Toggle\n      ref={ref}\n      variant={variant ?? ctx.variant}\n      size={size ?? ctx.size}\n      disabled={disabled ?? ctx.disabled}\n      pressed={ctx.values.includes(value)}\n      onPressedChange={() => ctx.toggle(value)}\n      data-roving-item={roving[\"data-roving-item\"]}\n      tabIndex={roving.tabIndex}\n      onFocus={(event) => {\n        onFocus?.(event);\n        roving.onFocus();\n      }}\n      {...props}\n    />\n  );\n});\n"
+    },
+    {
+      "name": "toggle-group.css",
+      "hash": "a314159d9cf8dbfa05fb9c6f41a4b7ad7953a573755c8bc5b63a861a0c01f255",
+      "content": "@layer ui.components {\n  [data-ui=\"toggle-group\"] { display: inline-flex; gap: 0.25rem; }\n  [data-ui=\"toggle-group\"][data-orientation=\"vertical\"] { flex-direction: column; }\n}\n"
+    }
+  ],
+  "budget": {
+    "gzipJs": 1400,
+    "gzipCss": 200
+  },
+  "a11y": [
+    "role=group, items are aria-pressed toggle buttons",
+    "Roving tabindex: one tab stop, arrows/Home/End move focus",
+    "Arrow direction flips in RTL",
+    "Disabled items are skipped"
+  ],
+  "hash": "05df69fa3ccc45d8045f45e80af6f35290634b1dcd034a459ec9191d5764f305"
+}

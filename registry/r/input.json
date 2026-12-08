@@ -1,0 +1,32 @@
+{
+  "name": "input",
+  "type": "component",
+  "description": "Text input. Works alone, with react-hook-form register, or inside Field.",
+  "dependencies": [
+    "field-context"
+  ],
+  "files": [
+    {
+      "name": "input.tsx",
+      "hash": "77427c9c2cbd52caf33928f0c67d872b230f891b68be8fd581afb9f3c979a4fe",
+      "content": "import * as React from \"react\";\nimport { useFieldControl } from \"./primitives/field-context\";\n\nexport interface InputProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, \"size\"> {\n  size?: \"sm\" | \"md\" | \"lg\";\n}\n\n/** Plain <input>. Works alone (and with react-hook-form's register) or inside <Field>. */\nexport const Input = React.forwardRef<HTMLInputElement, InputProps>(function Input({ size = \"md\", ...props }, ref) {\n  const control = useFieldControl(props);\n  return <input ref={ref} data-ui=\"input\" data-size={size} {...props} {...control} />;\n});\n"
+    },
+    {
+      "name": "input.css",
+      "hash": "c346019e21d9c4e3b92b58485f81d5b23a7c59d4aeda670c8016643907ae6dde",
+      "content": "@layer ui.components {\n  [data-ui=\"input\"],\n  [data-ui=\"textarea\"] {\n    box-sizing: border-box;\n    inline-size: 100%;\n    min-inline-size: 0;\n    border: var(--ui-border-w) solid var(--ui-input-border);\n    border-radius: var(--ui-radius-md);\n    background: var(--ui-bg);\n    color: var(--ui-fg);\n    box-shadow: var(--ui-edge), var(--ui-shadow-xs);\n    font-family: var(--ui-font);\n    font-size: 0.875rem;\n    -webkit-backdrop-filter: var(--ui-blur);\n    backdrop-filter: var(--ui-blur);\n    transition:\n      border-color var(--ui-duration) var(--ui-ease),\n      box-shadow var(--ui-duration) var(--ui-ease),\n      background-color var(--ui-duration) var(--ui-ease);\n  }\n  [data-ui=\"input\"] { block-size: var(--ui-h-md); padding-inline: 0.75rem; }\n  [data-ui=\"input\"][data-size=\"sm\"] { block-size: var(--ui-h-sm); padding-inline: 0.625rem; }\n  [data-ui=\"input\"][data-size=\"lg\"] { block-size: var(--ui-h-lg); padding-inline: 0.875rem; }\n\n  :is([data-ui=\"input\"], [data-ui=\"textarea\"])::placeholder { color: var(--ui-muted-fg); opacity: 1; }\n  :is([data-ui=\"input\"], [data-ui=\"textarea\"]):hover:not(:is(:disabled, :focus-visible)) {\n    border-color: color-mix(in srgb, var(--ui-input-border), var(--ui-fg) var(--ui-hover-border-mix));\n  }\n  :is([data-ui=\"input\"], [data-ui=\"textarea\"]):focus-visible {\n    outline: 2px solid transparent; /* shows in forced-colors mode */\n    border-color: var(--ui-ring);\n    box-shadow: var(--ui-field-ring), var(--ui-shadow-xs);\n  }\n  :is([data-ui=\"input\"], [data-ui=\"textarea\"])[aria-invalid=\"true\"] { border-color: var(--ui-danger); }\n  :is([data-ui=\"input\"], [data-ui=\"textarea\"])[aria-invalid=\"true\"]:focus-visible {\n    box-shadow: 0 0 0 3px color-mix(in srgb, var(--ui-danger) 25%, transparent), var(--ui-shadow-xs);\n  }\n  :is([data-ui=\"input\"], [data-ui=\"textarea\"]):disabled { cursor: not-allowed; opacity: 0.5; }\n  [data-ui=\"input\"]::file-selector-button {\n    margin-inline-end: 0.75rem; padding: 0; border: 0; background: transparent;\n    color: var(--ui-fg); font-family: var(--ui-font); font-weight: var(--ui-font-weight); cursor: pointer;\n  }\n\n  @media (pointer: coarse) { :is([data-ui=\"input\"], [data-ui=\"textarea\"]) { font-size: 1rem; } }\n}\n"
+    }
+  ],
+  "budget": {
+    "gzipJs": 450,
+    "gzipCss": 700
+  },
+  "a11y": [
+    "Native <input>; wired to Field automatically",
+    "Neutral hairline border by default (shadcn look); prefers-contrast: more or data-ui-contrast=\"more\" raises it to >= 3:1",
+    "16px font on touch devices (no iOS zoom)",
+    "aria-invalid styles"
+  ],
+  "usage": "import { Input } from \"@/components/ui/input\";\n<Input name=\"email\" type=\"email\" aria-label=\"Email\" />",
+  "hash": "53cadaa9c50ec29c98e958a2d4aae5ff403e6843b123fdc164c9501a82037675"
+}

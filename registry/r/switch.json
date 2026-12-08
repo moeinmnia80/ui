@@ -1,0 +1,31 @@
+{
+  "name": "switch",
+  "type": "component",
+  "description": "Native checkbox with role=switch, RTL-correct thumb travel, uncontrolled or controlled.",
+  "dependencies": [
+    "field-context"
+  ],
+  "files": [
+    {
+      "name": "switch.tsx",
+      "hash": "631f449337bbfdd14a2ec9f38376e7b6c40e486a219636e590fb982f22a7c011",
+      "content": "import * as React from \"react\";\nimport { useFieldControl } from \"./primitives/field-context\";\n\nexport interface SwitchProps\n  extends Omit<React.InputHTMLAttributes<HTMLInputElement>, \"type\" | \"role\" | \"size\" | \"checked\" | \"defaultChecked\"> {\n  checked?: boolean;\n  defaultChecked?: boolean;\n  onCheckedChange?: (checked: boolean) => void;\n  size?: \"sm\" | \"md\";\n}\n\n/** <input type=\"checkbox\" role=\"switch\">: native toggling, keyboard (Space) and form submission. */\nexport const Switch = React.forwardRef<HTMLInputElement, SwitchProps>(function Switch(\n  { checked, defaultChecked, onCheckedChange, onChange, size = \"md\", ...props },\n  ref\n) {\n  const control = useFieldControl(props);\n  return (\n    <input\n      ref={ref}\n      type=\"checkbox\"\n      role=\"switch\"\n      data-ui=\"switch\"\n      data-size={size}\n      {...props}\n      {...control}\n      {...(checked !== undefined ? { checked } : { defaultChecked })}\n      onChange={(event) => {\n        onChange?.(event);\n        onCheckedChange?.(event.currentTarget.checked);\n      }}\n    />\n  );\n});\n"
+    },
+    {
+      "name": "switch.css",
+      "hash": "5181f608f09b143f2b2acc5ad4daa560fe03e91031a5ff9950d5ef67fe7a52ab",
+      "content": "@layer ui.components {\n  [data-ui=\"switch\"] {\n    --_w: 2rem;\n    --_h: 1.15rem;\n    --_pad: 0.075rem;\n    --_thumb: calc(var(--_h) - var(--_pad) * 2);\n\n    appearance: none;\n    position: relative;\n    flex: none;\n    box-sizing: border-box;\n    inline-size: var(--_w);\n    block-size: var(--_h);\n    margin: 0;\n    border: 0;\n    border-radius: var(--ui-radius-pill);\n    background: var(--ui-input-border);\n    box-shadow: var(--ui-shadow-xs);\n    cursor: pointer;\n    transition: background var(--ui-duration) var(--ui-ease), box-shadow var(--ui-duration) var(--ui-ease);\n  }\n  [data-ui=\"switch\"][data-size=\"sm\"] { --_w: 1.625rem; --_h: 0.95rem; }\n\n  /* logical offsets: the thumb travels the right way in RTL with no extra code */\n  [data-ui=\"switch\"]::before {\n    content: \"\";\n    position: absolute;\n    inset-block-start: 50%;\n    inset-inline-start: var(--_pad);\n    inline-size: var(--_thumb);\n    block-size: var(--_thumb);\n    border-radius: var(--ui-radius-pill);\n    background: var(--ui-bg);\n    box-shadow: 0 1px 2px rgb(0 0 0 / 0.25);\n    transform: translateY(-50%);\n    transition: inset-inline-start var(--ui-duration) var(--ui-spring), background-color var(--ui-duration) var(--ui-ease);\n  }\n  [data-ui=\"switch\"]:checked { background: var(--ui-accent-image); box-shadow: var(--ui-highlight), var(--ui-shadow-xs); }\n  [data-ui=\"switch\"]:checked::before { inset-inline-start: calc(100% - var(--_thumb) - var(--_pad)); background: var(--ui-accent-fg); }\n\n  [data-ui=\"switch\"]:focus-visible { outline: 2px solid transparent; box-shadow: var(--ui-focus-ring); }\n  [data-ui=\"switch\"][aria-invalid=\"true\"] { box-shadow: 0 0 0 2px var(--ui-danger); }\n  [data-ui=\"switch\"]:disabled { cursor: not-allowed; opacity: 0.5; }\n\n  @media (forced-colors: active) {\n    [data-ui=\"switch\"] { border: 1px solid ButtonText; }\n    [data-ui=\"switch\"]:checked { background: Highlight; }\n  }\n  @media (prefers-reduced-motion: reduce) { [data-ui=\"switch\"], [data-ui=\"switch\"]::before { transition: none; } }\n}\n"
+    }
+  ],
+  "budget": {
+    "gzipJs": 550,
+    "gzipCss": 700
+  },
+  "a11y": [
+    "role=switch on a real checkbox",
+    "Space toggles; submits with forms",
+    "Thumb positioned with logical properties (RTL safe)",
+    "forced-colors supported"
+  ],
+  "hash": "f5c1ab100cfc6f502fed60aa767b48e7ef6635a55379375dddd7d40f4f797a41"
+}

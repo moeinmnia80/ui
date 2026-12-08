@@ -1,0 +1,42 @@
+@layer ui.components {
+  [data-ui="pagination"] { display: flex; justify-content: center; font-family: var(--ui-font); }
+  [data-ui="pagination-content"] { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem; margin: 0; padding: 0; list-style: none; }
+
+  [data-ui="pagination-link"] {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+    min-inline-size: var(--ui-h-md);
+    block-size: var(--ui-h-md);
+    padding-inline: 0.625rem;
+    border: var(--ui-border-w) solid transparent;
+    border-radius: var(--ui-radius-md);
+    background: transparent;
+    color: var(--ui-fg);
+    font-family: var(--ui-font);
+    font-size: 0.875rem;
+    font-weight: var(--ui-font-weight);
+    line-height: 1;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color var(--ui-duration) var(--ui-ease), border-color var(--ui-duration) var(--ui-ease);
+  }
+  [data-ui="pagination-link"]:hover:not([aria-disabled="true"]):not([data-active]) { background: var(--ui-accent-soft); }
+  [data-ui="pagination-link"][data-active] {
+    border-color: var(--ui-line);
+    background: var(--ui-bg);
+    box-shadow: var(--ui-edge), var(--ui-shadow-xs);
+  }
+  [data-ui="pagination-link"]:focus-visible { outline: 2px solid transparent; box-shadow: var(--ui-focus-ring); }
+  [data-ui="pagination-link"][aria-disabled="true"], [data-ui="pagination-link"]:disabled { cursor: not-allowed; opacity: 0.5; pointer-events: none; }
+
+  [data-ui="pagination-link"][data-direction] { padding-inline: 0.75rem; }
+  [data-ui="pagination-chevron"] { flex: none; inline-size: 1rem; block-size: 1rem; }
+  [data-ui="pagination-chevron"]:dir(rtl) { transform: scaleX(-1); }
+
+  [data-ui="pagination-ellipsis"] { display: inline-grid; place-items: center; inline-size: var(--ui-h-md); block-size: var(--ui-h-md); color: var(--ui-muted-fg); }
+  [data-ui="pagination-ellipsis"] > svg { inline-size: 1rem; block-size: 1rem; }
+  [data-ui="pagination-sr"] { position: absolute; inline-size: 1px; block-size: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+}

@@ -1,0 +1,33 @@
+{
+  "name": "collapsible",
+  "type": "component",
+  "description": "Show/hide a region: trigger and content are separate parts; CSS-only height animation.",
+  "dependencies": [
+    "slot",
+    "create-context",
+    "use-controllable-state"
+  ],
+  "files": [
+    {
+      "name": "collapsible.tsx",
+      "hash": "3dcc79a1975145d83d05fc01dc91bac31a8d7583359796c68e8fc37dc63af7c1",
+      "content": "import * as React from \"react\";\nimport { createContext } from \"./primitives/create-context\";\nimport { useControllableState } from \"./primitives/use-controllable-state\";\nimport { Slot } from \"./primitives/slot\";\n\ninterface CollapsibleContextValue {\n  open: boolean;\n  setOpen: (open: boolean) => void;\n  disabled: boolean;\n  contentId: string;\n}\nconst [CollapsibleProvider, useCollapsible] = createContext<CollapsibleContextValue>(\"Collapsible\");\n\nexport interface CollapsibleProps extends Omit<React.HTMLAttributes<HTMLDivElement>, \"defaultValue\"> {\n  open?: boolean;\n  defaultOpen?: boolean;\n  onOpenChange?: (open: boolean) => void;\n  disabled?: boolean;\n}\n\n/**\n * Show/hide one region. The trigger and the content are separate parts, so the trigger can live\n * anywhere inside the root (a \"Show more\" button under the content, a header row...).\n */\nexport const Collapsible = React.forwardRef<HTMLDivElement, CollapsibleProps>(function Collapsible(\n  { open, defaultOpen = false, onOpenChange, disabled = false, ...props },\n  ref\n) {\n  const [isOpen, setOpen] = useControllableState({ value: open, defaultValue: defaultOpen, onChange: onOpenChange });\n  const contentId = React.useId();\n  const value = React.useMemo(() => ({ open: isOpen, setOpen, disabled, contentId }), [isOpen, setOpen, disabled, contentId]);\n  return (\n    <CollapsibleProvider value={value}>\n      <div\n        ref={ref}\n        data-ui=\"collapsible\"\n        data-state={isOpen ? \"open\" : \"closed\"}\n        data-disabled={disabled || undefined}\n        {...props}\n      />\n    </CollapsibleProvider>\n  );\n});\n\nexport interface CollapsibleTriggerProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {\n  asChild?: boolean;\n}\n\nexport const CollapsibleTrigger = React.forwardRef<HTMLButtonElement, CollapsibleTriggerProps>(function CollapsibleTrigger(\n  { asChild = false, onClick, disabled, ...props },\n  ref\n) {\n  const ctx = useCollapsible(\"CollapsibleTrigger\");\n  const Comp: React.ElementType = asChild ? Slot : \"button\";\n  const isDisabled = disabled ?? ctx.disabled;\n  return (\n    <Comp\n      ref={ref}\n      type={asChild ? undefined : \"button\"}\n      data-ui=\"collapsible-trigger\"\n      data-state={ctx.open ? \"open\" : \"closed\"}\n      aria-expanded={ctx.open}\n      aria-controls={ctx.contentId}\n      disabled={asChild ? undefined : isDisabled || undefined}\n      aria-disabled={asChild && isDisabled ? true : undefined}\n      onClick={(event: React.MouseEvent<HTMLButtonElement>) => {\n        if (isDisabled) return event.preventDefault();\n        onClick?.(event);\n        if (!event.defaultPrevented) ctx.setOpen(!ctx.open);\n      }}\n      {...props}\n    />\n  );\n});\n\n/**\n * The panel stays mounted (find-in-page, SSR, form state survive) and is clipped to zero height with a\n * CSS-only grid-rows animation. Closed content is `visibility: hidden`: out of the tab order and the accessibility tree.\n */\nexport const CollapsibleContent = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(\n  function CollapsibleContent({ children, ...props }, ref) {\n    const ctx = useCollapsible(\"CollapsibleContent\");\n    return (\n      <div\n        ref={ref}\n        data-ui=\"collapsible-content\"\n        data-state={ctx.open ? \"open\" : \"closed\"}\n        {...props}\n        id={ctx.contentId} // managed: the trigger's aria-controls points here\n      >\n        <div data-ui=\"collapsible-inner\">{children}</div>\n      </div>\n    );\n  }\n);\n"
+    },
+    {
+      "name": "collapsible.css",
+      "hash": "2473264922b3d7799bcaef5bca9479379a642473cfe3fc787638c3ebc0a445b1",
+      "content": "@layer ui.components {\n  [data-ui=\"collapsible-trigger\"] {\n    font-family: var(--ui-font);\n    cursor: pointer;\n  }\n  [data-ui=\"collapsible-trigger\"]:is(:disabled, [aria-disabled=\"true\"]) { cursor: not-allowed; opacity: 0.5; }\n  [data-ui=\"collapsible-trigger\"]:focus-visible { outline: 2px solid transparent; box-shadow: var(--ui-focus-ring); }\n\n  /* height animation without measuring: grid rows go 0fr -> 1fr */\n  [data-ui=\"collapsible-content\"] {\n    display: grid;\n    grid-template-rows: 0fr;\n    visibility: hidden;\n    transition:\n      grid-template-rows calc(var(--ui-duration) * 1.4) var(--ui-ease),\n      visibility 0s linear calc(var(--ui-duration) * 1.4);\n  }\n  [data-ui=\"collapsible-content\"][data-state=\"open\"] {\n    grid-template-rows: 1fr;\n    visibility: visible;\n    transition-delay: 0s, 0s;\n  }\n  [data-ui=\"collapsible-inner\"] { min-block-size: 0; overflow: hidden; }\n\n  @media (prefers-reduced-motion: reduce) { [data-ui=\"collapsible-content\"] { transition: none; } }\n}\n"
+    }
+  ],
+  "budget": {
+    "gzipJs": 1100,
+    "gzipCss": 500
+  },
+  "a11y": [
+    "Trigger is a real button with aria-expanded and aria-controls",
+    "Closed content is visibility:hidden: not focusable, not read",
+    "asChild + disabled uses aria-disabled and blocks the click",
+    "Reduced motion removes the animation"
+  ],
+  "hash": "8529e9b44cffd13d6552aac2657c371a9e47e6331f80ec3e769135ceb4a33c65"
+}

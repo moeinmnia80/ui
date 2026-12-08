@@ -1,0 +1,23 @@
+{
+  "name": "aspect-ratio",
+  "type": "component",
+  "description": "Keeps media or any content at a fixed proportion with the native aspect-ratio property.",
+  "dependencies": [],
+  "files": [
+    {
+      "name": "aspect-ratio.tsx",
+      "hash": "45f4edacd261dfd169cb6b1a896711b15ef1b4432fcabe1666aa951d8b95fa53",
+      "content": "import * as React from \"react\";\n\nexport interface AspectRatioProps extends React.HTMLAttributes<HTMLDivElement> {\n  /** width / height. Default 16 / 9. */\n  ratio?: number;\n  /** How media children fill the box. Default: cover. */\n  fit?: \"cover\" | \"contain\" | \"fill\";\n}\n\n/** A box that keeps its proportions (CSS `aspect-ratio`, no resize observers, no padding hacks). */\nexport const AspectRatio = React.forwardRef<HTMLDivElement, AspectRatioProps>(function AspectRatio(\n  { ratio = 16 / 9, fit = \"cover\", style, ...props },\n  ref\n) {\n  return <div ref={ref} data-ui=\"aspect-ratio\" data-fit={fit} style={{ aspectRatio: String(ratio), ...style }} {...props} />;\n});\n"
+    },
+    {
+      "name": "aspect-ratio.css",
+      "hash": "bde6925a65e770dd8cf99ec0bc66fc20b0c736866e2b61cfc58a4c0957cea555",
+      "content": "@layer ui.components {\n  [data-ui=\"aspect-ratio\"] { position: relative; inline-size: 100%; overflow: hidden; border-radius: var(--ui-radius-md); background: var(--ui-muted); }\n  [data-ui=\"aspect-ratio\"] > :is(img, video, canvas, iframe, picture, svg) { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; }\n  [data-ui=\"aspect-ratio\"][data-fit=\"contain\"] > :is(img, video) { object-fit: contain; }\n  [data-ui=\"aspect-ratio\"][data-fit=\"fill\"] > :is(img, video) { object-fit: fill; }\n}\n"
+    }
+  ],
+  "budget": {
+    "gzipJs": 350,
+    "gzipCss": 300
+  },
+  "hash": "f586596d3e8fa90897569f8f091c255c6cd9e0052c9db8d82d69e9612ae25791"
+}

@@ -1,0 +1,1 @@
+{ "name": "visually-hidden", "type": "primitive", "description": "Screen-reader-only text with inline styles (no CSS needed).", "dependencies": [], "files": ["visually-hidden.tsx"], "budget": { "gzipJs": 300 } }

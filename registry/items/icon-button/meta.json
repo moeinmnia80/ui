@@ -1,0 +1,1 @@
+{ "name": "icon-button", "type": "component", "description": "Icon-only Button with a REQUIRED label (aria-label + title).", "dependencies": ["button"], "files": ["icon-button.tsx"], "budget": { "gzipJs": 400 }, "a11y": ["label is a required prop", "icon is aria-hidden"] }

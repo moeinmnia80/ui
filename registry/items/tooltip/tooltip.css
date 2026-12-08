@@ -1,0 +1,42 @@
+@layer ui.components {
+  [data-ui="tooltip-content"] {
+    position: fixed;
+    inset: auto;
+    left: var(--_x, 0px);
+    top: var(--_y, 0px);
+    box-sizing: border-box;
+    inline-size: max-content;
+    max-inline-size: min(20rem, calc(100vw - 1rem));
+    margin: 0;
+    padding: 0.375rem 0.625rem;
+    border: var(--ui-border-w) solid var(--ui-tooltip-border, transparent);
+    border-radius: var(--ui-radius-md);
+    background: var(--ui-tooltip-bg, var(--ui-fg));
+    color: var(--ui-tooltip-fg, var(--ui-bg));
+    box-shadow: var(--ui-shadow-md);
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.35;
+    pointer-events: auto;
+    z-index: 60; /* only matters without Popover API support */
+
+    opacity: 0;
+    transform: translateY(2px);
+    transition:
+      opacity calc(var(--ui-duration) * 0.7) var(--ui-ease),
+      transform calc(var(--ui-duration) * 0.7) var(--ui-ease),
+      overlay calc(var(--ui-duration) * 0.7) allow-discrete,
+      display calc(var(--ui-duration) * 0.7) allow-discrete;
+  }
+  [data-ui="tooltip-content"][data-side="top"] { transform: translateY(2px); }
+  [data-ui="tooltip-content"][data-side="bottom"] { transform: translateY(-2px); }
+  [data-ui="tooltip-content"][data-state="open"] { opacity: 1; transform: none; }
+  @starting-style {
+    [data-ui="tooltip-content"][data-state="open"] { opacity: 0; transform: translateY(2px); }
+  }
+  @supports not selector(:popover-open) {
+    [data-ui="tooltip-content"][data-state="closed"] { display: none; }
+  }
+  @media (forced-colors: active) { [data-ui="tooltip-content"] { border-color: CanvasText; background: Canvas; color: CanvasText; } }
+  @media (prefers-reduced-motion: reduce) { [data-ui="tooltip-content"] { transition-duration: 0.01ms; } }
+}

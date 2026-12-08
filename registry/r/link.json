@@ -1,0 +1,31 @@
+{
+  "name": "link",
+  "type": "component",
+  "description": "Styled anchor; asChild for router links; safe external links.",
+  "dependencies": [
+    "slot",
+    "visually-hidden"
+  ],
+  "files": [
+    {
+      "name": "link.tsx",
+      "hash": "4614eb7a551ae3b64244bca72c907a0e89222f805036c8d1d9b4b7e2eacd58af",
+      "content": "import * as React from \"react\";\nimport { Slot } from \"./primitives/slot\";\nimport { VisuallyHidden } from \"./primitives/visually-hidden\";\n\nexport interface LinkProps extends React.AnchorHTMLAttributes<HTMLAnchorElement> {\n  variant?: \"default\" | \"muted\";\n  /** Opens in a new tab safely and tells screen-reader users. Ignored with asChild (add it yourself). */\n  external?: boolean;\n  /** Screen-reader text for external links (translate it!). */\n  externalLabel?: string;\n  /** Use your router's link: <Link asChild><NextLink href=\"/x\">Go</NextLink></Link> */\n  asChild?: boolean;\n}\n\nexport const Link = React.forwardRef<HTMLAnchorElement, LinkProps>(function Link(\n  { variant = \"default\", external = false, externalLabel = \"(opens in a new tab)\", asChild = false, children, ...props },\n  ref\n) {\n  if (asChild) {\n    return (\n      <Slot ref={ref as React.Ref<HTMLElement>} data-ui=\"link\" data-variant={variant} {...props}>\n        {children}\n      </Slot>\n    );\n  }\n  return (\n    <a\n      ref={ref}\n      data-ui=\"link\"\n      data-variant={variant}\n      {...(external ? { target: \"_blank\", rel: \"noopener noreferrer\" } : null)}\n      {...props}\n    >\n      {children}\n      {external && <VisuallyHidden> {externalLabel}</VisuallyHidden>}\n    </a>\n  );\n});\n"
+    },
+    {
+      "name": "link.css",
+      "hash": "5e4dccacab696ad6e2874817a89810ffa5fd57da236930ec88f0217b5f3e35aa",
+      "content": "@layer ui.components {\n  [data-ui=\"link\"] {\n    color: var(--ui-accent-text);\n    text-decoration: underline;\n    text-decoration-color: color-mix(in oklab, var(--ui-accent) 40%, transparent);\n    text-decoration-thickness: 1.5px;\n    text-underline-offset: 0.22em;\n    border-radius: var(--ui-radius-sm);\n    transition: text-decoration-color var(--ui-duration) var(--ui-ease), color var(--ui-duration) var(--ui-ease);\n  }\n  [data-ui=\"link\"][data-variant=\"muted\"] { color: var(--ui-muted-fg); text-decoration-color: var(--ui-line); }\n  [data-ui=\"link\"]:hover { text-decoration-color: currentColor; }\n  [data-ui=\"link\"]:focus-visible { outline: 2px solid transparent; box-shadow: var(--ui-focus-ring); }\n}\n"
+    }
+  ],
+  "budget": {
+    "gzipJs": 600,
+    "gzipCss": 400
+  },
+  "a11y": [
+    "external adds rel=noopener noreferrer + screen-reader text (label is a prop)",
+    "Underlined by default: links are not identified by color alone",
+    "Visible focus ring"
+  ],
+  "hash": "74c0c0516d41aaee9f380507ade0f7216923870ebe8ef49ee3e014ccea6c0828"
+}

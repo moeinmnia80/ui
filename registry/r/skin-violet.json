@@ -1,0 +1,19 @@
+{
+  "name": "skin-violet",
+  "type": "skin",
+  "description": "Colourful and tactile: violet gradient fills, sheen, springy presses.",
+  "dependencies": [
+    "base"
+  ],
+  "files": [
+    {
+      "name": "violet.css",
+      "hash": "a26223a44ecad5a40f021270cf2954ae49f76be3d9b14b9ef47b0fabbe0226df",
+      "content": "/* violet: colourful and tactile. Gradient fills, sheen, springy presses, strong control borders. */\n@layer ui.skin {\n  [data-ui-skin=\"violet\"] {\n    --ui-canvas: light-dark(#f5f5f7, #09090a);\n    --ui-bg: light-dark(#ffffff, #121214);\n    --ui-raised: light-dark(#ffffff, #1a1a1d);\n    --ui-fg: light-dark(#0e0e11, #f5f5f7);\n    --ui-muted: light-dark(#f2f2f5, #1e1e22);\n    --ui-muted-fg: light-dark(#65656e, #a3a3ad);\n    --ui-border: light-dark(rgb(16 16 28 / 0.1), rgb(255 255 255 / 0.1));\n    --ui-line: light-dark(rgb(16 16 28 / 0.18), rgb(255 255 255 / 0.18));\n    --ui-border-strong: light-dark(#949494, #76767e);\n    --ui-input-border: var(--ui-border-strong);\n    --ui-accent: light-dark(oklch(0.53 0.235 280), oklch(0.65 0.2 280));\n    --ui-accent-2: light-dark(oklch(0.56 0.24 312), oklch(0.67 0.2 312));\n    --ui-accent-fg: #ffffff;\n    --ui-danger: light-dark(#dc2626, #f0504f);\n    --ui-success: light-dark(#15a34a, #2fd072);\n    --ui-info: light-dark(#2563eb, #4d8dfb);\n  }\n}\n"
+    }
+  ],
+  "budget": {
+    "gzipCss": 700
+  },
+  "hash": "4e7dd09b7294e7b2c9a9aa101d899773c61dbf758da37ae36217609273446685"
+}

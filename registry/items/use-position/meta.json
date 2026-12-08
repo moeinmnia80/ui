@@ -1,0 +1,1 @@
+{ "name": "use-position", "type": "primitive", "description": "Anchored positioning: flip, shift, match-width, RTL-aware. Pure computePosition + a hook that writes CSS variables (no re-renders on scroll).", "dependencies": [], "files": ["use-position.ts"], "budget": { "gzipJs": 1300 } }

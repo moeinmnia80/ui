@@ -1,0 +1,17 @@
+{
+  "name": "use-controllable-state",
+  "type": "primitive",
+  "description": "Controlled/uncontrolled state with a stable setter.",
+  "dependencies": [],
+  "files": [
+    {
+      "name": "use-controllable-state.ts",
+      "hash": "b343fdbed8ae1c88eadcd1ec49aa22f5ec016d83dee3831aeb698de3038d1c9f",
+      "content": "import * as React from \"react\";\n\ninterface Options<T> {\n  /** Controlled value. `undefined` means \"uncontrolled\". */\n  value: T | undefined;\n  defaultValue: T;\n  onChange?: (value: T) => void;\n}\n\n/**\n * Controlled / uncontrolled state in one hook.\n * - Controlled: the parent owns the value; we only report change *requests*.\n * - Uncontrolled: we own the value and report changes.\n * `setValue` has a stable identity.\n */\nexport function useControllableState<T>({ value, defaultValue, onChange }: Options<T>) {\n  const [inner, setInner] = React.useState<T>(defaultValue);\n  const isControlled = value !== undefined;\n  const current = isControlled ? value : inner;\n\n  const latest = React.useRef({ current, isControlled, onChange });\n  latest.current = { current, isControlled, onChange };\n\n  const setValue = React.useCallback((next: T | ((prev: T) => T)) => {\n    const { current, isControlled, onChange } = latest.current;\n    const resolved = typeof next === \"function\" ? (next as (p: T) => T)(current) : next;\n    if (Object.is(resolved, current)) return;\n    if (!isControlled) setInner(resolved);\n    onChange?.(resolved);\n  }, []);\n\n  return [current, setValue] as const;\n}\n"
+    }
+  ],
+  "budget": {
+    "gzipJs": 350
+  },
+  "hash": "cc72f08705331eab12c3bdf97fef0ee2132f1418a6e364f291eb82cc7e685eb2"
+}

@@ -1,0 +1,27 @@
+{
+  "name": "empty-state",
+  "type": "component",
+  "description": "Placeholder for empty lists/results: icon, title (choose heading level), description, actions.",
+  "dependencies": [],
+  "files": [
+    {
+      "name": "empty-state.tsx",
+      "hash": "652295f4991f1d58fb641cb7777d8cd13d0756d0c323f80424d8c3f95985f83e",
+      "content": "import * as React from \"react\";\n\nexport const EmptyState = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(function EmptyState(props, ref) {\n  return <div ref={ref} data-ui=\"empty-state\" {...props} />;\n});\n\nexport const EmptyStateIcon = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(function EmptyStateIcon(props, ref) {\n  return <div ref={ref} data-ui=\"empty-state-icon\" aria-hidden=\"true\" {...props} />;\n});\n\nexport interface EmptyStateTitleProps extends React.HTMLAttributes<HTMLHeadingElement> {\n  /** Pick the level that fits your page outline. Default: h3. */\n  as?: \"h2\" | \"h3\" | \"h4\" | \"h5\" | \"h6\" | \"p\" | \"div\";\n}\n\nexport const EmptyStateTitle = React.forwardRef<HTMLHeadingElement, EmptyStateTitleProps>(function EmptyStateTitle(\n  { as: Tag = \"h3\", ...props },\n  ref\n) {\n  return <Tag ref={ref as React.Ref<never>} data-ui=\"empty-state-title\" {...props} />;\n});\n\nexport const EmptyStateDescription = React.forwardRef<HTMLParagraphElement, React.HTMLAttributes<HTMLParagraphElement>>(\n  function EmptyStateDescription(props, ref) {\n    return <p ref={ref} data-ui=\"empty-state-description\" {...props} />;\n  }\n);\n\nexport const EmptyStateActions = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(function EmptyStateActions(props, ref) {\n  return <div ref={ref} data-ui=\"empty-state-actions\" {...props} />;\n});\n"
+    },
+    {
+      "name": "empty-state.css",
+      "hash": "85b6f10c1102a12b8fbfcc721ee8b07991c689caed4ad65542baa6900b77c793",
+      "content": "@layer ui.components {\n  [data-ui=\"empty-state\"] {\n    box-sizing: border-box;\n    display: grid;\n    justify-items: center;\n    gap: 0.5rem;\n    padding: 2.75rem 1.5rem;\n    border: var(--ui-border-w) dashed var(--ui-line);\n    border-radius: var(--ui-radius-lg);\n    background: radial-gradient(60% 90% at 50% 0%, color-mix(in oklab, var(--ui-accent) var(--ui-wash), transparent), transparent 70%);\n    text-align: center;\n  }\n  [data-ui=\"empty-state-icon\"] {\n    display: grid;\n    place-items: center;\n    inline-size: 3.25rem;\n    block-size: 3.25rem;\n    margin-block-end: 0.375rem;\n    border-radius: var(--ui-radius-lg);\n    background: var(--ui-muted);\n    color: var(--ui-muted-fg);\n    box-shadow: inset 0 0 0 var(--ui-border-w) var(--ui-border);\n  }\n  [data-ui=\"empty-state-icon\"] > svg { inline-size: 1.5rem; block-size: 1.5rem; }\n  [data-ui=\"empty-state-title\"] { text-wrap: balance; margin: 0; font-size: 1.0625rem; font-weight: 600; letter-spacing: -0.01em; }\n  [data-ui=\"empty-state-description\"] { margin: 0; max-inline-size: 28rem; font-size: 0.875rem; line-height: 1.5; color: var(--ui-muted-fg); text-wrap: pretty; }\n  [data-ui=\"empty-state-actions\"] { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; margin-block-start: 0.875rem; }\n}\n"
+    }
+  ],
+  "budget": {
+    "gzipJs": 650,
+    "gzipCss": 550
+  },
+  "a11y": [
+    "Title heading level is a prop (as) so the page outline stays correct",
+    "Icon is aria-hidden"
+  ],
+  "hash": "b6c657dfee203431e38478d9ce46440f452a5964b9735bef32b3d60c854a3b3e"
+}

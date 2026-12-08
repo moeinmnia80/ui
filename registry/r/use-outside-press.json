@@ -1,0 +1,17 @@
+{
+  "name": "use-outside-press",
+  "type": "primitive",
+  "description": "Detect pointer presses outside a set of elements (light dismiss).",
+  "dependencies": [],
+  "files": [
+    {
+      "name": "use-outside-press.ts",
+      "hash": "8cc020cbdfe9b6cc784394fe7f95d7bce5326652decf4cffa642202b61713e0f",
+      "content": "import * as React from \"react\";\n\ninterface Args {\n  /** Pressing inside any of these does not count as \"outside\". */\n  refs: React.RefObject<Element | null>[];\n  enabled: boolean;\n  onDismiss: (event: PointerEvent) => void;\n}\n\n/** Calls onDismiss when a pointer press starts outside `refs` (capture phase: runs even if a child stops propagation). */\nexport function useOutsidePress({ refs, enabled, onDismiss }: Args) {\n  const latest = React.useRef({ refs, onDismiss });\n  latest.current = { refs, onDismiss };\n\n  React.useEffect(() => {\n    if (!enabled) return;\n    const handle = (event: PointerEvent) => {\n      const target = event.target as Node | null;\n      if (target && latest.current.refs.some((ref) => ref.current?.contains(target))) return;\n      latest.current.onDismiss(event);\n    };\n    document.addEventListener(\"pointerdown\", handle, true);\n    return () => document.removeEventListener(\"pointerdown\", handle, true);\n  }, [enabled]);\n}\n"
+    }
+  ],
+  "budget": {
+    "gzipJs": 400
+  },
+  "hash": "b936bec62a4bb4aa4d468468d7669977203c25295ccb815ba37d0be018b6f060"
+}

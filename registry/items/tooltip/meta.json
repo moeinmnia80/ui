@@ -1,0 +1,9 @@
+{
+  "name": "tooltip", "type": "component",
+  "description": "Tooltip meeting WCAG 1.4.13: dismissible (Escape), hoverable, persistent. Hover delay + warm-up, keyboard focus, no touch. Top layer via native popover.",
+  "dependencies": ["compose-refs", "create-context", "slot", "use-controllable-state", "use-floating-layer"],
+  "files": ["tooltip.tsx", "tooltip.css"],
+  "budget": { "gzipJs": 1700, "gzipCss": 700 },
+  "a11y": ["role=tooltip, linked with aria-describedby (always present, so it is announced on focus)", "Opens on keyboard focus-visible and on hover (mouse/pen only); never on touch", "Escape dismisses without moving focus; consumed so a surrounding Dialog stays open", "Hoverable: pointer may move onto the tooltip (closeDelay grace)", "Persistent until hover/focus leaves or Escape", "Tooltip text describes; the control keeps its own accessible name", "forced-colors border; reduced motion respected"],
+  "usage": "import { Tooltip, TooltipTrigger, TooltipContent } from \"@/components/ui/tooltip\";\n<Tooltip><TooltipTrigger>Help</TooltipTrigger>\n  <TooltipContent>Short hint</TooltipContent>\n</Tooltip>"
+}

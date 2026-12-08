@@ -1,0 +1,19 @@
+{
+  "name": "skin-glass",
+  "type": "skin",
+  "description": "Translucent surfaces with backdrop blur and a blue-violet accent.",
+  "dependencies": [
+    "base"
+  ],
+  "files": [
+    {
+      "name": "glass.css",
+      "hash": "ec2c27b81ae0dbb93834c5c6c79e81cde2fd9f90347b5bbe4dcf63067cd4c13e",
+      "content": "/* glass: translucent surfaces with backdrop blur. Put a colourful background behind the page.\n   Note: legibility depends on what is behind the glass, so verify contrast on your own backgrounds. */\n@layer ui.skin {\n  [data-ui-skin=\"glass\"] {\n    --ui-canvas: transparent;\n    --ui-bg: light-dark(rgb(255 255 255 / 0.55), rgb(28 28 34 / 0.5));\n    --ui-raised: light-dark(rgb(255 255 255 / 0.7), rgb(30 30 38 / 0.62));\n    --ui-muted: light-dark(rgb(255 255 255 / 0.4), rgb(255 255 255 / 0.08));\n    --ui-fg: light-dark(#0b1020, #f4f6ff);\n    --ui-muted-fg: light-dark(rgb(11 16 32 / 0.62), rgb(244 246 255 / 0.66));\n    --ui-border: light-dark(rgb(255 255 255 / 0.7), rgb(255 255 255 / 0.14));\n    --ui-line: light-dark(rgb(255 255 255 / 0.85), rgb(255 255 255 / 0.22));\n    --ui-border-strong: light-dark(rgb(11 16 32 / 0.5), rgb(244 246 255 / 0.55));\n    --ui-input-border: light-dark(rgb(11 16 32 / 0.34), rgb(244 246 255 / 0.4));\n    --ui-accent: light-dark(oklch(0.6 0.2 258), oklch(0.7 0.17 258));\n    --ui-accent-2: light-dark(oklch(0.62 0.22 300), oklch(0.72 0.18 300));\n    --ui-accent-image: linear-gradient(135deg, var(--ui-accent), var(--ui-accent-2));\n    --ui-control-border: rgb(255 255 255 / 0.45);\n    --ui-focus-ring: 0 0 0 2px rgb(255 255 255 / 0.9), 0 0 0 4px var(--ui-ring);\n    --ui-radius-sm: 0.625rem;\n    --ui-radius-md: 0.875rem;\n    --ui-radius-lg: 1.125rem;\n    --ui-radius-xl: 1.625rem;\n    --ui-shadow-c: light-dark(rgb(30 40 120 / 0.34), rgb(0 0 0 / 0.6));\n    --ui-shadow-md: 0 14px 34px -10px color-mix(in srgb, var(--ui-shadow-c) 70%, transparent), 0 2px 6px color-mix(in srgb, var(--ui-shadow-c) 18%, transparent);\n    --ui-shadow-lg: 0 40px 80px -24px color-mix(in srgb, var(--ui-shadow-c) 100%, transparent);\n    --ui-highlight: inset 0 1px 0 rgb(255 255 255 / 0.45);\n    --ui-edge: inset 0 1px 0 rgb(255 255 255 / 0.55);\n    --ui-blur: blur(20px) saturate(170%);\n    --ui-overlay: rgb(20 24 60 / 0.28);\n    --ui-duration: 200ms;\n  }\n}\n"
+    }
+  ],
+  "budget": {
+    "gzipCss": 800
+  },
+  "hash": "66b5efc03c2253fdd123c47d93771d262568f985000e957975e540cfab46ed0f"
+}

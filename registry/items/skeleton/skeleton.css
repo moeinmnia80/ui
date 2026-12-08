@@ -1,0 +1,11 @@
+@layer ui.components {
+  [data-ui="skeleton"] {
+    min-block-size: 1em;
+    border-radius: var(--ui-radius-md);
+    background: var(--ui-muted);
+    animation: ui-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+  [data-ui="skeleton"][data-shape="circle"] { border-radius: var(--ui-radius-pill); aspect-ratio: 1; }
+  @keyframes ui-pulse { 50% { opacity: 0.5; } }
+  @media (prefers-reduced-motion: reduce) { [data-ui="skeleton"] { animation: none; } }
+}

@@ -1,0 +1,45 @@
+@layer ui.components {
+  [data-ui="input"],
+  [data-ui="textarea"] {
+    box-sizing: border-box;
+    inline-size: 100%;
+    min-inline-size: 0;
+    border: var(--ui-border-w) solid var(--ui-input-border);
+    border-radius: var(--ui-radius-md);
+    background: var(--ui-bg);
+    color: var(--ui-fg);
+    box-shadow: var(--ui-edge), var(--ui-shadow-xs);
+    font-family: var(--ui-font);
+    font-size: 0.875rem;
+    -webkit-backdrop-filter: var(--ui-blur);
+    backdrop-filter: var(--ui-blur);
+    transition:
+      border-color var(--ui-duration) var(--ui-ease),
+      box-shadow var(--ui-duration) var(--ui-ease),
+      background-color var(--ui-duration) var(--ui-ease);
+  }
+  [data-ui="input"] { block-size: var(--ui-h-md); padding-inline: 0.75rem; }
+  [data-ui="input"][data-size="sm"] { block-size: var(--ui-h-sm); padding-inline: 0.625rem; }
+  [data-ui="input"][data-size="lg"] { block-size: var(--ui-h-lg); padding-inline: 0.875rem; }
+
+  :is([data-ui="input"], [data-ui="textarea"])::placeholder { color: var(--ui-muted-fg); opacity: 1; }
+  :is([data-ui="input"], [data-ui="textarea"]):hover:not(:is(:disabled, :focus-visible)) {
+    border-color: color-mix(in srgb, var(--ui-input-border), var(--ui-fg) var(--ui-hover-border-mix));
+  }
+  :is([data-ui="input"], [data-ui="textarea"]):focus-visible {
+    outline: 2px solid transparent; /* shows in forced-colors mode */
+    border-color: var(--ui-ring);
+    box-shadow: var(--ui-field-ring), var(--ui-shadow-xs);
+  }
+  :is([data-ui="input"], [data-ui="textarea"])[aria-invalid="true"] { border-color: var(--ui-danger); }
+  :is([data-ui="input"], [data-ui="textarea"])[aria-invalid="true"]:focus-visible {
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--ui-danger) 25%, transparent), var(--ui-shadow-xs);
+  }
+  :is([data-ui="input"], [data-ui="textarea"]):disabled { cursor: not-allowed; opacity: 0.5; }
+  [data-ui="input"]::file-selector-button {
+    margin-inline-end: 0.75rem; padding: 0; border: 0; background: transparent;
+    color: var(--ui-fg); font-family: var(--ui-font); font-weight: var(--ui-font-weight); cursor: pointer;
+  }
+
+  @media (pointer: coarse) { :is([data-ui="input"], [data-ui="textarea"]) { font-size: 1rem; } }
+}

@@ -1,0 +1,77 @@
+{
+  "name": "@moeinmnia/ui",
+  "version": "0.1.0",
+  "description": "Zero-dependency, copy-in React UI components. Native-first, CSS-skinnable, accessible.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/moeinmnia80/ui.git"
+  },
+  "homepage": "https://github.com/moeinmnia80/ui#readme",
+  "bugs": {
+    "url": "https://github.com/moeinmnia80/ui/issues"
+  },
+  "type": "module",
+  "bin": {
+    "ui": "./cli/bin.mjs",
+    "ui-mcp": "./mcp/server.mjs"
+  },
+  "files": [
+    "cli",
+    "mcp",
+    "registry",
+    "docs/llms.txt",
+    "docs/llms-full.txt",
+    "docs/skill",
+    "LICENSE",
+    "README.md",
+    "!cli/tests",
+    "!mcp/tests"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build:registry": "node scripts/build-registry.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run && node --test cli/tests/*.test.mjs mcp/tests/*.test.mjs site/tests/*.test.mjs",
+    "size": "node scripts/check-size.mjs",
+    "check": "npm run build:registry && npm run build:docs && npm run playground && npm run build:quickstarts && npm run build:site && npm run typecheck && npm test && npm run size",
+    "playground": "node scripts/install-playground.mjs",
+    "demo": "node scripts/build-demo.mjs",
+    "shots": "node scripts/build-demo.mjs && node scripts/screenshot.mjs",
+    "check:css": "node scripts/build-demo.mjs && node scripts/check-contrast.mjs && node scripts/check-structure.mjs && node scripts/check-shape.mjs && node scripts/check-browser.mjs && node scripts/check-floating.mjs && node scripts/check-site.mjs",
+    "check:browser": "node scripts/check-browser.mjs && node scripts/check-floating.mjs",
+    "build:docs": "node scripts/build-docs.mjs",
+    "build:quickstarts": "node scripts/build-quickstarts.mjs",
+    "build:site": "node scripts/build-site.mjs",
+    "check:site": "node scripts/check-site.mjs",
+    "check:package": "node scripts/check-package.mjs",
+    "prepublishOnly": "node scripts/check-package.mjs"
+  },
+  "devDependencies": {
+    "@testing-library/react": "^16.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "esbuild": "^0.25.0",
+    "jsdom": "^26.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "typescript": "^5.6.0",
+    "vitest": "^3.0.0",
+    "puppeteer-core": "^24.0.0",
+    "@sparticuz/chromium": "^138.0.0"
+  },
+  "keywords": [
+    "react",
+    "ui",
+    "components",
+    "zero-dependency",
+    "accessible",
+    "rtl",
+    "design-system"
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
+}

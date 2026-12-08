@@ -1,0 +1,29 @@
+{
+  "name": "scroll-area",
+  "type": "component",
+  "description": "Scroll container: native scrolling, thin themed scrollbar, optional scroll-driven edge fades. Zero JavaScript.",
+  "dependencies": [],
+  "files": [
+    {
+      "name": "scroll-area.tsx",
+      "hash": "b04113be5ae0191ba2a51939ec8ee34ba0d618a095497257b83dc328ce454889",
+      "content": "import * as React from \"react\";\n\nexport interface ScrollAreaProps extends React.HTMLAttributes<HTMLDivElement> {\n  orientation?: \"vertical\" | \"horizontal\" | \"both\";\n  /** Accessible name. Gives the scroller `role=\"region\"` so screen-reader users can find it (translate it!). */\n  label?: string;\n  /** Fade the edges that still have content to scroll to (CSS scroll-driven animations, where supported). */\n  fade?: boolean;\n  /** Make the scroller reachable with Tab so keyboard users can scroll it. Default: true. */\n  focusable?: boolean;\n}\n\n/**\n * A scroll container with a thin themed scrollbar and optional edge fades. There is no JavaScript:\n * the browser's own scrolling (wheel, touch, keyboard, find-in-page, momentum) stays untouched.\n */\nexport const ScrollArea = React.forwardRef<HTMLDivElement, ScrollAreaProps>(function ScrollArea(\n  { orientation = \"vertical\", label, fade = false, focusable = true, ...props },\n  ref\n) {\n  return (\n    <div\n      ref={ref}\n      role={label ? \"region\" : undefined}\n      aria-label={label}\n      tabIndex={focusable ? 0 : undefined}\n      data-ui=\"scroll-area\"\n      data-orientation={orientation}\n      data-fade={fade && orientation !== \"both\" ? \"\" : undefined}\n      {...props}\n    />\n  );\n});\n"
+    },
+    {
+      "name": "scroll-area.css",
+      "hash": "9f36a68e36ecce0ec9892103be5b92a51e07acafd47d4166e1a2f29268158e81",
+      "content": "@layer ui.components {\n  /* registered so the browser can animate them: they drive the fade mask below */\n  @property --ui-fade-start { syntax: \"<length>\"; inherits: false; initial-value: 0px; }\n  @property --ui-fade-end { syntax: \"<length>\"; inherits: false; initial-value: 0px; }\n\n  [data-ui=\"scroll-area\"] {\n    box-sizing: border-box;\n    overscroll-behavior: contain;\n    scrollbar-width: thin;\n    scrollbar-color: color-mix(in srgb, var(--ui-muted-fg) 55%, transparent) transparent;\n    border-radius: var(--ui-radius-md);\n  }\n  [data-ui=\"scroll-area\"][data-orientation=\"vertical\"] { overflow-block: auto; overflow-inline: hidden; }\n  [data-ui=\"scroll-area\"][data-orientation=\"horizontal\"] { overflow-inline: auto; overflow-block: hidden; }\n  [data-ui=\"scroll-area\"][data-orientation=\"both\"] { overflow: auto; }\n\n  /* inset ring: an outside ring would be clipped by the fade mask */\n  [data-ui=\"scroll-area\"]:focus-visible { outline: 2px solid transparent; box-shadow: inset 0 0 0 2px var(--ui-ring); }\n\n  /* edge fades: only where the browser supports scroll-driven animations; otherwise the content just scrolls */\n  @supports (animation-timeline: scroll()) {\n    [data-ui=\"scroll-area\"][data-fade] { animation: ui-fade linear both; animation-range: 0 100%; }\n    [data-ui=\"scroll-area\"][data-fade][data-orientation=\"vertical\"] {\n      animation-timeline: scroll(self block);\n      mask-image: linear-gradient(to bottom, transparent, #000 var(--ui-fade-start), #000 calc(100% - var(--ui-fade-end)), transparent);\n    }\n    [data-ui=\"scroll-area\"][data-fade][data-orientation=\"horizontal\"] {\n      animation-timeline: scroll(self inline);\n      mask-image: linear-gradient(to right, transparent, #000 var(--ui-fade-start), #000 calc(100% - var(--ui-fade-end)), transparent);\n    }\n    [data-ui=\"scroll-area\"][data-fade][data-orientation=\"horizontal\"]:dir(rtl) {\n      mask-image: linear-gradient(to left, transparent, #000 var(--ui-fade-start), #000 calc(100% - var(--ui-fade-end)), transparent);\n    }\n    @keyframes ui-fade {\n      /* the first 2rem of scrolling fades the start edge in; the last 2rem fades the end edge out */\n      0% { --ui-fade-start: 0px; --ui-fade-end: 2rem; }\n      5% { --ui-fade-start: 2rem; }\n      95% { --ui-fade-end: 2rem; }\n      100% { --ui-fade-start: 2rem; --ui-fade-end: 0px; }\n    }\n    /* kept with reduced motion on purpose: the fade shows WHERE you are in the content, it does not move anything */\n  }\n}\n"
+    }
+  ],
+  "budget": {
+    "gzipJs": 450,
+    "gzipCss": 650
+  },
+  "a11y": [
+    "Focusable by default so keyboard users can scroll it (WCAG 2.1.1)",
+    "Optional label turns it into a named region",
+    "Native scrolling is untouched: wheel, touch, keyboard and find-in-page all work",
+    "Fade is progressive enhancement; it is a static hint tied to the scroll position, so it stays with reduced motion"
+  ],
+  "hash": "408b618ac1762f0f43b9b4b1b68d36f52501a3128de68d290c7ff78db2726343"
+}

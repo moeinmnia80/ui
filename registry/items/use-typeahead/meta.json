@@ -1,0 +1,1 @@
+{ "name": "use-typeahead", "type": "primitive", "description": "Type-to-find for listboxes and menus (prefix search, repeated-key cycling).", "dependencies": [], "files": ["use-typeahead.ts"], "budget": { "gzipJs": 550 } }

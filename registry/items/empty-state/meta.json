@@ -1,0 +1,1 @@
+{ "name": "empty-state", "type": "component", "description": "Placeholder for empty lists/results: icon, title (choose heading level), description, actions.", "dependencies": [], "files": ["empty-state.tsx", "empty-state.css"], "budget": { "gzipJs": 650, "gzipCss": 550 }, "a11y": ["Title heading level is a prop (as) so the page outline stays correct", "Icon is aria-hidden"] }

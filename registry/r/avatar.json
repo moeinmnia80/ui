@@ -1,0 +1,29 @@
+{
+  "name": "avatar",
+  "type": "component",
+  "description": "Avatar with preloaded image, delayed fallback and an overlapping group.",
+  "dependencies": [
+    "create-context"
+  ],
+  "files": [
+    {
+      "name": "avatar.tsx",
+      "hash": "b397300c7c522ff92fb155423ae05f26f11f21495f0ff879f9bcc45229e7d5ae",
+      "content": "import * as React from \"react\";\nimport { createContext } from \"./primitives/create-context\";\n\ntype Status = \"idle\" | \"loading\" | \"loaded\" | \"error\";\ninterface AvatarContextValue {\n  status: Status;\n  setStatus: (status: Status) => void;\n}\nconst [AvatarProvider, useAvatar] = createContext<AvatarContextValue>(\"Avatar\");\n\nexport interface AvatarProps extends React.HTMLAttributes<HTMLSpanElement> {\n  size?: \"sm\" | \"md\" | \"lg\" | \"xl\";\n}\n\nexport const Avatar = React.forwardRef<HTMLSpanElement, AvatarProps>(function Avatar({ size = \"md\", ...props }, ref) {\n  const [status, setStatus] = React.useState<Status>(\"idle\");\n  const value = React.useMemo(() => ({ status, setStatus }), [status]);\n  return (\n    <AvatarProvider value={value}>\n      <span ref={ref} data-ui=\"avatar\" data-size={size} {...props} />\n    </AvatarProvider>\n  );\n});\n\nexport interface AvatarImageProps extends Omit<React.ImgHTMLAttributes<HTMLImageElement>, \"alt\"> {\n  /** Required. Use \"\" only if the name is shown next to the avatar. */\n  alt: string;\n}\n\n/** Preloads the image and renders it only once loaded, so the fallback never flashes a broken image. */\nexport const AvatarImage = React.forwardRef<HTMLImageElement, AvatarImageProps>(function AvatarImage(\n  { src, referrerPolicy, crossOrigin, ...props },\n  ref\n) {\n  const { status, setStatus } = useAvatar(\"AvatarImage\");\n\n  React.useEffect(() => {\n    if (!src) return setStatus(\"error\");\n    let cancelled = false;\n    setStatus(\"loading\");\n    const img = new window.Image();\n    img.onload = () => !cancelled && setStatus(\"loaded\");\n    img.onerror = () => !cancelled && setStatus(\"error\");\n    if (referrerPolicy) img.referrerPolicy = referrerPolicy;\n    if (crossOrigin) img.crossOrigin = crossOrigin;\n    img.src = src;\n    return () => {\n      cancelled = true;\n      img.onload = img.onerror = null;\n    };\n  }, [src, referrerPolicy, crossOrigin, setStatus]);\n\n  if (status !== \"loaded\") return null;\n  return <img ref={ref} data-ui=\"avatar-image\" src={src} referrerPolicy={referrerPolicy} crossOrigin={crossOrigin} {...props} />;\n});\n\nexport interface AvatarFallbackProps extends React.HTMLAttributes<HTMLSpanElement> {\n  /** Wait before showing the fallback, to avoid a flash while a fast image loads. */\n  delayMs?: number;\n}\n\nexport const AvatarFallback = React.forwardRef<HTMLSpanElement, AvatarFallbackProps>(function AvatarFallback(\n  { delayMs, ...props },\n  ref\n) {\n  const { status } = useAvatar(\"AvatarFallback\");\n  const [ready, setReady] = React.useState(delayMs === undefined);\n\n  React.useEffect(() => {\n    if (delayMs === undefined) return;\n    const id = setTimeout(() => setReady(true), delayMs);\n    return () => clearTimeout(id);\n  }, [delayMs]);\n\n  if (!ready || status === \"loaded\") return null;\n  return <span ref={ref} data-ui=\"avatar-fallback\" {...props} />;\n});\n\nexport const AvatarGroup = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(\n  function AvatarGroup(props, ref) {\n    return <div ref={ref} role=\"group\" data-ui=\"avatar-group\" {...props} />;\n  }\n);\n"
+    },
+    {
+      "name": "avatar.css",
+      "hash": "5020be41237d079ff3f95a11e31369919d135b2a039fbafac47a34a10b53b4bb",
+      "content": "@layer ui.components {\n  [data-ui=\"avatar\"] {\n    --_size: 2.5rem;\n    position: relative;\n    box-sizing: border-box;\n    display: inline-flex;\n    flex: none;\n    align-items: center;\n    justify-content: center;\n    inline-size: var(--_size);\n    block-size: var(--_size);\n    overflow: hidden;\n    border-radius: var(--ui-radius-pill);\n    background: var(--ui-muted);\n    color: var(--ui-muted-fg);\n    font-family: var(--ui-font);\n    font-size: calc(var(--_size) * 0.33);\n    font-weight: var(--ui-font-weight);\n    user-select: none;\n  }\n  [data-ui=\"avatar\"]::after { content: \"\"; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 var(--ui-border-w) var(--ui-border); pointer-events: none; }\n  [data-ui=\"avatar\"][data-size=\"sm\"] { --_size: 2rem; }\n  [data-ui=\"avatar\"][data-size=\"lg\"] { --_size: 3rem; }\n  [data-ui=\"avatar\"][data-size=\"xl\"] { --_size: 4rem; }\n\n  [data-ui=\"avatar-image\"] { inline-size: 100%; block-size: 100%; object-fit: cover; }\n  [data-ui=\"avatar-fallback\"] { display: grid; place-items: center; inline-size: 100%; block-size: 100%; }\n\n  [data-ui=\"avatar-group\"] { display: inline-flex; align-items: center; }\n  [data-ui=\"avatar-group\"] > [data-ui=\"avatar\"] { box-shadow: 0 0 0 2px var(--ui-raised); }\n  [data-ui=\"avatar-group\"] > [data-ui=\"avatar\"] + [data-ui=\"avatar\"] { margin-inline-start: -0.4375rem; }\n}\n"
+    }
+  ],
+  "budget": {
+    "gzipJs": 1100,
+    "gzipCss": 600
+  },
+  "a11y": [
+    "alt is a required prop on AvatarImage",
+    "Image only rendered after it loads: no broken-image icon or alt text flash"
+  ],
+  "hash": "37f3eec0cfa8cf928fbc1df5220abc297c0e7320afe6d586e361aeceeb517a99"
+}

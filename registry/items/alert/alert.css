@@ -1,0 +1,61 @@
+@layer ui.components {
+  [data-ui="alert"] {
+    --_c: var(--ui-fg);
+    box-sizing: border-box;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    border: var(--ui-border-w) solid color-mix(in oklab, var(--_c) var(--ui-tint-mix), var(--ui-border));
+    border-inline-start: var(--ui-bar-w) solid var(--_c);
+    border-radius: var(--ui-radius-lg);
+    background: color-mix(in oklab, var(--_c) 6%, var(--ui-raised));
+    color: var(--ui-fg);
+    box-shadow: var(--ui-edge), var(--ui-shadow-xs);
+    font-family: var(--ui-font);
+    font-size: 0.875rem;
+    line-height: 1.5;
+    -webkit-backdrop-filter: var(--ui-blur);
+    backdrop-filter: var(--ui-blur);
+  }
+  [data-ui="alert"][data-variant="default"] { --_c: var(--ui-muted-fg); }
+  [data-ui="alert"][data-variant="info"] { --_c: var(--ui-info); }
+  [data-ui="alert"][data-variant="success"] { --_c: var(--ui-success); }
+  [data-ui="alert"][data-variant="warning"] { --_c: var(--ui-warning); }
+  [data-ui="alert"][data-variant="destructive"] { --_c: var(--ui-danger); }
+
+  [data-ui="alert-icon"] {
+    display: grid;
+    flex: none;
+    place-items: center;
+    inline-size: 1.5rem;
+    block-size: 1.5rem;
+    margin: -0.125rem 0;
+    border-radius: var(--ui-radius-pill);
+    background: color-mix(in oklab, var(--_c) var(--ui-icon-mix), transparent);
+    color: var(--_c);
+  }
+  [data-ui="alert-icon"] > svg { inline-size: 1.0625rem; block-size: 1.0625rem; }
+  [data-ui="alert-body"] { display: grid; flex: 1; gap: 0.125rem; min-inline-size: 0; align-self: center; }
+  [data-ui="alert-title"] { font-weight: var(--ui-font-weight); }
+  [data-ui="alert-description"] { color: var(--ui-muted-fg); }
+
+  [data-ui="alert-dismiss"] {
+    display: grid;
+    flex: none;
+    place-items: center;
+    inline-size: 1.75rem;
+    block-size: 1.75rem;
+    margin: -0.25rem;
+    padding: 0;
+    border: 0;
+    border-radius: var(--ui-radius-sm);
+    background: transparent;
+    color: var(--ui-muted-fg);
+    cursor: pointer;
+    transition: background-color var(--ui-duration) var(--ui-ease);
+  }
+  [data-ui="alert-dismiss"] > svg { inline-size: 1rem; block-size: 1rem; }
+  [data-ui="alert-dismiss"]:hover { background: color-mix(in oklab, var(--_c) 14%, transparent); color: var(--ui-fg); }
+  [data-ui="alert-dismiss"]:focus-visible { outline: 2px solid transparent; box-shadow: var(--ui-focus-ring); }
+}

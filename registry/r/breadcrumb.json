@@ -1,0 +1,32 @@
+{
+  "name": "breadcrumb",
+  "type": "component",
+  "description": "Breadcrumb trail: nav landmark + ordered list, aria-current page, decorative separators, router links via asChild.",
+  "dependencies": [
+    "slot",
+    "visually-hidden"
+  ],
+  "files": [
+    {
+      "name": "breadcrumb.tsx",
+      "hash": "334b4e91b4d96cf0c276c074d16d16d5731a5ff86088e6f97c8b769eadaef45e",
+      "content": "import * as React from \"react\";\nimport { Slot } from \"./primitives/slot\";\nimport { VisuallyHidden } from \"./primitives/visually-hidden\";\n\nexport interface BreadcrumbProps extends React.HTMLAttributes<HTMLElement> {\n  /** Accessible name of the navigation landmark (translate it!). Default: \"Breadcrumb\". */\n  label?: string;\n}\n\n/** <nav aria-label> + <ol>: the semantic structure screen readers expect. */\nexport const Breadcrumb = React.forwardRef<HTMLElement, BreadcrumbProps>(function Breadcrumb({ label = \"Breadcrumb\", children, ...props }, ref) {\n  return (\n    <nav ref={ref} aria-label={label} data-ui=\"breadcrumb\" {...props}>\n      <ol data-ui=\"breadcrumb-list\">{children}</ol>\n    </nav>\n  );\n});\n\nexport const BreadcrumbItem = React.forwardRef<HTMLLIElement, React.LiHTMLAttributes<HTMLLIElement>>(function BreadcrumbItem(props, ref) {\n  return <li ref={ref} data-ui=\"breadcrumb-item\" {...props} />;\n});\n\nexport interface BreadcrumbLinkProps extends React.AnchorHTMLAttributes<HTMLAnchorElement> {\n  /** Use your router's link: <BreadcrumbLink asChild><NextLink href=\"/x\">X</NextLink></BreadcrumbLink> */\n  asChild?: boolean;\n}\n\nexport const BreadcrumbLink = React.forwardRef<HTMLAnchorElement, BreadcrumbLinkProps>(function BreadcrumbLink({ asChild, ...props }, ref) {\n  const Comp: React.ElementType = asChild ? Slot : \"a\";\n  return <Comp ref={ref} data-ui=\"breadcrumb-link\" {...props} />;\n});\n\n/** The current page: not a link, announced with aria-current=\"page\". */\nexport const BreadcrumbPage = React.forwardRef<HTMLSpanElement, React.HTMLAttributes<HTMLSpanElement>>(function BreadcrumbPage(props, ref) {\n  return <span ref={ref} aria-current=\"page\" data-ui=\"breadcrumb-page\" {...props} />;\n});\n\n/** Decorative: hidden from assistive tech (the list already conveys the order). The default chevron mirrors in RTL. */\nexport function BreadcrumbSeparator({ children, ...props }: React.LiHTMLAttributes<HTMLLIElement>) {\n  return (\n    <li role=\"presentation\" aria-hidden=\"true\" data-ui=\"breadcrumb-separator\" {...props}>\n      {children ?? (\n        <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"2\" strokeLinecap=\"round\" strokeLinejoin=\"round\">\n          <path d=\"M9 6l6 6-6 6\" />\n        </svg>\n      )}\n    </li>\n  );\n}\n\n/** Stands for collapsed items. Pass `label` (\"More\") for screen readers (translate it!). */\nexport function BreadcrumbEllipsis({ label = \"More\", ...props }: React.HTMLAttributes<HTMLSpanElement> & { label?: string }) {\n  return (\n    <span data-ui=\"breadcrumb-ellipsis\" {...props}>\n      <svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><circle cx=\"5\" cy=\"12\" r=\"1.6\" /><circle cx=\"12\" cy=\"12\" r=\"1.6\" /><circle cx=\"19\" cy=\"12\" r=\"1.6\" /></svg>\n      <VisuallyHidden>{label}</VisuallyHidden>\n    </span>\n  );\n}\n"
+    },
+    {
+      "name": "breadcrumb.css",
+      "hash": "b957ad52c622aaf6858593c77e1145a0645f2f1f7df8c81c93ecc2c2a5454b8d",
+      "content": "@layer ui.components {\n  [data-ui=\"breadcrumb\"] { font-family: var(--ui-font); font-size: 0.875rem; color: var(--ui-muted-fg); }\n  [data-ui=\"breadcrumb-list\"] { display: flex; flex-wrap: wrap; align-items: center; gap: 0.375rem; margin: 0; padding: 0; list-style: none; }\n  [data-ui=\"breadcrumb-item\"] { display: inline-flex; align-items: center; gap: 0.375rem; }\n\n  [data-ui=\"breadcrumb-link\"] {\n    color: inherit;\n    text-decoration: none;\n    border-radius: var(--ui-radius-sm);\n    transition: color var(--ui-duration) var(--ui-ease);\n  }\n  [data-ui=\"breadcrumb-link\"]:hover { color: var(--ui-fg); }\n  [data-ui=\"breadcrumb-link\"]:focus-visible { outline: 2px solid transparent; box-shadow: var(--ui-focus-ring); }\n  [data-ui=\"breadcrumb-page\"] { color: var(--ui-fg); font-weight: var(--ui-font-weight); }\n\n  [data-ui=\"breadcrumb-separator\"] { display: inline-flex; align-items: center; color: var(--ui-muted-fg); }\n  [data-ui=\"breadcrumb-separator\"] > svg { inline-size: 0.875rem; block-size: 0.875rem; }\n  [data-ui=\"breadcrumb-separator\"] > svg:dir(rtl) { transform: scaleX(-1); }\n\n  [data-ui=\"breadcrumb-ellipsis\"] { display: inline-grid; place-items: center; inline-size: 1.5rem; block-size: 1.5rem; }\n  [data-ui=\"breadcrumb-ellipsis\"] > svg { inline-size: 1rem; block-size: 1rem; }\n}\n"
+    }
+  ],
+  "budget": {
+    "gzipJs": 900,
+    "gzipCss": 600
+  },
+  "a11y": [
+    "<nav aria-label> (label is a prop) containing an <ol>",
+    "Current page is aria-current=page and not a link",
+    "Separators are aria-hidden presentational items; the chevron mirrors in RTL",
+    "Ellipsis has a translatable screen-reader label"
+  ],
+  "hash": "97ef0b188b2d5fcd2c010bd18e92531e62a16d9423425cdf699b1c681eb9b589"
+}

@@ -1,0 +1,19 @@
+{
+  "name": "use-floating-layer",
+  "type": "primitive",
+  "description": "Top-layer floating surface (native popover=manual) anchored with usePosition. Shared by popover, tooltip and menus.",
+  "dependencies": [
+    "use-position"
+  ],
+  "files": [
+    {
+      "name": "use-floating-layer.ts",
+      "hash": "7ad4a0a379db90040d0bb65596a86811b7cd2a6db637092e16c89cf00dc52c60",
+      "content": "import * as React from \"react\";\nimport { useIsomorphicLayoutEffect, usePosition, type PositionOptions } from \"./use-position\";\n\ninterface Args extends PositionOptions {\n  anchorRef: React.RefObject<HTMLElement | null>;\n  floatingRef: React.RefObject<HTMLElement | null>;\n  open: boolean;\n}\n\n/**\n * A floating surface in the browser's top layer (native `popover=\"manual\"`: no portal, no z-index wars)\n * placed next to its anchor. Without the Popover API it stays `position: fixed` (see the `@supports` rule in the CSS).\n * Order matters: the popover must be shown BEFORE it is measured.\n */\nexport function useFloatingLayer({ anchorRef, floatingRef, open, ...position }: Args) {\n  useIsomorphicLayoutEffect(() => {\n    const el = floatingRef.current;\n    if (!el || typeof el.showPopover !== \"function\") return;\n    try {\n      if (open) el.showPopover();\n      else el.hidePopover();\n    } catch {\n      /* already in the requested state */\n    }\n  }, [open, floatingRef]);\n\n  usePosition({ anchorRef, floatingRef, open, ...position });\n}\n"
+    }
+  ],
+  "budget": {
+    "gzipJs": 350
+  },
+  "hash": "f73a035b8deff2e96ec5adbc273562827d7a8ceeb5a18ad04da11441f7a6429e"
+}

@@ -1,0 +1,5 @@
+/* Shares the control styles in input.css (selectors are shared), so `input` is a dependency. */
+@layer ui.components {
+  [data-ui="textarea"] { min-block-size: 5rem; padding: 0.5rem 0.75rem; line-height: 1.5; resize: vertical; }
+  [data-ui="textarea"][data-auto-resize] { field-sizing: content; resize: none; }
+}

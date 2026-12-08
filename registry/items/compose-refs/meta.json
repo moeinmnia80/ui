@@ -1,0 +1,1 @@
+{ "name": "compose-refs", "type": "primitive", "description": "Merge multiple refs into one stable callback ref.", "dependencies": [], "files": ["compose-refs.ts"], "budget": { "gzipJs": 250 } }

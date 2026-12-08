@@ -1,0 +1,30 @@
+{
+  "name": "toggle",
+  "type": "component",
+  "description": "Two-state toggle button (aria-pressed), controlled or uncontrolled.",
+  "dependencies": [
+    "use-controllable-state"
+  ],
+  "files": [
+    {
+      "name": "toggle.tsx",
+      "hash": "33dd2c2d054182da53fe667ffbaf2ffc481dc3963fbab516422e3868430d9603",
+      "content": "import * as React from \"react\";\nimport { useControllableState } from \"./primitives/use-controllable-state\";\n\nexport interface ToggleProps extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, \"defaultValue\"> {\n  pressed?: boolean;\n  defaultPressed?: boolean;\n  onPressedChange?: (pressed: boolean) => void;\n  variant?: \"default\" | \"outline\";\n  size?: \"sm\" | \"md\" | \"lg\";\n}\n\n/** A two-state button (aria-pressed). Its accessible name must not change with the state. */\nexport const Toggle = React.forwardRef<HTMLButtonElement, ToggleProps>(function Toggle(\n  { pressed, defaultPressed = false, onPressedChange, variant = \"default\", size = \"md\", onClick, type, ...props },\n  ref\n) {\n  const [isPressed, setPressed] = useControllableState({ value: pressed, defaultValue: defaultPressed, onChange: onPressedChange });\n  return (\n    <button\n      ref={ref}\n      type={type ?? \"button\"}\n      data-ui=\"toggle\"\n      data-variant={variant}\n      data-size={size}\n      data-state={isPressed ? \"on\" : \"off\"}\n      aria-pressed={isPressed}\n      onClick={(event) => {\n        onClick?.(event);\n        if (!event.defaultPrevented) setPressed(!isPressed);\n      }}\n      {...props}\n    />\n  );\n});\n"
+    },
+    {
+      "name": "toggle.css",
+      "hash": "5ac7aad4266401923b703f5e45e4958f8c1af5ce717bf710b880399b7da292c2",
+      "content": "@layer ui.components {\n  [data-ui=\"toggle\"] {\n    box-sizing: border-box;\n    display: inline-flex;\n    align-items: center;\n    justify-content: center;\n    gap: 0.5rem;\n    min-inline-size: var(--ui-h-md);\n    block-size: var(--ui-h-md);\n    padding-inline: 0.5rem;\n    border: var(--ui-border-w) solid transparent;\n    border-radius: var(--ui-radius-md);\n    background: transparent;\n    color: var(--ui-fg);\n    font-family: var(--ui-font);\n    font-size: 0.875rem;\n    font-weight: var(--ui-font-weight);\n    line-height: 1;\n    white-space: nowrap;\n    cursor: pointer;\n    user-select: none;\n    transition:\n      background-color var(--ui-duration) var(--ui-ease),\n      color var(--ui-duration) var(--ui-ease),\n      border-color var(--ui-duration) var(--ui-ease),\n      transform var(--ui-duration) var(--ui-spring);\n  }\n  [data-ui=\"toggle\"][data-variant=\"outline\"] { border-color: var(--ui-line); background: transparent; box-shadow: var(--ui-shadow-xs); }\n  [data-ui=\"toggle\"][data-size=\"sm\"] { min-inline-size: var(--ui-h-sm); block-size: var(--ui-h-sm); padding-inline: 0.375rem; }\n  [data-ui=\"toggle\"][data-size=\"lg\"] { min-inline-size: var(--ui-h-lg); block-size: var(--ui-h-lg); padding-inline: 0.625rem; }\n\n  [data-ui=\"toggle\"]:hover:not(:disabled) { background: var(--ui-muted); color: var(--ui-muted-fg); }\n  [data-ui=\"toggle\"]:active:not(:disabled) { transform: translate(var(--ui-press-x), var(--ui-press-y)) scale(var(--ui-press-scale)); }\n  [data-ui=\"toggle\"][data-state=\"on\"] { background: var(--ui-accent-soft); color: var(--ui-accent-text); }\n  [data-ui=\"toggle\"][data-state=\"on\"][data-variant=\"outline\"] { border-color: color-mix(in oklab, var(--ui-accent) 38%, var(--ui-line)); }\n  [data-ui=\"toggle\"][data-state=\"on\"]:hover:not(:disabled) { background: color-mix(in oklab, var(--ui-accent-soft), var(--ui-fg) 6%); color: var(--ui-accent-text); }\n\n  [data-ui=\"toggle\"]:focus-visible { outline: 2px solid transparent; box-shadow: var(--ui-focus-ring); }\n  [data-ui=\"toggle\"]:disabled { cursor: not-allowed; opacity: 0.5; }\n  [data-ui=\"toggle\"] > svg { flex: none; inline-size: 1rem; block-size: 1rem; }\n  @media (prefers-reduced-motion: reduce) { [data-ui=\"toggle\"] { transition-duration: 0.01ms; } }\n}\n"
+    }
+  ],
+  "budget": {
+    "gzipJs": 650,
+    "gzipCss": 800
+  },
+  "a11y": [
+    "aria-pressed reflects state",
+    "Pressed state is shown by fill, not color alone... plus aria-pressed for AT",
+    "Visible focus ring"
+  ],
+  "hash": "c25ff9ed9b15d6c1c300d074f1b674d67818302f0bc9a1fd8107f8314f74ac7f"
+}

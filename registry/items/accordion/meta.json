@@ -1,0 +1,6 @@
+{
+  "name": "accordion", "type": "component", "description": "Single or multiple expandable sections (WAI-ARIA accordion): headings, aria-expanded, arrow/Home/End between headers.",
+  "dependencies": ["collapsible", "create-context", "use-controllable-state"], "files": ["accordion.tsx", "accordion.css"],
+  "budget": { "gzipJs": 1700, "gzipCss": 700 },
+  "a11y": ["Each trigger is a button inside a heading (level is a prop)", "aria-expanded + aria-controls on every trigger", "Up/Down/Home/End move between headers (wrapping, disabled skipped); Tab still visits each header", "single (optionally collapsible) or multiple", "Disabled items are skipped by keyboard navigation"]
+}

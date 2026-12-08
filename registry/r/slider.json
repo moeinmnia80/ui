@@ -1,0 +1,30 @@
+{
+  "name": "slider",
+  "type": "component",
+  "description": "Single-thumb slider on native <input type=range> with a themed filled track; RTL aware.",
+  "dependencies": [
+    "field-context"
+  ],
+  "files": [
+    {
+      "name": "slider.tsx",
+      "hash": "a969dbd027f6a05c270755402d4a648be66126d7c187fe53b8b557cd1ca16559",
+      "content": "import * as React from \"react\";\nimport { useFieldControl } from \"./primitives/field-context\";\n\nexport interface SliderProps\n  extends Omit<React.InputHTMLAttributes<HTMLInputElement>, \"type\" | \"size\" | \"value\" | \"defaultValue\"> {\n  value?: number;\n  defaultValue?: number;\n  onValueChange?: (value: number) => void;\n}\n\n/** Native <input type=\"range\"> (keyboard, touch, RTL, forms for free) with a filled track driven by one CSS variable. */\nexport const Slider = React.forwardRef<HTMLInputElement, SliderProps>(function Slider(\n  { value, defaultValue, onValueChange, onChange, min = 0, max = 100, step = 1, ...props },\n  ref\n) {\n  const control = useFieldControl(props);\n  const lo = Number(min);\n  const hi = Number(max);\n  const [inner, setInner] = React.useState(defaultValue ?? lo + (hi - lo) / 2);\n  const current = value ?? inner;\n  const pct = hi === lo ? 0 : Math.min(100, Math.max(0, ((current - lo) / (hi - lo)) * 100));\n\n  return (\n    <input\n      ref={ref}\n      type=\"range\"\n      data-ui=\"slider\"\n      min={min}\n      max={max}\n      step={step}\n      {...props}\n      {...control}\n      {...(value !== undefined ? { value } : { defaultValue })}\n      style={{ [\"--_pct\" as string]: `${pct}%`, ...props.style }}\n      onChange={(event) => {\n        onChange?.(event);\n        const next = Number(event.currentTarget.value);\n        setInner(next);\n        onValueChange?.(next);\n      }}\n    />\n  );\n});\n"
+    },
+    {
+      "name": "slider.css",
+      "hash": "262da66ced44a100533d385df3c866b860dada20019baf2cee5c8efeee0834d4",
+      "content": "@layer ui.components {\n  [data-ui=\"slider\"] {\n    --_track: 0.375rem;\n    --_thumb: 1rem;\n    --_to: right; /* gradient direction; flipped for RTL below */\n\n    appearance: none;\n    box-sizing: border-box;\n    inline-size: 100%;\n    block-size: var(--_thumb);\n    margin: 0;\n    background: transparent;\n    cursor: pointer;\n  }\n  [data-ui=\"slider\"]:dir(rtl) { --_to: left; }\n\n  [data-ui=\"slider\"]::-webkit-slider-runnable-track {\n    block-size: var(--_track);\n    border-radius: var(--ui-radius-pill);\n    background:\n      linear-gradient(to var(--_to), var(--ui-accent), var(--ui-accent-2)) 0 0 / var(--_pct) 100% no-repeat,\n      var(--ui-muted);\n  }\n  [data-ui=\"slider\"]:dir(rtl)::-webkit-slider-runnable-track { background-position: 100% 0, 0 0; }\n  [data-ui=\"slider\"]::-webkit-slider-thumb {\n    appearance: none;\n    box-sizing: border-box;\n    inline-size: var(--_thumb);\n    block-size: var(--_thumb);\n    margin-block-start: calc((var(--_track) - var(--_thumb)) / 2);\n    border: var(--ui-border-w) solid var(--ui-accent);\n    border-radius: var(--ui-radius-pill);\n    background: #fff;\n    box-shadow: var(--ui-shadow-sm);\n    transition: transform var(--ui-duration) var(--ui-spring), box-shadow var(--ui-duration) var(--ui-ease);\n  }\n  [data-ui=\"slider\"]:hover::-webkit-slider-thumb { box-shadow: 0 0 0 4px color-mix(in srgb, var(--ui-ring) var(--ui-ring-alpha), transparent), var(--ui-shadow-sm); }\n  [data-ui=\"slider\"]:active::-webkit-slider-thumb { transform: scale(1.1); }\n\n  [data-ui=\"slider\"]::-moz-range-track { block-size: var(--_track); border-radius: var(--ui-radius-pill); background: var(--ui-muted); }\n  [data-ui=\"slider\"]::-moz-range-progress { block-size: var(--_track); border-radius: var(--ui-radius-pill); background: linear-gradient(to right, var(--ui-accent), var(--ui-accent-2)); }\n  [data-ui=\"slider\"]::-moz-range-thumb {\n    box-sizing: border-box;\n    inline-size: var(--_thumb);\n    block-size: var(--_thumb);\n    border: var(--ui-border-w) solid var(--ui-accent);\n    border-radius: var(--ui-radius-pill);\n    background: #fff;\n    box-shadow: var(--ui-shadow-sm);\n  }\n\n  [data-ui=\"slider\"]:focus-visible { outline: 2px solid transparent; }\n  [data-ui=\"slider\"]:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 4px color-mix(in srgb, var(--ui-ring) var(--ui-ring-alpha), transparent), var(--ui-shadow-sm); }\n  [data-ui=\"slider\"]:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 4px color-mix(in srgb, var(--ui-ring) var(--ui-ring-alpha), transparent); }\n  [data-ui=\"slider\"]:disabled { cursor: not-allowed; opacity: 0.5; }\n  [data-ui=\"slider\"][aria-invalid=\"true\"]::-webkit-slider-thumb { border-color: var(--ui-danger); }\n  [data-ui=\"slider\"][aria-invalid=\"true\"]::-moz-range-thumb { border-color: var(--ui-danger); }\n\n  @media (prefers-reduced-motion: reduce) { [data-ui=\"slider\"]::-webkit-slider-thumb { transition: none; } }\n}\n"
+    }
+  ],
+  "budget": {
+    "gzipJs": 650,
+    "gzipCss": 900
+  },
+  "a11y": [
+    "Native range: arrows, Home/End, PageUp/PageDown, touch, screen readers built in",
+    "Fill direction flips in RTL (:dir(rtl))",
+    "Wired to Field (label, description, invalid)"
+  ],
+  "hash": "63a2edf7300e41b0a08335b0a83932417a170c03142e7a509340f2409cfb2016"
+}

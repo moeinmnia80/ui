@@ -1,0 +1,1 @@
+{ "name": "create-context", "type": "primitive", "description": "Typed context factory with a helpful error outside the root.", "dependencies": [], "files": ["create-context.ts"], "budget": { "gzipJs": 250 } }

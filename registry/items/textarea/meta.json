@@ -1,0 +1,1 @@
+{ "name": "textarea", "type": "component", "description": "Multiline input; optional CSS-only auto-resize.", "dependencies": ["input", "field-context"], "files": ["textarea.tsx", "textarea.css"], "budget": { "gzipJs": 450, "gzipCss": 250 } }

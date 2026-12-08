@@ -1,0 +1,79 @@
+@layer ui.components {
+  [data-ui="stepper"] { display: flex; gap: 0; margin: 0; padding: 0; list-style: none; font-family: var(--ui-font); }
+  [data-ui="stepper"][data-orientation="vertical"] { flex-direction: column; }
+
+  [data-ui="stepper-item"] { position: relative; flex: 1; min-inline-size: 0; }
+  [data-ui="stepper"][data-orientation="vertical"] > [data-ui="stepper-item"] { flex: none; }
+
+  [data-ui="stepper-trigger"] {
+    box-sizing: border-box;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    inline-size: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: var(--ui-radius-md);
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+  }
+  button[data-ui="stepper-trigger"] { cursor: pointer; }
+  button[data-ui="stepper-trigger"]:focus-visible { outline: 2px solid transparent; box-shadow: var(--ui-focus-ring); }
+
+  [data-ui="stepper-marker"] {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    flex: none;
+    place-items: center;
+    inline-size: 1.75rem;
+    block-size: 1.75rem;
+    border: var(--ui-border-w) solid var(--ui-line);
+    border-radius: var(--ui-radius-pill);
+    background: var(--ui-bg);
+    color: var(--ui-muted-fg);
+    font-size: 0.8125rem;
+    font-weight: var(--ui-font-weight);
+    font-variant-numeric: tabular-nums;
+    transition: background-color var(--ui-duration) var(--ui-ease), border-color var(--ui-duration) var(--ui-ease), color var(--ui-duration) var(--ui-ease);
+  }
+  [data-ui="stepper-marker"] > svg { inline-size: 0.875rem; block-size: 0.875rem; }
+  [data-status="complete"] [data-ui="stepper-marker"] { background: var(--ui-accent-image); border-color: var(--ui-control-border, var(--ui-accent)); color: var(--ui-accent-fg); }
+  [data-status="current"] [data-ui="stepper-marker"] { border-color: var(--ui-accent); color: var(--ui-fg); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ui-accent) 18%, transparent); }
+
+  /* horizontal: the text sits UNDER its marker, so the connector (drawn in the marker row) never crosses it */
+  [data-ui="stepper"][data-orientation="horizontal"] [data-ui="stepper-trigger"] { flex-direction: column; gap: 0.5rem; }
+  [data-ui="stepper-text"] { display: grid; gap: 0.125rem; padding-block-start: 0.125rem; min-inline-size: 0; }
+  [data-ui="stepper"][data-orientation="horizontal"] [data-ui="stepper-text"] { padding-block-start: 0; padding-inline-end: 0.75rem; }
+  [data-ui="stepper-title"] { font-size: 0.875rem; font-weight: var(--ui-font-weight); line-height: 1.25; color: var(--ui-muted-fg); }
+  [data-ui="stepper-description"] { font-size: 0.8125rem; line-height: 1.4; color: var(--ui-muted-fg); }
+  [data-status="current"] [data-ui="stepper-title"], [data-status="complete"] [data-ui="stepper-title"] { color: var(--ui-fg); }
+
+  /* connectors: a line from this marker to the next one (logical, so it mirrors in RTL) */
+  [data-ui="stepper"][data-orientation="horizontal"] > [data-ui="stepper-item"]:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    inset-block-start: 0.875rem;
+    inset-inline: 2.5rem 0.5rem;
+    block-size: 2px;
+    border-radius: 2px;
+    background: var(--ui-border);
+  }
+  [data-ui="stepper"][data-orientation="vertical"] > [data-ui="stepper-item"] { padding-block-end: 1.5rem; }
+  [data-ui="stepper"][data-orientation="vertical"] > [data-ui="stepper-item"]:last-child { padding-block-end: 0; }
+  [data-ui="stepper"][data-orientation="vertical"] > [data-ui="stepper-item"]:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    inset-inline-start: calc(0.875rem - 1px);
+    inset-block: 2.25rem 0.375rem;
+    inline-size: 2px;
+    border-radius: 2px;
+    background: var(--ui-border);
+  }
+  /* the orientation attribute is repeated on purpose: it must out-rank the connector rules above */
+  [data-ui="stepper"][data-orientation] > [data-ui="stepper-item"][data-status="complete"]:not(:last-child)::after { background: var(--ui-accent); }
+
+  @media (prefers-reduced-motion: reduce) { [data-ui="stepper-marker"] { transition: none; } }
+}

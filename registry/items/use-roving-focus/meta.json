@@ -1,0 +1,1 @@
+{ "name": "use-roving-focus", "type": "primitive", "description": "Roving tabindex + arrow/Home/End navigation, RTL-aware, DOM-order based.", "dependencies": [], "files": ["use-roving-focus.ts"], "budget": { "gzipJs": 900 } }

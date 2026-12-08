@@ -1,0 +1,17 @@
+{
+  "name": "use-typeahead",
+  "type": "primitive",
+  "description": "Type-to-find for listboxes and menus (prefix search, repeated-key cycling).",
+  "dependencies": [],
+  "files": [
+    {
+      "name": "use-typeahead.ts",
+      "hash": "f16338929e94f3e0ff41b46b7c87b984c0a5a772e46e550d35bb0451b4654628",
+      "content": "import * as React from \"react\";\n\n/**\n * Index of the label matching what was typed, or -1.\n * - Repeating one character (\"aaa\") cycles through items starting with it.\n * - Otherwise the whole buffer is a prefix, searched from the current item.\n */\nexport function findTypeaheadMatch(labels: string[], current: number, search: string): number {\n  if (!labels.length || !search) return -1;\n  const s = search.toLowerCase();\n  const repeated = [...s].every((c) => c === s[0]);\n  const query = repeated ? s.slice(0, 1) : s;\n  const start = repeated ? current + 1 : Math.max(current, 0);\n  for (let n = 0; n < labels.length; n++) {\n    const i = (start + n) % labels.length;\n    if ((labels[i] ?? \"\").toLowerCase().startsWith(query)) return i;\n  }\n  return -1;\n}\n\n/** Accumulates typed characters; the buffer clears itself after `timeout` ms of silence. */\nexport function useTypeahead(timeout = 500) {\n  const buffer = React.useRef(\"\");\n  const timer = React.useRef<ReturnType<typeof setTimeout> | undefined>(undefined);\n  React.useEffect(() => () => clearTimeout(timer.current), []);\n\n  return React.useMemo(\n    () => ({\n      push(key: string) {\n        buffer.current += key;\n        clearTimeout(timer.current);\n        timer.current = setTimeout(() => (buffer.current = \"\"), timeout);\n        return buffer.current;\n      },\n      /** True while a search is in progress (so Space is part of the search, not \"select\"). */\n      isTyping: () => buffer.current !== \"\",\n    }),\n    [timeout]\n  );\n}\n"
+    }
+  ],
+  "budget": {
+    "gzipJs": 550
+  },
+  "hash": "fd51da4081bfe1901b02a7b25ff663b355b7506d8dfd86da056bbadc78e0a4d3"
+}

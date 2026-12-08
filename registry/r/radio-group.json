@@ -1,0 +1,33 @@
+{
+  "name": "radio-group",
+  "type": "component",
+  "description": "Radio group on native radios: native arrow keys, roving tab stop, RTL and form posting.",
+  "dependencies": [
+    "checkbox",
+    "create-context",
+    "field-context"
+  ],
+  "files": [
+    {
+      "name": "radio-group.tsx",
+      "hash": "11d8ca09702e0a0c02ac9dfab01ca0f32c965924dafcd3e525e9a1cf16edecfb",
+      "content": "import * as React from \"react\";\nimport { createContext } from \"./primitives/create-context\";\nimport { useFieldContext, useFieldControl } from \"./primitives/field-context\";\n\n/**\n * Built on native radios sharing one `name`: the browser provides the arrow-key navigation,\n * roving tab stop, selection-follows-focus and RTL direction, and the value posts with the form.\n */\n\ninterface RadioGroupContextValue {\n  name: string;\n  value: string | undefined;\n  defaultValue: string | undefined;\n  disabled: boolean;\n  required: boolean;\n  onValueChange?: (value: string) => void;\n}\nconst [RadioGroupProvider, useRadioGroup] = createContext<RadioGroupContextValue>(\"RadioGroup\");\n\nexport interface RadioGroupProps extends Omit<React.HTMLAttributes<HTMLDivElement>, \"defaultValue\" | \"onChange\" | \"dir\"> {\n  /** Shared by every radio; generated if omitted. Needed for native form posting. */\n  name?: string;\n  value?: string;\n  defaultValue?: string;\n  onValueChange?: (value: string) => void;\n  disabled?: boolean;\n  required?: boolean;\n  /** Layout only. Arrow keys work in every direction natively. */\n  orientation?: \"vertical\" | \"horizontal\";\n  id?: string;\n}\n\nexport const RadioGroup = React.forwardRef<HTMLDivElement, RadioGroupProps>(function RadioGroup(\n  { name, value, defaultValue, onValueChange, disabled, required, orientation = \"vertical\", ...props },\n  ref\n) {\n  const generatedName = React.useId();\n  const field = useFieldContext();\n  const control = useFieldControl({ ...props, disabled, required });\n\n  // Tell the surrounding Field that its label names a group (aria-labelledby), not an input (for=).\n  const setIsGroup = field?.setIsGroup;\n  React.useEffect(() => {\n    setIsGroup?.(true);\n    return () => setIsGroup?.(false);\n  }, [setIsGroup]);\n\n  const ctx = React.useMemo<RadioGroupContextValue>(\n    () => ({ name: name ?? generatedName, value, defaultValue, disabled: !!control.disabled, required: !!control.required, onValueChange }),\n    [name, generatedName, value, defaultValue, control.disabled, control.required, onValueChange]\n  );\n\n  return (\n    <RadioGroupProvider value={ctx}>\n      <div\n        ref={ref}\n        role=\"radiogroup\"\n        data-ui=\"radio-group\"\n        data-orientation={orientation}\n        aria-labelledby={field?.hasLabel ? field.labelId : undefined}\n        aria-required={control.required || undefined}\n        {...props}\n        id={control.id}\n        aria-invalid={control[\"aria-invalid\"]}\n        aria-describedby={control[\"aria-describedby\"]}\n      />\n    </RadioGroupProvider>\n  );\n});\n\nexport interface RadioGroupItemProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, \"type\" | \"value\" | \"checked\" | \"defaultChecked\" | \"name\" | \"size\"> {\n  value: string;\n}\n\nexport const RadioGroupItem = React.forwardRef<HTMLInputElement, RadioGroupItemProps>(function RadioGroupItem(\n  { value, disabled, onChange, ...props },\n  ref\n) {\n  const group = useRadioGroup(\"RadioGroupItem\");\n  return (\n    <input\n      ref={ref}\n      type=\"radio\"\n      data-ui=\"radio\"\n      name={group.name}\n      value={value}\n      disabled={disabled ?? (group.disabled || undefined)}\n      required={group.required || undefined}\n      {...(group.value !== undefined ? { checked: group.value === value } : { defaultChecked: group.defaultValue === value })}\n      onChange={(event) => {\n        onChange?.(event);\n        if (event.currentTarget.checked) group.onValueChange?.(value);\n      }}\n      {...props}\n    />\n  );\n});\n"
+    },
+    {
+      "name": "radio-group.css",
+      "hash": "48813541c2b9359ce7966e3a37a5a8098c237d29af1af03187a9ff70c41f82f8",
+      "content": "@layer ui.components {\n  [data-ui=\"radio-group\"] { display: grid; gap: 0.5rem; }\n  [data-ui=\"radio-group\"][data-orientation=\"horizontal\"] { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; }\n}\n"
+    }
+  ],
+  "budget": {
+    "gzipJs": 1100,
+    "gzipCss": 200
+  },
+  "a11y": [
+    "role=radiogroup, named by Field label via aria-labelledby",
+    "Native radios: arrow keys, Tab stop and selection handled by the browser",
+    "aria-invalid / aria-describedby / aria-required on the group",
+    "Visuals shared with checkbox.css (checkbox is a dependency for that)"
+  ],
+  "hash": "83a77d6e94fe909919d1b762f1f2a46a1262f5833e56b2428f1b14a14b407160"
+}

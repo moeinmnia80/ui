@@ -1,0 +1,9 @@
+{
+  "name": "dialog", "type": "component",
+  "description": "Modal dialog on native <dialog>: focus trap, inert background, Escape, top layer and focus restore come from the browser.",
+  "dependencies": ["slot", "compose-refs", "create-context", "use-controllable-state", "use-presence"],
+  "files": ["dialog.tsx", "dialog.css"],
+  "budget": { "gzipJs": 1900, "gzipCss": 1000 },
+  "a11y": ["showModal(): focus trapped, background inert, focus restored on close", "aria-labelledby / aria-describedby wired only when Title / Description exist", "Escape goes through state so controlled dialogs can refuse", "Backdrop dismiss requires press start AND end on the backdrop", "closeLabel is a prop (no hard-coded language)", "Reduced motion respected"],
+  "usage": "import { Dialog, DialogTrigger, DialogContent, DialogTitle } from \"@/components/ui/dialog\";\n<Dialog><DialogTrigger>Open</DialogTrigger>\n  <DialogContent><DialogTitle>Hello</DialogTitle></DialogContent>\n</Dialog>"
+}

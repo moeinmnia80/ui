@@ -1,0 +1,23 @@
+{
+  "name": "label",
+  "type": "component",
+  "description": "Styled <label>.",
+  "dependencies": [],
+  "files": [
+    {
+      "name": "label.tsx",
+      "hash": "1f63448bc1807ecaaafc1c42bdbb65f895566d728de4a3b5d2ffc2330e30ba88",
+      "content": "import * as React from \"react\";\n\nexport const Label = React.forwardRef<HTMLLabelElement, React.LabelHTMLAttributes<HTMLLabelElement>>(function Label(\n  props,\n  ref\n) {\n  return <label ref={ref} data-ui=\"label\" {...props} />;\n});\n"
+    },
+    {
+      "name": "label.css",
+      "hash": "0a1f480e7ffc0761cf48a2bb0bb59d32bdbca76ec9276313e20492d78ebc1d10",
+      "content": "@layer ui.components {\n  [data-ui=\"label\"] { font-size: 0.875rem; font-weight: var(--ui-font-weight); line-height: 1; color: var(--ui-fg); }\n  [data-ui=\"label\"][data-required]::after { content: \" *\"; color: var(--ui-danger); }\n  [data-ui=\"label\"][data-disabled] { opacity: 0.5; }\n}\n"
+    }
+  ],
+  "budget": {
+    "gzipJs": 200,
+    "gzipCss": 250
+  },
+  "hash": "487b012129404d050d9263809c3febd88270e501900e1e3bc5c34a45c11bbb4c"
+}

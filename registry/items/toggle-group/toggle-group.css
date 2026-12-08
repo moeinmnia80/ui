@@ -1,0 +1,4 @@
+@layer ui.components {
+  [data-ui="toggle-group"] { display: inline-flex; gap: 0.25rem; }
+  [data-ui="toggle-group"][data-orientation="vertical"] { flex-direction: column; }
+}

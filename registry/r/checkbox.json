@@ -1,0 +1,33 @@
+{
+  "name": "checkbox",
+  "type": "component",
+  "description": "Native checkbox drawn with CSS: indeterminate, controlled or native-uncontrolled (react-hook-form friendly).",
+  "dependencies": [
+    "compose-refs",
+    "field-context"
+  ],
+  "files": [
+    {
+      "name": "checkbox.tsx",
+      "hash": "78dd5d55233785ad88daa1abcd18138ad3674f9406b7f4aad3f95bb5fd9c5d03",
+      "content": "import * as React from \"react\";\nimport { useComposedRefs } from \"./primitives/compose-refs\";\nimport { useFieldControl } from \"./primitives/field-context\";\n\nexport interface CheckboxProps\n  extends Omit<React.InputHTMLAttributes<HTMLInputElement>, \"type\" | \"checked\" | \"defaultChecked\" | \"size\"> {\n  /** Controlled value. Omit it for a native uncontrolled checkbox (works with react-hook-form `register`). */\n  checked?: boolean | \"indeterminate\";\n  defaultChecked?: boolean | \"indeterminate\";\n  onCheckedChange?: (checked: boolean) => void;\n}\n\n/** A real <input type=\"checkbox\"> (forms, autofill, a11y for free), drawn with CSS. */\nexport const Checkbox = React.forwardRef<HTMLInputElement, CheckboxProps>(function Checkbox(\n  { checked, defaultChecked, onCheckedChange, onChange, ...props },\n  forwardedRef\n) {\n  const control = useFieldControl(props);\n  const innerRef = React.useRef<HTMLInputElement>(null);\n  const ref = useComposedRefs(forwardedRef, innerRef);\n\n  // `indeterminate` is a DOM property, not an attribute. Re-sync after every render because a click clears it natively.\n  React.useEffect(() => {\n    const el = innerRef.current;\n    if (el && checked !== undefined) el.indeterminate = checked === \"indeterminate\";\n  });\n  React.useEffect(() => {\n    const el = innerRef.current;\n    if (el && checked === undefined && defaultChecked === \"indeterminate\") el.indeterminate = true;\n    // initial value only\n    // eslint-disable-next-line react-hooks/exhaustive-deps\n  }, []);\n\n  return (\n    <input\n      ref={ref}\n      type=\"checkbox\"\n      data-ui=\"checkbox\"\n      {...props}\n      {...control}\n      {...(checked !== undefined ? { checked: checked === true } : { defaultChecked: defaultChecked === true })}\n      onChange={(event) => {\n        onChange?.(event);\n        onCheckedChange?.(event.currentTarget.checked);\n      }}\n    />\n  );\n});\n"
+    },
+    {
+      "name": "checkbox.css",
+      "hash": "8ca3806f69ad4bb00ec7e389ab0d549f947c82ee06840b33df3de8e8b16032fa",
+      "content": "@layer ui.components {\n  [data-ui=\"checkbox\"],\n  [data-ui=\"radio\"] {\n    appearance: none;\n    flex: none;\n    box-sizing: border-box;\n    display: inline-grid;\n    place-content: center;\n    inline-size: 1rem;\n    block-size: 1rem;\n    margin: 0;\n    border: var(--ui-border-w) solid var(--ui-input-border);\n    background: var(--ui-bg);\n    box-shadow: var(--ui-edge), var(--ui-shadow-xs);\n    cursor: pointer;\n    transition:\n      background-color var(--ui-duration) var(--ui-ease),\n      border-color var(--ui-duration) var(--ui-ease),\n      box-shadow var(--ui-duration) var(--ui-ease);\n  }\n  [data-ui=\"checkbox\"] { border-radius: calc(var(--ui-radius-sm) * 0.7); }\n  [data-ui=\"radio\"] { border-radius: 50%; }\n\n  :is([data-ui=\"checkbox\"], [data-ui=\"radio\"]):hover:not(:disabled) { border-color: color-mix(in srgb, var(--ui-input-border), var(--ui-fg) calc(var(--ui-hover-border-mix) + 20%)); }\n  :is([data-ui=\"checkbox\"], [data-ui=\"radio\"]):checked,\n  [data-ui=\"checkbox\"]:indeterminate {\n    background: var(--ui-accent-image);\n    border-color: var(--ui-accent);\n    box-shadow: var(--ui-highlight), var(--ui-shadow-xs);\n  }\n  :is([data-ui=\"checkbox\"], [data-ui=\"radio\"]):focus-visible { outline: 2px solid transparent; box-shadow: var(--ui-focus-ring); }\n  :is([data-ui=\"checkbox\"], [data-ui=\"radio\"])[aria-invalid=\"true\"] { border-color: var(--ui-danger); }\n  :is([data-ui=\"checkbox\"], [data-ui=\"radio\"]):disabled { cursor: not-allowed; opacity: 0.5; }\n\n  /* check mark: physical borders on purpose, a check never mirrors in RTL */\n  [data-ui=\"checkbox\"]::before {\n    content: \"\";\n    inline-size: 0.5625rem;\n    block-size: 0.28rem;\n    border-left: 2px solid var(--ui-accent-fg);\n    border-bottom: 2px solid var(--ui-accent-fg);\n    transform: translateY(-1px) rotate(-45deg) scale(0);\n    transition: transform var(--ui-duration) var(--ui-spring);\n  }\n  [data-ui=\"checkbox\"]:checked::before { transform: translateY(-1px) rotate(-45deg) scale(1); }\n  [data-ui=\"checkbox\"]:indeterminate::before { inline-size: 0.5rem; block-size: 0; border-left: 0; transform: scale(1); }\n\n  [data-ui=\"radio\"]::before {\n    content: \"\";\n    inline-size: 0.5rem;\n    block-size: 0.5rem;\n    border-radius: 50%;\n    background: var(--ui-accent-fg);\n    transform: scale(0);\n    transition: transform var(--ui-duration) var(--ui-spring);\n  }\n  [data-ui=\"radio\"]:checked::before { transform: scale(1); }\n\n  @media (forced-colors: active) {\n    :is([data-ui=\"checkbox\"], [data-ui=\"radio\"]) { border-color: ButtonText; }\n    :is([data-ui=\"checkbox\"], [data-ui=\"radio\"]):checked, [data-ui=\"checkbox\"]:indeterminate { background: Highlight; border-color: Highlight; }\n  }\n  @media (prefers-reduced-motion: reduce) {\n    :is([data-ui=\"checkbox\"], [data-ui=\"radio\"], [data-ui=\"checkbox\"]::before, [data-ui=\"radio\"]::before) { transition: none; }\n  }\n}\n"
+    }
+  ],
+  "budget": {
+    "gzipJs": 750,
+    "gzipCss": 950
+  },
+  "a11y": [
+    "Real <input type=checkbox>: keyboard, forms, autofill, screen readers built in",
+    "Indeterminate is exposed natively as mixed",
+    "Neutral hairline border by default (shadcn look); prefers-contrast: more or data-ui-contrast=\"more\" raises it to >= 3:1",
+    "Windows high-contrast (forced-colors) supported"
+  ],
+  "usage": "import { Checkbox } from \"@/components/ui/checkbox\";\n<Checkbox name=\"terms\" aria-label=\"Accept terms\" />",
+  "hash": "0c95222b2d9f8765ffd63646dec2f869c00d8d8cc8d875ffe7f85bf8eff92847"
+}

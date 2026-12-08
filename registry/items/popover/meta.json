@@ -1,0 +1,9 @@
+{
+  "name": "popover", "type": "component",
+  "description": "Non-modal popup dialog anchored to a trigger: top layer (native popover), flip/shift positioning, focus in and back, Escape + outside press.",
+  "dependencies": ["compose-refs", "create-context", "slot", "use-controllable-state", "use-floating-layer", "use-outside-press", "use-presence"],
+  "files": ["popover.tsx", "popover.css"],
+  "budget": { "gzipJs": 1800, "gzipCss": 900 },
+  "a11y": ["Trigger: aria-haspopup=dialog, aria-expanded, aria-controls (managed id wins over a user id)", "role=dialog, labelled by PopoverTitle only when it exists", "Focus moves into the popover on open; returns to the trigger on Escape / close button", "Escape is consumed so a surrounding Dialog stays open", "Outside press closes without stealing focus from what was clicked", "Reduced motion respected"],
+  "usage": "import { Popover, PopoverTrigger, PopoverContent, PopoverTitle } from \"@/components/ui/popover\";\n<Popover><PopoverTrigger>Open</PopoverTrigger>\n  <PopoverContent><PopoverTitle>Hello</PopoverTitle></PopoverContent>\n</Popover>"
+}

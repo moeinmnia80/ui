@@ -1,0 +1,7 @@
+{
+  "name": "tabs", "type": "component", "description": "WAI-ARIA tabs: automatic or manual activation, RTL-aware arrow keys, pill or line variant, vertical orientation.",
+  "dependencies": ["compose-refs", "create-context", "use-controllable-state", "use-roving-focus"], "files": ["tabs.tsx", "tabs.css"],
+  "budget": { "gzipJs": 2100, "gzipCss": 1100 },
+  "a11y": ["role=tablist / tab / tabpanel with aria-selected, aria-controls, aria-labelledby", "The selected tab is the one tab stop; arrows, Home, End move focus (flip in RTL, vertical uses Up/Down)", "automatic activation selects on focus; manual needs Enter/Space", "Disabled tabs are skipped", "Panels always exist (hidden), so aria-controls never dangles; unmountOnHide only drops their children", "Falls back to the first tab when no value is given"],
+  "usage": "import { Tabs, TabsList, TabsTrigger, TabsContent } from \"@/components/ui/tabs\";\n<Tabs defaultValue=\"a\"><TabsList><TabsTrigger value=\"a\">A</TabsTrigger></TabsList>\n  <TabsContent value=\"a\">Content A</TabsContent>\n</Tabs>"
+}

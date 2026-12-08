@@ -1,0 +1,17 @@
+{
+  "name": "field-context",
+  "type": "primitive",
+  "description": "Optional context that wires controls to a Field (id, aria-describedby, invalid, disabled, required).",
+  "dependencies": [],
+  "files": [
+    {
+      "name": "field-context.ts",
+      "hash": "25a27dc3f7648a65b35258f0eec48e74f0810e92f27051fe767a07685f42d8fb",
+      "content": "import * as React from \"react\";\n\nexport interface FieldContextValue {\n  id: string;\n  labelId: string;\n  descriptionId: string;\n  errorId: string;\n  invalid: boolean;\n  disabled: boolean;\n  required: boolean;\n  hasLabel: boolean;\n  hasDescription: boolean;\n  hasError: boolean;\n  /** The control is a group (e.g. radiogroup): the label names it via aria-labelledby, not htmlFor. */\n  isGroup: boolean;\n  setHasLabel: (value: boolean) => void;\n  setHasDescription: (value: boolean) => void;\n  setHasError: (value: boolean) => void;\n  setIsGroup: (value: boolean) => void;\n}\n\n/** Optional by design: every form control also works on its own, outside a <Field>. */\nexport const FieldContext = React.createContext<FieldContextValue | null>(null);\nexport const useFieldContext = () => React.useContext(FieldContext);\n\ninterface ControlProps {\n  id?: string;\n  disabled?: boolean;\n  required?: boolean;\n  \"aria-invalid\"?: React.AriaAttributes[\"aria-invalid\"];\n  \"aria-describedby\"?: string;\n}\n\n/**\n * Wires a control to its surrounding <Field> (id, disabled, required, aria-invalid, aria-describedby).\n * Props set directly on the control always win; aria-describedby is merged.\n */\nexport function useFieldControl(props: ControlProps) {\n  const field = useFieldContext();\n  if (!field) {\n    return {\n      id: props.id,\n      disabled: props.disabled,\n      required: props.required,\n      \"aria-invalid\": props[\"aria-invalid\"],\n      \"aria-describedby\": props[\"aria-describedby\"],\n    };\n  }\n  const describedBy =\n    [props[\"aria-describedby\"], field.hasDescription && field.descriptionId, field.hasError && field.errorId]\n      .filter(Boolean)\n      .join(\" \") || undefined;\n  return {\n    id: props.id ?? field.id,\n    disabled: props.disabled ?? (field.disabled || undefined),\n    required: props.required ?? (field.required || undefined),\n    \"aria-invalid\": props[\"aria-invalid\"] ?? (field.invalid ? true : undefined),\n    \"aria-describedby\": describedBy,\n  };\n}\n"
+    }
+  ],
+  "budget": {
+    "gzipJs": 600
+  },
+  "hash": "21d27da7c5f356d7a431d719d403f7fd59ab4d5e78cd1997c2a052a490f57c63"
+}

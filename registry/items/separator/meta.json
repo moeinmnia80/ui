@@ -1,0 +1,1 @@
+{ "name": "separator", "type": "component", "description": "Divider. Decorative by default (role=none); real separator role on request.", "dependencies": [], "files": ["separator.tsx", "separator.css"], "budget": { "gzipJs": 300, "gzipCss": 250 }, "a11y": ["decorative -> role=none", "non-decorative -> role=separator (+aria-orientation when vertical)"] }
