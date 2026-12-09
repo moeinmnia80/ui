@@ -1,6 +1,6 @@
 {
   "name": "@moeinmnia/ui",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Zero-dependency, copy-in React UI components. Native-first, CSS-skinnable, accessible.",
   "license": "MIT",
   "repository": {
