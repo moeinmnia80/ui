@@ -22,9 +22,11 @@ export const Avatar = React.forwardRef<HTMLSpanElement, AvatarProps>(function Av
   );
 });
 
-export interface AvatarImageProps extends Omit<React.ImgHTMLAttributes<HTMLImageElement>, "alt"> {
+export interface AvatarImageProps extends Omit<React.ImgHTMLAttributes<HTMLImageElement>, "alt" | "src"> {
   /** Required. Use "" only if the name is shown next to the avatar. */
   alt: string;
+  /** Image URL. A string only (newer @types/react also allow a Blob here). */
+  src?: string;
 }
 
 /** Preloads the image and renders it only once loaded, so the fallback never flashes a broken image. */
