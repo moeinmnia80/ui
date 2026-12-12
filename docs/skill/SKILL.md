@@ -26,7 +26,7 @@ Components are copied into the project (like shadcn/ui). There are 59 registry i
 - aspect-ratio: Keeps media or any content at a fixed proportion with the native aspect-ratio property.
 - avatar: Avatar with preloaded image, delayed fallback and an overlapping group.
 - badge: Small status label with variants and asChild.
-- base: Layer order + design tokens (light/dark, modern skin as default).
+- base: Layer order + design tokens (light/dark; neutral zinc look by default).
 - breadcrumb: Breadcrumb trail: nav landmark + ordered list, aria-current page, decorative separators, router links via asChild.
 - button: Button with variants, sizes, asChild and a CSS-only loading state.
 - button-group: Joins buttons into a single segmented control (RTL-safe logical radii).

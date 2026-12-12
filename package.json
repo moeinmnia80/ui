@@ -24,30 +24,30 @@
     "docs/llms-full.txt",
     "docs/skill",
     "LICENSE",
-    "README.md",
-    "!cli/tests",
-    "!mcp/tests"
+    "README.md"
   ],
   "engines": {
     "node": ">=18"
   },
   "scripts": {
-    "build:registry": "node scripts/build-registry.mjs",
+    "build": "npm run build:registry && npm run build:docs && npm run build:playground && npm run build:quickstarts && npm run build:site",
+    "build:registry": "node tooling/build/registry.mjs",
+    "build:docs": "node tooling/build/docs.mjs",
+    "build:playground": "node tooling/build/playground.mjs",
+    "build:quickstarts": "node tooling/build/quickstarts.mjs",
+    "build:site": "node tooling/build/site.mjs",
+    "build:demo": "node tooling/build/demo.mjs",
+    "build:showcase": "node tooling/build/playground.mjs && node docs-app/showcase/build.mjs",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run && node --test cli/tests/*.test.mjs mcp/tests/*.test.mjs site/tests/*.test.mjs",
-    "size": "node scripts/check-size.mjs",
-    "check": "npm run build:registry && npm run build:docs && npm run playground && npm run build:quickstarts && npm run build:site && npm run typecheck && npm test && npm run size",
-    "playground": "node scripts/install-playground.mjs",
-    "demo": "node scripts/build-demo.mjs",
-    "shots": "node scripts/build-demo.mjs && node scripts/screenshot.mjs",
-    "check:css": "node scripts/build-demo.mjs && node scripts/check-contrast.mjs && node scripts/check-structure.mjs && node scripts/check-shape.mjs && node scripts/check-browser.mjs && node scripts/check-floating.mjs && node scripts/check-site.mjs",
-    "check:browser": "node scripts/check-browser.mjs && node scripts/check-floating.mjs",
-    "build:docs": "node scripts/build-docs.mjs",
-    "build:quickstarts": "node scripts/build-quickstarts.mjs",
-    "build:site": "node scripts/build-site.mjs",
-    "check:site": "node scripts/check-site.mjs",
-    "check:package": "node scripts/check-package.mjs",
-    "prepublishOnly": "node scripts/check-package.mjs"
+    "test": "vitest run && node --test tests/cli/*.test.mjs tests/mcp/*.test.mjs tests/docs-app/*.test.mjs",
+    "size": "node tooling/check/size.mjs",
+    "check": "npm run build && npm run typecheck && npm test && npm run size",
+    "check:css": "npm run build:demo && node tooling/check/contrast.mjs && node tooling/check/structure.mjs && node tooling/check/shape.mjs && node tooling/check/browser.mjs && node tooling/check/floating.mjs && node tooling/check/site.mjs",
+    "check:browser": "node tooling/check/browser.mjs && node tooling/check/floating.mjs",
+    "check:site": "node tooling/check/site.mjs",
+    "check:package": "node tooling/check/package.mjs",
+    "shots": "npm run build:demo && node tooling/check/screenshot.mjs",
+    "prepublishOnly": "node tooling/check/package.mjs"
   },
   "devDependencies": {
     "@testing-library/react": "^16.0.0",

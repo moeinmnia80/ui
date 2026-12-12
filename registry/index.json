@@ -47,7 +47,7 @@
     {
       "name": "base",
       "type": "style",
-      "description": "Layer order + design tokens (light/dark, modern skin as default).",
+      "description": "Layer order + design tokens (light/dark; neutral zinc look by default).",
       "dependencies": [],
       "hash": "634deb0419dcf58e77e28bf3a4b7c35f12526bd1ce76b6ad9fc739ef8fca8e23"
     },

@@ -27,7 +27,7 @@ Accessibility note: the default hairline borders are intentionally light, like s
 `data-ui-contrast="more"` or rely on the OS setting (`prefers-contrast: more` is honoured automatically, in every skin).
 `glass` depends on what is behind it, so verify contrast on your own backgrounds.
 
-`npm run shots` renders every skin x light/dark (+ RTL) into `shots/`; `npm run check:css` runs the real React components in headless Chrome (focus trap, top layer, flip positioning, invoker commands, controlled refusal) and verifies in a real browser that the contrast mode works, that accordion/collapsible height really animates and closed content is unreachable, and that the sharp shape squares 18 components on every skin.
+`npm run shots` renders every skin x light/dark (+ RTL) into `build/shots/`; `npm run check:css` runs the real React components in headless Chrome (focus trap, top layer, flip positioning, invoker commands, controlled refusal) and verifies in a real browser that the contrast mode works, that accordion/collapsible height really animates and closed content is unreachable, and that the sharp shape squares 18 components on every skin.
 
 ## Web platform features used (and what happens without them)
 Researched in Dec 2026; every feature has a fallback, none needs a polyfill dependency.
@@ -52,7 +52,7 @@ Researched in Dec 2026; every feature has a fallback, none needs a polyfill depe
 - **Own the code, keep upgrading**: `ui.lock.json` stores hashes; `ui diff` shows local edits vs upstream; `add` never clobbers your edits.
 - **Budgeted**: every item has a gzip size budget enforced by `npm run size`.
 
-## Components (Phase 0-4c)
+## Components
 | Item | Notes |
 |---|---|
 | `button`, `icon-button`, `button-group` | variants, sizes, `asChild`, CSS-only loading; icon button requires `label` |
@@ -77,13 +77,27 @@ Researched in Dec 2026; every feature has a fallback, none needs a polyfill depe
 
 ## Repo layout
 ```
-registry/items/<name>/   meta.json + source (the single source of truth)
-registry/r/ index.json   generated static registry (host it anywhere: --registry <url|path>)
-cli/bin.mjs              zero-dep CLI: init | add | list | diff
-tests/                   component tests (run against the CLI's real output in ./playground)
-scripts/                 build-registry, install-playground, check-size, build-demo
+src/                     the ONLY hand-written source (each item = meta.json + files)
+  tokens/base/           design tokens, layer order, contrast + shape modes
+  skins/<name>/          token-only skins (registry names keep the skin- prefix)
+  primitives/<name>/     slot, use-position, use-roving-focus, ...
+  components/<name>/     <name>.tsx (behaviour) + <name>.css (look) + meta.json
+cli/  mcp/               the zero-dependency CLI and read-only MCP server (shipped)
+registry/  docs/         GENERATED from src/, committed so CI can diff, shipped to npm
+docs-app/                source of the static docs site (+ showcase/)
+tooling/build|check/     build and verification scripts; tooling/lib/paths.mjs knows every path
+tests/                   components/ (vitest), cli/ mcp/ docs-app/ (node:test), browser/ (real Chrome)
+build/                   scratch output, gitignored: playground (CLI-installed copy), site, demo, quickstarts, shots
 ```
-`npm run check` = build registry → install into playground (dogfood the CLI) → typecheck → tests → size budgets.
+Rule of thumb: edit `src/`, run `npm run check`. Nothing outside `src/`, `docs-app/`, `cli/`, `mcp/`, `tests/`, `tooling/` is edited by hand.
+
+| Command | What it does |
+|---|---|
+| `npm run build` | registry -> docs -> playground (real CLI install) -> quickstarts -> docs site |
+| `npm run check` | build + typecheck + all tests + size budgets |
+| `npm run check:css` | real-browser checks (contrast, shape, focus trap, top layer, site under strict CSP) |
+| `npm run check:package` | packs and installs the real tarball in a clean project (release gate) |
+| `npm run shots` / `build:showcase` | screenshots of every skin / a single-file live showcase in `build/` |
 
 ## Architecture
 L0 tokens+skins (CSS) → L1 primitives (`slot`, `use-controllable-state`, `use-presence`, …) → L2/L3 components → L4 CLI+registry.
@@ -94,7 +108,7 @@ React 18+ (uses `useId`), Node 18+ for the CLI. Browser baseline for native feat
 
 ## Docs, agents and MCP (generated from `meta.json`, zero dependencies)
 - `npm run build:docs` → `docs/llms.txt`, `docs/llms-full.txt`, `docs/skill/SKILL.md` for coding agents.
-- `npm run build:site` → `docs/site/`: a static, relative-linked site (no inline code, strict-CSP friendly). Copy the folder to any host. Each documented item shows its Quickstart **live**, with a skin / theme / direction / shape toolbar that affects only the demo.
+- `npm run build:site` → `build/site/`: a static, relative-linked site (no inline code, strict-CSP friendly). Copy the folder to any host. Each documented item shows its Quickstart **live**, with a skin / theme / direction / shape toolbar that affects only the demo.
 - `ui-mcp` (`mcp/server.mjs`): hand-written JSON-RPC over stdio, read-only tools `list_items`, `search_items`, `get_item`, `install_command`.
 - A Quickstart is the `usage` field in `meta.json` (≤ 5 lines: `import` lines + one JSX expression). It is type-checked and rendered in tests, and shown on the item's docs page. Only 10 of the items have one so far (button, input, checkbox, dialog, popover, tooltip, dropdown-menu, select, tabs, toast).
 - The CLI reads the registry bundled inside the npm package by default, so `npx @moeinmnia/ui add <item>` needs no hosting. A custom registry (local path or URL) can be set as `registry` in `ui.json`; every file is sha256-verified before anything is written, and file names that could escape the target folder are refused.

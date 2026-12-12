@@ -18,8 +18,10 @@
     "noEmit": true
   },
   "include": [
-    "playground",
-    "tests",
-    "site"
+    "build/playground",
+    "build/quickstarts",
+    "tests/components",
+    "tests/browser",
+    "docs-app"
   ]
 }

@@ -67,7 +67,7 @@ Install one item: `npx @moeinmnia/ui add <name>` (copies source into your projec
 - skin-paper: Editorial: warm paper, serif type, hairlines, terracotta ink.
 - skin-soft: Rounded, gentle shadows.
 - skin-violet: Colourful and tactile: violet gradient fills, sheen, springy presses.
-- base: Layer order + design tokens (light/dark, modern skin as default).
+- base: Layer order + design tokens (light/dark; neutral zinc look by default).
 
 ## Optional
 - llms-full.txt: accessibility notes, size budgets and dependencies for every item

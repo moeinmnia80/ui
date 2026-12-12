@@ -1,0 +1,12 @@
+{
+  "name": "base",
+  "type": "style",
+  "description": "Layer order + design tokens (light/dark; neutral zinc look by default).",
+  "dependencies": [],
+  "files": [
+    "base.css"
+  ],
+  "budget": {
+    "gzipCss": 1900
+  }
+}

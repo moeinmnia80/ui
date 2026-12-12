@@ -189,7 +189,7 @@ async function cmdInit(args, cwd) {
   const skins = (values.skin ?? "").split(",").filter(Boolean).map((s) => `skin-${s}`);
   console.log(bold("Initializing @moeinmnia/ui"));
   await install(project, ["base", ...skins], { overwrite: false });
-  console.log(`\nNext:\n  1. import "./${config.root}/ui.css" once (e.g. in your app entry)\n  2. ${dim('<html data-ui-skin="brutal">')} to pick a skin (default is the built-in "modern")\n  3. npx @moeinmnia/ui add button dialog`);
+  console.log(`\nNext:\n  1. import "./${config.root}/ui.css" once (e.g. in your app entry)\n  2. ${dim('<html data-ui-skin="brutal">')} to pick a skin (default is the neutral zinc look)\n  3. npx @moeinmnia/ui add button dialog`);
 }
 
 async function cmdAdd(args, cwd) {

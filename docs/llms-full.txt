@@ -52,7 +52,7 @@ Accessibility:
 Usage: (not documented yet)
 
 ## base (style)
-Layer order + design tokens (light/dark, modern skin as default).
+Layer order + design tokens (light/dark; neutral zinc look by default).
 Install: npx @moeinmnia/ui add base
 Depends on: nothing
 Budget (gzip bytes): js -, css 1900
